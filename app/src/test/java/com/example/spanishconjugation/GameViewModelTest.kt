@@ -1,0 +1,295 @@
+package com.example.spanishconjugation
+
+import androidx.lifecycle.SavedStateHandle
+import com.example.spanishconjugation.data.local.LevelProgress
+import com.example.spanishconjugation.data.local.LevelProgressDao
+import com.example.spanishconjugation.data.model.Level
+import com.example.spanishconjugation.data.model.Question
+import com.example.spanishconjugation.data.QuestionRepository
+import com.example.spanishconjugation.viewmodel.FeedbackState
+import com.example.spanishconjugation.viewmodel.GameUiState
+import com.example.spanishconjugation.viewmodel.GameViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class GameViewModelTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+    private lateinit var fakeDao: FakeLevelProgressDao
+    private lateinit var fakeRepository: FakeQuestionRepository
+
+    @Before
+    fun setup() {
+        Dispatchers.setMain(testDispatcher)
+        fakeDao = FakeLevelProgressDao()
+        fakeRepository = FakeQuestionRepository()
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    private fun createViewModel(handle: SavedStateHandle = SavedStateHandle()): GameViewModel {
+        return GameViewModel(fakeDao, fakeRepository, handle)
+    }
+
+    @Test
+    fun startLevel_showsIntro() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        val state = vm.uiState.value
+        assertTrue("Expected LevelIntro, got $state", state is GameUiState.LevelIntro)
+        assertEquals(1, (state as GameUiState.LevelIntro).levelNum)
+    }
+
+    @Test
+    fun beginQuestions_showsFirstQuestion() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+        val state = vm.uiState.value
+        assertTrue("Expected Questioning, got $state", state is GameUiState.Questioning)
+        val q = state as GameUiState.Questioning
+        assertEquals(1, q.questionIndex)
+        assertEquals(30, q.totalQuestions)
+        assertEquals("el / ella / usted", q.subjectPrompt)
+        assertEquals(1, q.attemptNumber)
+        assertEquals(0, q.score)
+    }
+
+    @Test
+    fun correctFirstAttempt_incrementsScore() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+        vm.submitAnswer("habla")
+        val state = vm.uiState.value as GameUiState.Questioning
+        assertEquals(FeedbackState.CORRECT_FIRST, state.feedback)
+        assertEquals(1, state.score)
+    }
+
+    @Test
+    fun wrongFirstAttempt_movesToAttempt2() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+        vm.submitAnswer("wrong")
+        val state = vm.uiState.value as GameUiState.Questioning
+        assertEquals(FeedbackState.WRONG_FIRST, state.feedback)
+        assertEquals(2, state.attemptNumber)
+        assertEquals(0, state.score)
+        assertEquals("", state.userInput)
+    }
+
+    @Test
+    fun correctSecondAttempt_incrementsScore() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+        vm.submitAnswer("wrong")
+        vm.submitAnswer("habla")
+        val state = vm.uiState.value as GameUiState.Questioning
+        assertEquals(FeedbackState.CORRECT_SECOND, state.feedback)
+        assertEquals(1, state.score)
+    }
+
+    @Test
+    fun wrongSecondAttempt_noScore_recordsIncorrect() {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+        vm.submitAnswer("wrong1")
+        vm.submitAnswer("wrong2")
+        val state = vm.uiState.value as GameUiState.Questioning
+        assertEquals(FeedbackState.WRONG_SECOND, state.feedback)
+        assertEquals(0, state.score)
+    }
+
+    @Test
+    fun savedState_restoresLevel() {
+        val handle = SavedStateHandle()
+        val vm1 = createViewModel(handle)
+        vm1.startLevel(1)
+        vm1.beginQuestions()
+        vm1.submitAnswer("habla") // correct, score = 1
+
+        // Simulate process death: create new VM with same handle
+        val vm2 = createViewModel(handle)
+        vm2.startLevel(1)
+        val state = vm2.uiState.value
+        assertTrue("Expected Questioning after restore, got $state", state is GameUiState.Questioning)
+    }
+
+    @Test
+    fun savedState_mismatchedLevel_startsFresh() {
+        val handle = SavedStateHandle()
+        val vm1 = createViewModel(handle)
+        vm1.startLevel(1)
+        vm1.beginQuestions()
+
+        // Start level 2 with same handle — should clear and start fresh
+        val vm2 = createViewModel(handle)
+        vm2.startLevel(2)
+        val state = vm2.uiState.value
+        assertTrue("Expected LevelIntro for level 2, got $state", state is GameUiState.LevelIntro)
+        assertEquals(2, (state as GameUiState.LevelIntro).levelNum)
+    }
+
+    @Test
+    fun clearGameState_removesAllKeys() {
+        val handle = SavedStateHandle()
+        val vm = createViewModel(handle)
+        vm.startLevel(1)
+        vm.beginQuestions()
+
+        // Keys should be set
+        assertNotNull(handle.get<Int>("savedLevelNum"))
+
+        vm.clearGameState()
+
+        // Keys should be cleared
+        assertNull(handle.get<Int>("savedLevelNum"))
+        assertNull(handle.get<String>("savedPhase"))
+    }
+
+    @Test
+    fun passLevel_updatesDao() = runTest {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = false, completed = false, bestScore = 0)
+
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+
+        // Answer all 30 correctly to get score 30
+        repeat(30) {
+            val state = vm.uiState.value
+            if (state is GameUiState.Questioning) {
+                val question = fakeRepository.lastDrawnQuestions[state.questionIndex - 1]
+                vm.submitAnswer(question.answer)
+                advanceUntilIdle() // let delay + showResult run
+                if (vm.uiState.value is GameUiState.ShowingResult) {
+                    vm.advanceFromResult()
+                }
+            }
+        }
+
+        advanceUntilIdle()
+
+        val state = vm.uiState.value
+        assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
+        val endState = state as GameUiState.LevelEnd
+        assertTrue(endState.passed)
+        assertEquals(30, endState.score)
+
+        // DAO should reflect completion
+        advanceUntilIdle()
+        assertTrue(fakeDao.levels[1]!!.completed)
+        assertTrue(fakeDao.levels[2]!!.unlocked)
+    }
+
+    @Test
+    fun failLevel_doesNotUnlockNext() = runTest {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = false, completed = false, bestScore = 0)
+
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+
+        // Answer all 30 wrong (score = 0)
+        repeat(30) {
+            val state = vm.uiState.value
+            if (state is GameUiState.Questioning) {
+                vm.submitAnswer("wrong1")
+                vm.submitAnswer("wrong2")
+                advanceUntilIdle()
+                if (vm.uiState.value is GameUiState.ShowingResult) {
+                    vm.advanceFromResult()
+                }
+            }
+        }
+
+        advanceUntilIdle()
+
+        val state = vm.uiState.value
+        assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
+        assertFalse((state as GameUiState.LevelEnd).passed)
+        assertFalse(fakeDao.levels[2]!!.unlocked)
+    }
+
+    // -- Fakes --
+
+    class FakeLevelProgressDao : LevelProgressDao {
+        val levels = mutableMapOf<Int, LevelProgress>()
+        private val _flow = MutableStateFlow<List<LevelProgress>>(emptyList())
+
+        override fun getAll(): Flow<List<LevelProgress>> = _flow
+
+        override suspend fun getByLevel(level: Int): LevelProgress? = levels[level]
+
+        override suspend fun upsert(progress: LevelProgress) {
+            levels[progress.level] = progress
+            _flow.value = levels.values.toList()
+        }
+
+        override suspend fun insertIfAbsent(progress: LevelProgress) {
+            if (!levels.containsKey(progress.level)) {
+                levels[progress.level] = progress
+                _flow.value = levels.values.toList()
+            }
+        }
+    }
+
+    class FakeQuestionRepository : QuestionRepository(null) {
+        var lastDrawnQuestions: List<Question> = emptyList()
+
+        private fun makeQuestions(levelNum: Int): List<Question> {
+            return (1..100).map { i ->
+                Question(
+                    id = "l%02d_%04d".format(levelNum, i),
+                    infinitive = "hablar",
+                    template = "Ella _______ espa\u00f1ol.",
+                    answer = "habla",
+                    sentenceEs = "Ella habla espa\u00f1ol.",
+                    sentenceEn = "She speaks Spanish.",
+                    person = "3",
+                    number = "Sing"
+                )
+            }
+        }
+
+        override fun getLevels(): List<Level> {
+            return (1..13).map { level ->
+                Level(level, "Level $level", "Tense $level", "Grammar note $level", makeQuestions(level))
+            }
+        }
+
+        override fun getLevel(levelNum: Int): Level {
+            return Level(levelNum, "Level $levelNum", "Tense $levelNum", "Grammar note $levelNum", makeQuestions(levelNum))
+        }
+
+        override fun getQuestionsForAttempt(levelNum: Int): List<Question> {
+            lastDrawnQuestions = makeQuestions(levelNum).take(30)
+            return lastDrawnQuestions
+        }
+
+        override fun getQuestionsByIds(ids: List<String>): List<Question> {
+            val all = (1..13).flatMap { makeQuestions(it) }.associateBy { it.id }
+            return ids.mapNotNull { all[it] }
+        }
+    }
+}

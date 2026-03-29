@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p app/src/main/java/com/example/spanishconjugation/ui/theme)",
+      "Bash(mkdir -p app/src/test/java/com/example/spanishconjugation)",
+      "Bash(mkdir -p app/src/androidTest/java/com/example/spanishconjugation)",
+      "Bash(mkdir -p app/src/main/java/com/example/spanishconjugation/data/model)",
+      "Bash(mkdir -p app/src/main/java/com/example/spanishconjugation/data/local)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Android/Android Studio/jbr\" ./gradlew assembleDebug)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Android/Android Studio/jbr\" ./gradlew testDebugUnitTest)",
+      "Bash(find C:/Users/oc313/Dropbox/AndroidStudioProjects/spanish-conjugation/app/build/test-results -name *.xml -exec cat {})",
+      "Bash(2)"
+    ]
+  }
+}
