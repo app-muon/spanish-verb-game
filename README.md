@@ -1,0 +1,106 @@
+# Spanish Conjugation
+
+Android app for practicing Spanish verb conjugation through progressively unlocked levels. The project is built with Kotlin, Jetpack Compose, Room, and Navigation Compose, and ships with an offline question bank stored in app assets.
+
+## What It Does
+
+- Presents 13 playable levels covering Spanish tenses and moods from present indicative through subjunctive and imperative forms.
+- Draws 30 random questions per level attempt from the bundled question bank.
+- Gives the player two attempts per question.
+- Tracks score during a run and requires `28/30` to pass a level.
+- Unlocks the next level when the current one is passed.
+- Saves unlock state, completion state, and best score locally with Room.
+- Shows the correct Spanish sentence and English translation after each question.
+- Uses Android Text-to-Speech to read Spanish example sentences aloud on the result screen.
+- Includes accented-character input buttons (`á`, `é`, `í`, `ó`, `ú`, `ñ`) for answer entry.
+
+## Current Data Set
+
+- 13 playable levels are exposed in the app.
+- The bundled `questions.json` asset currently contains roughly 6,969 questions in total.
+- One extra level entry exists in the asset file but has no questions, so it is ignored by the repository and not shown in the UI.
+
+## Tech Stack
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- AndroidX Navigation Compose
+- Room
+- Gson
+- KSP
+- MVVM with `StateFlow`
+
+## Project Structure
+
+```text
+app/
+├── src/main/java/com/example/spanishconjugation/
+│   ├── data/                 # Question loading and domain models
+│   ├── data/local/           # Room database and DAO
+│   ├── navigation/           # App navigation graph
+│   ├── ui/home/              # Home screen with level cards
+│   ├── ui/game/              # Intro, question, result, and level-end UI
+│   ├── util/                 # Text-to-speech wrapper
+│   ├── viewmodel/            # Home and game view models
+│   ├── MainActivity.kt
+│   └── SpanishConjugationApp.kt
+└── src/main/assets/questions.json
+```
+
+## Gameplay Flow
+
+1. The home screen shows all levels and their lock/completion state.
+2. Selecting an unlocked level opens a short intro with the tense name and grammar note.
+3. Each run uses 30 shuffled questions from that level.
+4. Correct answers on either attempt count toward the score.
+5. After each question, the app shows the completed Spanish sentence, the English translation, and optional TTS playback.
+6. At the end of the run, the app shows the score and any incorrect answers.
+
+## Requirements
+
+- Android Studio with Android SDK installed
+- JDK 11 available to Gradle
+- `JAVA_HOME` set to your JDK installation, or `java` available on `PATH`
+- Android device or emulator with API 24+
+
+## Build And Run
+
+Open the project in Android Studio and run the `app` configuration on an emulator or device.
+
+From the command line:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+To install on a connected device or running emulator:
+
+```powershell
+.\gradlew.bat installDebug
+```
+
+## Testing
+
+Run unit tests with:
+
+```powershell
+.\gradlew.bat testDebugUnitTest
+```
+
+Run instrumentation tests with:
+
+```powershell
+.\gradlew.bat connectedDebugAndroidTest
+```
+
+## Notes
+
+- The app is fully offline; questions are loaded from `app/src/main/assets/questions.json`.
+- Progress is stored locally in the Room database `spanish_conjugation.db`.
+- Level 1 is pre-unlocked when the database is created.
+- Answer checking trims whitespace and ignores letter case, but accented characters still matter because the app compares the actual strings.
+
+## License
+
+Licensed under the MIT License. See [LICENSE](LICENSE).
