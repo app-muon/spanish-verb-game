@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.savedstate.SavedStateRegistryOwner
 import com.example.spanishconjugation.SpanishConjugationApp
@@ -39,9 +40,11 @@ fun GameScreen(
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as SpanishConjugationApp
-    val owner = context as SavedStateRegistryOwner
+    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current)
+    val savedStateOwner = viewModelStoreOwner as SavedStateRegistryOwner
     val viewModel: GameViewModel = viewModel(
-        factory = AppViewModelFactory(app, owner)
+        viewModelStoreOwner = viewModelStoreOwner,
+        factory = AppViewModelFactory(app, savedStateOwner)
     )
     val state by viewModel.uiState.collectAsState()
 
@@ -80,7 +83,12 @@ fun GameScreen(
                 QuestionContent(
                     state = currentState,
                     onInputChange = { viewModel.updateInput(it) },
-                    onSubmit = { viewModel.submitAnswer(it) }
+                    onSubmit = { viewModel.submitAnswer(it) },
+                    onExit = {
+                        viewModel.clearGameState()
+                        onBackToHome()
+                    },
+                    modifier = Modifier.padding(padding)
                 )
             }
 
@@ -89,7 +97,11 @@ fun GameScreen(
                     state = currentState,
                     ttsManager = ttsManager,
                     onNext = { viewModel.advanceFromResult() },
-                    onAutoAdvanceStart = { viewModel.startAutoAdvanceFromResult() }
+                    onExit = {
+                        viewModel.clearGameState()
+                        onBackToHome()
+                    },
+                    modifier = Modifier.padding(padding)
                 )
             }
 
@@ -103,7 +115,8 @@ fun GameScreen(
                     onBackToHome = {
                         viewModel.clearGameState()
                         onBackToHome()
-                    }
+                    },
+                    modifier = Modifier.padding(padding)
                 )
             }
         }

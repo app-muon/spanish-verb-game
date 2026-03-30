@@ -2,6 +2,7 @@ package com.example.spanishconjugation.data.model
 
 data class Question(
     val id: String,
+    val level: Int = 0,
     val infinitive: String,
     val template: String,
     val answer: String,

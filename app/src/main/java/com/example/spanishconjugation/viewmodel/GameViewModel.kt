@@ -16,6 +16,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+object GameConfig {
+    const val QUESTIONS_PER_ATTEMPT = 30
+    const val PASS_THRESHOLD = 28
+    const val FIRST_WRONG_DELAY_MS = 700L
+    const val FINAL_WRONG_DELAY_MS = 1000L
+    const val MAX_STANDARD_LEVEL = 13
+}
+
 enum class FeedbackState {
     NONE, CORRECT_FIRST, WRONG_FIRST, CORRECT_SECOND, WRONG_SECOND
 }
@@ -41,6 +49,7 @@ sealed class GameUiState {
     data class Questioning(
         val questionIndex: Int,
         val totalQuestions: Int,
+        val tense: String,
         val template: String,
         val infinitive: String,
         val subjectPrompt: String,
@@ -54,7 +63,8 @@ sealed class GameUiState {
         val sentenceEs: String,
         val sentenceEn: String,
         val answer: String,
-        val template: String
+        val template: String,
+        val incorrectAttempts: List<String>
     ) : GameUiState()
 
     data class LevelEnd(
@@ -80,8 +90,10 @@ class GameViewModel(
     private var score: Int = 0
     private var attemptNumber: Int = 1
     private var currentLevelNum: Int = 0
+    private var currentLevelTense: String = ""
     private var incorrectAnswers: MutableList<IncorrectRecord> = mutableListOf()
     private var autoAdvanceJob: Job? = null
+    private var levelEndJob: Job? = null
 
     companion object {
         private const val KEY_LEVEL_NUM = "savedLevelNum"
@@ -92,9 +104,11 @@ class GameViewModel(
         private const val KEY_ATTEMPT_NUMBER = "savedAttemptNumber"
         private const val KEY_INPUT_TEXT = "savedInputText"
         private const val KEY_INCORRECT_JSON = "savedIncorrectAnswersJson"
+        private const val KEY_CURRENT_INCORRECT_ATTEMPTS_JSON = "savedCurrentIncorrectAttemptsJson"
     }
 
     fun startLevel(levelNum: Int) {
+        levelEndJob?.cancel()
         val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
 
         if (savedLevel != null && savedLevel == levelNum) {
@@ -108,32 +122,44 @@ class GameViewModel(
     private fun initFreshLevel(levelNum: Int) {
         currentLevelNum = levelNum
         val level = repository.getLevel(levelNum)
-        questions = repository.getQuestionsForAttempt(levelNum)
-        currentIndex = 0
-        score = 0
-        attemptNumber = 1
-        incorrectAnswers = mutableListOf()
+        currentLevelTense = level.tense
+        _uiState.value = GameUiState.Loading
 
-        savedStateHandle[KEY_LEVEL_NUM] = levelNum
-        savedStateHandle[KEY_QUESTION_IDS] = ArrayList(questions.map { it.id })
-        savedStateHandle[KEY_PHASE] = "intro"
-        savedStateHandle[KEY_QUESTION_INDEX] = 0
-        savedStateHandle[KEY_SCORE] = 0
-        savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
-        savedStateHandle[KEY_INPUT_TEXT] = ""
-        savedStateHandle[KEY_INCORRECT_JSON] = "[]"
+        viewModelScope.launch {
+            val unlockedLevels = if (levelNum == QuestionRepository.RANDOM_LEVEL) {
+                dao.getUnlockedLevelNumbers()
+            } else {
+                emptyList()
+            }
+            questions = repository.getQuestionsForAttempt(levelNum, unlockedLevels)
+            currentIndex = 0
+            score = 0
+            attemptNumber = 1
+            incorrectAnswers = mutableListOf()
 
-        _uiState.value = GameUiState.LevelIntro(
-            levelNum = levelNum,
-            name = level.name,
-            tense = level.tense,
-            grammarNote = level.grammarNote
-        )
+            savedStateHandle[KEY_LEVEL_NUM] = levelNum
+            savedStateHandle[KEY_QUESTION_IDS] = ArrayList(questions.map { it.id })
+            savedStateHandle[KEY_PHASE] = "intro"
+            savedStateHandle[KEY_QUESTION_INDEX] = 0
+            savedStateHandle[KEY_SCORE] = 0
+            savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
+            savedStateHandle[KEY_INPUT_TEXT] = ""
+            savedStateHandle[KEY_INCORRECT_JSON] = "[]"
+            savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
+
+            _uiState.value = GameUiState.LevelIntro(
+                levelNum = levelNum,
+                name = level.name,
+                tense = level.tense,
+                grammarNote = level.grammarNote
+            )
+        }
     }
 
     private fun restoreState(levelNum: Int) {
         currentLevelNum = levelNum
         val questionIds = savedStateHandle.get<ArrayList<String>>(KEY_QUESTION_IDS) ?: return initFreshLevel(levelNum)
+        currentLevelTense = repository.getLevel(levelNum).tense
         questions = repository.getQuestionsByIds(questionIds)
         if (questions.size != questionIds.size) return initFreshLevel(levelNum)
 
@@ -161,6 +187,7 @@ class GameViewModel(
                     _uiState.value = GameUiState.Questioning(
                         questionIndex = currentIndex + 1,
                         totalQuestions = questions.size,
+                        tense = tenseFor(q),
                         template = q.template,
                         infinitive = q.infinitive,
                         subjectPrompt = subjectPromptFor(q),
@@ -180,7 +207,10 @@ class GameViewModel(
                         sentenceEs = q.sentenceEs,
                         sentenceEn = q.sentenceEn,
                         answer = q.answer,
-                        template = q.template
+                        template = q.template,
+                        incorrectAttempts = deserializeStringList(
+                            savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
+                        )
                     )
                 } else {
                     showLevelEnd()
@@ -199,6 +229,7 @@ class GameViewModel(
         savedStateHandle[KEY_QUESTION_INDEX] = 0
         savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
         savedStateHandle[KEY_INPUT_TEXT] = ""
+        savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
         showCurrentQuestion("")
     }
 
@@ -221,24 +252,32 @@ class GameViewModel(
             if (isCorrect) {
                 score++
                 savedStateHandle[KEY_SCORE] = score
+                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.CORRECT_FIRST,
                     score = score
                 ) ?: return
-
-                autoAdvanceJob = viewModelScope.launch {
-                    delay(1500)
-                    showResult()
-                }
+                showResult()
             } else {
-                attemptNumber = 2
-                savedStateHandle[KEY_ATTEMPT_NUMBER] = 2
-                savedStateHandle[KEY_INPUT_TEXT] = ""
+                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = serializeStringList(
+                    listOf(userInput.trim())
+                )
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.WRONG_FIRST,
-                    userInput = "",
-                    attemptNumber = 2
+                    userInput = userInput.trim()
                 ) ?: return
+
+                autoAdvanceJob = viewModelScope.launch {
+                    delay(GameConfig.FIRST_WRONG_DELAY_MS)
+                    attemptNumber = 2
+                    savedStateHandle[KEY_ATTEMPT_NUMBER] = 2
+                    savedStateHandle[KEY_INPUT_TEXT] = ""
+                    _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
+                        userInput = "",
+                        attemptNumber = 2,
+                        feedback = FeedbackState.NONE
+                    ) ?: return@launch
+                }
             }
         } else {
             if (isCorrect) {
@@ -248,7 +287,13 @@ class GameViewModel(
                     feedback = FeedbackState.CORRECT_SECOND,
                     score = score
                 ) ?: return
+                showResult()
             } else {
+                val currentIncorrectAttempts = deserializeStringList(
+                    savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
+                ) + userInput.trim()
+                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] =
+                    serializeStringList(currentIncorrectAttempts)
                 incorrectAnswers.add(
                     IncorrectRecord(
                         questionId = question.id,
@@ -264,9 +309,11 @@ class GameViewModel(
                 ) ?: return
             }
 
-            viewModelScope.launch {
-                delay(1000)
-                showResult()
+            if (!isCorrect) {
+                viewModelScope.launch {
+                    delay(GameConfig.FINAL_WRONG_DELAY_MS)
+                    showResult()
+                }
             }
         }
     }
@@ -279,7 +326,10 @@ class GameViewModel(
             sentenceEs = q.sentenceEs,
             sentenceEn = q.sentenceEn,
             answer = q.answer,
-            template = q.template
+            template = q.template,
+            incorrectAttempts = deserializeStringList(
+                savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
+            )
         )
     }
 
@@ -288,20 +338,13 @@ class GameViewModel(
         advanceToNextQuestion()
     }
 
-    fun startAutoAdvanceFromResult() {
-        autoAdvanceJob?.cancel()
-        autoAdvanceJob = viewModelScope.launch {
-            delay(4000)
-            advanceToNextQuestion()
-        }
-    }
-
     private fun advanceToNextQuestion() {
         currentIndex++
         attemptNumber = 1
         savedStateHandle[KEY_QUESTION_INDEX] = currentIndex
         savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
         savedStateHandle[KEY_INPUT_TEXT] = ""
+        savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
 
         if (currentIndex >= questions.size) {
             showLevelEnd()
@@ -316,6 +359,7 @@ class GameViewModel(
         _uiState.value = GameUiState.Questioning(
             questionIndex = currentIndex + 1,
             totalQuestions = questions.size,
+            tense = tenseFor(q),
             template = q.template,
             infinitive = q.infinitive,
             subjectPrompt = subjectPromptFor(q),
@@ -338,27 +382,43 @@ class GameViewModel(
         }
     }
 
+    private fun tenseFor(question: Question): String {
+        return if (currentLevelNum == QuestionRepository.RANDOM_LEVEL) {
+            repository.getLevel(question.level).tense
+        } else {
+            currentLevelTense
+        }
+    }
+
     private fun showLevelEnd() {
         savedStateHandle[KEY_PHASE] = "end"
-        val passed = score >= 28
+        val finalLevelNum = currentLevelNum
+        val finalScore = score
+        val passed = finalScore >= GameConfig.PASS_THRESHOLD
 
-        viewModelScope.launch {
-            if (passed) {
-                val current = dao.getByLevel(currentLevelNum)
+        levelEndJob?.cancel()
+        levelEndJob = viewModelScope.launch {
+            if (finalLevelNum == QuestionRepository.RANDOM_LEVEL) {
+                val current = dao.getByLevel(finalLevelNum)
+                if (current != null && finalScore > current.bestScore) {
+                    dao.upsert(current.copy(bestScore = finalScore))
+                }
+            } else if (passed) {
+                val current = dao.getByLevel(finalLevelNum)
                 if (current != null) {
-                    val newBest = maxOf(current.bestScore, score)
+                    val newBest = maxOf(current.bestScore, finalScore)
                     dao.upsert(current.copy(completed = true, bestScore = newBest))
                 }
-                if (currentLevelNum < 13) {
-                    val next = dao.getByLevel(currentLevelNum + 1)
+                if (finalLevelNum < GameConfig.MAX_STANDARD_LEVEL) {
+                    val next = dao.getByLevel(finalLevelNum + 1)
                     if (next != null && !next.unlocked) {
                         dao.upsert(next.copy(unlocked = true))
                     }
                 }
             } else {
-                val current = dao.getByLevel(currentLevelNum)
-                if (current != null && score > current.bestScore) {
-                    dao.upsert(current.copy(bestScore = score))
+                val current = dao.getByLevel(finalLevelNum)
+                if (current != null && finalScore > current.bestScore) {
+                    dao.upsert(current.copy(bestScore = finalScore))
                 }
             }
         }
@@ -374,6 +434,7 @@ class GameViewModel(
 
     fun clearGameState() {
         autoAdvanceJob?.cancel()
+        levelEndJob?.cancel()
         savedStateHandle.remove<Int>(KEY_LEVEL_NUM)
         savedStateHandle.remove<ArrayList<String>>(KEY_QUESTION_IDS)
         savedStateHandle.remove<String>(KEY_PHASE)
@@ -382,6 +443,7 @@ class GameViewModel(
         savedStateHandle.remove<Int>(KEY_ATTEMPT_NUMBER)
         savedStateHandle.remove<String>(KEY_INPUT_TEXT)
         savedStateHandle.remove<String>(KEY_INCORRECT_JSON)
+        savedStateHandle.remove<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
     }
 
     private fun serializeIncorrect(records: List<IncorrectRecord>): String {
@@ -392,5 +454,15 @@ class GameViewModel(
         if (json.isNullOrEmpty() || json == "[]") return mutableListOf()
         val type = object : TypeToken<List<IncorrectRecord>>() {}.type
         return Gson().fromJson<List<IncorrectRecord>>(json, type).toMutableList()
+    }
+
+    private fun serializeStringList(values: List<String>): String {
+        return Gson().toJson(values)
+    }
+
+    private fun deserializeStringList(json: String?): List<String> {
+        if (json.isNullOrEmpty() || json == "[]") return emptyList()
+        val type = object : TypeToken<List<String>>() {}.type
+        return Gson().fromJson<List<String>>(json, type)
     }
 }

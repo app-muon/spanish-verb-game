@@ -32,10 +32,24 @@ class HomeViewModel(
         .map { progressList ->
             val levelMetadata = repository.getLevels()
             val firstUncompletedUnlocked = progressList
+                .filter { it.level > QuestionRepository.RANDOM_LEVEL }
                 .firstOrNull { it.unlocked && !it.completed }
                 ?.level
 
-            val cards = progressList.mapNotNull { progress ->
+            val randomProgress = progressList.firstOrNull { it.level == QuestionRepository.RANDOM_LEVEL }
+            val randomCard = LevelCardState(
+                level = QuestionRepository.RANDOM_LEVEL,
+                name = "Random",
+                tense = "Mixed Practice",
+                unlocked = randomProgress?.unlocked ?: true,
+                completed = (randomProgress?.bestScore ?: 0) > 0,
+                bestScore = randomProgress?.bestScore ?: 0,
+                isCurrent = false
+            )
+
+            val normalCards = progressList
+                .filter { it.level > QuestionRepository.RANDOM_LEVEL }
+                .mapNotNull { progress ->
                 val meta = levelMetadata.find { it.level == progress.level } ?: return@mapNotNull null
                 LevelCardState(
                     level = progress.level,
@@ -47,7 +61,7 @@ class HomeViewModel(
                     isCurrent = progress.level == firstUncompletedUnlocked
                 )
             }
-            HomeUiState(levels = cards)
+            HomeUiState(levels = listOf(randomCard) + normalCards)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState())
 }

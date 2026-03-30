@@ -9,28 +9,43 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.CorrectGreen
+import com.example.spanishconjugation.ui.theme.ResultPanel
+import com.example.spanishconjugation.ui.theme.TranslationPanel
+import com.example.spanishconjugation.ui.theme.WrongRed
 import com.example.spanishconjugation.util.TtsManager
 import com.example.spanishconjugation.viewmodel.GameUiState
 
@@ -94,14 +109,67 @@ internal fun buildHighlightedSentence(sentence: String, template: String, answer
     }
 }
 
+private data class DiffWindow(
+    val start: Int,
+    val valueEndExclusive: Int
+)
+
+private fun findDiffWindow(value: String, reference: String): DiffWindow? {
+    if (value == reference) return null
+
+    val minLength = minOf(value.length, reference.length)
+    var prefixLength = 0
+    while (prefixLength < minLength && value[prefixLength] == reference[prefixLength]) {
+        prefixLength++
+    }
+
+    var valueSuffixIndex = value.lastIndex
+    var referenceSuffixIndex = reference.lastIndex
+    while (
+        valueSuffixIndex >= prefixLength &&
+        referenceSuffixIndex >= prefixLength &&
+        value[valueSuffixIndex] == reference[referenceSuffixIndex]
+    ) {
+        valueSuffixIndex--
+        referenceSuffixIndex--
+    }
+
+    return DiffWindow(
+        start = prefixLength,
+        valueEndExclusive = valueSuffixIndex + 1
+    )
+}
+
+internal fun buildDiffAnnotatedAnswer(
+    value: String,
+    reference: String,
+    highlightColor: androidx.compose.ui.graphics.Color
+): AnnotatedString {
+    val diffWindow = findDiffWindow(value, reference)
+    return buildAnnotatedString {
+        if (diffWindow == null) {
+            append(value)
+            return@buildAnnotatedString
+        }
+
+        append(value.substring(0, diffWindow.start))
+        withStyle(SpanStyle(color = highlightColor, fontWeight = FontWeight.Bold)) {
+            append(value.substring(diffWindow.start, diffWindow.valueEndExclusive))
+        }
+        append(value.substring(diffWindow.valueEndExclusive))
+    }
+}
+
 @Composable
 fun ResultContent(
     state: GameUiState.ShowingResult,
     ttsManager: TtsManager?,
     onNext: () -> Unit,
-    onAutoAdvanceStart: () -> Unit
+    onExit: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val ttsReady by (ttsManager?.isReady ?: kotlinx.coroutines.flow.MutableStateFlow(false)).collectAsState()
+    var showExitDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.sentenceEs, ttsReady) {
         if (ttsReady) {
@@ -109,37 +177,114 @@ fun ResultContent(
         }
     }
 
-    LaunchedEffect(state.sentenceEs) {
-        onAutoAdvanceStart()
-    }
-
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        if (showExitDialog) {
+            ExitConfirmationDialog(
+                onConfirm = {
+                    showExitDialog = false
+                    onExit()
+                },
+                onDismiss = { showExitDialog = false }
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start
+        ) {
+            OutlinedIconButton(
+                onClick = { showExitDialog = true },
+                modifier = Modifier.semantics {
+                    contentDescription = "Return to home screen"
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Home,
+                    contentDescription = null
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         val annotated = buildHighlightedSentence(
             sentence = state.sentenceEs,
             template = state.template,
             answer = state.answer
         )
 
-        Text(
-            text = annotated,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.fillMaxWidth()
-        )
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = ResultPanel),
+            shape = RoundedCornerShape(20.dp)
+        ) {
+            Text(
+                text = annotated,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = state.sentenceEn,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth()
-        )
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = TranslationPanel),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text(
+                text = state.sentenceEn,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            )
+        }
+
+        if (state.incorrectAttempts.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.4f)
+                ),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = if (state.incorrectAttempts.size == 1) "Incorrect Answer" else "Incorrect Answers",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    state.incorrectAttempts.forEachIndexed { index, attempt ->
+                        IncorrectAttemptBlock(
+                            label = "Attempt ${index + 1}",
+                            attempt = attempt,
+                            correctAnswer = state.answer
+                        )
+                        if (index < state.incorrectAttempts.lastIndex) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    }
+                }
+            }
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -170,9 +315,61 @@ fun ResultContent(
             onClick = onNext,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = "Next question" }
+                .semantics { contentDescription = "Next question" },
+            colors = ButtonDefaults.buttonColors(containerColor = ActionTeal)
         ) {
             Text("Next")
         }
+    }
+}
+
+@Composable
+private fun IncorrectAttemptBlock(
+    label: String,
+    attempt: String,
+    correctAnswer: String
+) {
+    val answerStyle = MaterialTheme.typography.bodyLarge
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        LabeledAnnotatedLine(
+            label = "You wrote:",
+            value = buildDiffAnnotatedAnswer(attempt, correctAnswer, WrongRed),
+            textStyle = answerStyle
+        )
+        LabeledAnnotatedLine(
+            label = "Correct:",
+            value = buildDiffAnnotatedAnswer(correctAnswer, attempt, CorrectGreen),
+            textStyle = answerStyle
+        )
+    }
+}
+
+@Composable
+private fun LabeledAnnotatedLine(
+    label: String,
+    value: AnnotatedString,
+    textStyle: TextStyle
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(
+            text = label,
+            style = textStyle,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(end = 8.dp)
+        )
+        Text(
+            text = value,
+            style = textStyle,
+            modifier = Modifier.weight(1f)
+        )
     }
 }

@@ -16,6 +16,9 @@ interface LevelProgressDao {
     @Query("SELECT * FROM level_progress WHERE level = :level")
     suspend fun getByLevel(level: Int): LevelProgress?
 
+    @Query("SELECT level FROM level_progress WHERE unlocked = 1 AND level > 0 ORDER BY level ASC")
+    suspend fun getUnlockedLevelNumbers(): List<Int>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(progress: LevelProgress)
 

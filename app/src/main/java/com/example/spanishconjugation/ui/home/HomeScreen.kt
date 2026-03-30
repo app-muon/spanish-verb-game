@@ -41,13 +41,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.savedstate.SavedStateRegistryOwner
 import com.example.spanishconjugation.SpanishConjugationApp
+import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.CurrentHighlight
 import com.example.spanishconjugation.ui.theme.LockedGrey
 import com.example.spanishconjugation.viewmodel.AppViewModelFactory
+import com.example.spanishconjugation.viewmodel.GameConfig
 import com.example.spanishconjugation.viewmodel.HomeViewModel
 import com.example.spanishconjugation.viewmodel.LevelCardState
 
@@ -58,9 +61,11 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as SpanishConjugationApp
-    val owner = LocalContext.current as SavedStateRegistryOwner
+    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current)
+    val savedStateOwner = viewModelStoreOwner as SavedStateRegistryOwner
     val viewModel: HomeViewModel = viewModel(
-        factory = AppViewModelFactory(app, owner)
+        viewModelStoreOwner = viewModelStoreOwner,
+        factory = AppViewModelFactory(app, savedStateOwner)
     )
     val state by viewModel.uiState.collectAsState()
 
@@ -118,7 +123,7 @@ private fun LevelCard(
     }
 
     val statusDescription = when {
-        level.completed -> "Completed, best score ${level.bestScore} out of 30"
+        level.completed -> "Completed, best score ${level.bestScore} out of ${GameConfig.QUESTIONS_PER_ATTEMPT}"
         level.isCurrent -> "Current level, unlocked"
         level.unlocked -> "Unlocked"
         else -> "Locked"
@@ -131,7 +136,11 @@ private fun LevelCard(
             .fillMaxWidth()
             .alpha(cardAlpha)
             .semantics {
-                contentDescription = "Level ${level.level}: ${level.name}, $statusDescription"
+                contentDescription = if (level.level == QuestionRepository.RANDOM_LEVEL) {
+                    "${level.name}, $statusDescription"
+                } else {
+                    "Level ${level.level}: ${level.name}, $statusDescription"
+                }
             },
         colors = CardDefaults.cardColors(
             containerColor = if (level.isCurrent)
@@ -151,7 +160,7 @@ private fun LevelCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "${level.level}",
+                    text = if (level.level == QuestionRepository.RANDOM_LEVEL) "Random" else "${level.level}",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -185,7 +194,7 @@ private fun LevelCard(
             if (level.completed) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Best: ${level.bestScore}/30",
+                    text = "Best: ${level.bestScore}/${GameConfig.QUESTIONS_PER_ATTEMPT}",
                     style = MaterialTheme.typography.labelSmall,
                     color = CorrectGreen
                 )

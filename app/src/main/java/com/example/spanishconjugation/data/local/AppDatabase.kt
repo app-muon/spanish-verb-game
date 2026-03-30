@@ -35,8 +35,17 @@ abstract class AppDatabase : RoomDatabase() {
     private class PrepopulateCallback : Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
-            for (level in 1..13) {
-                val unlocked = if (level == 1) 1 else 0
+            seedLevels(db)
+        }
+
+        override fun onOpen(db: SupportSQLiteDatabase) {
+            super.onOpen(db)
+            seedLevels(db)
+        }
+
+        private fun seedLevels(db: SupportSQLiteDatabase) {
+            for (level in 0..13) {
+                val unlocked = if (level <= 1) 1 else 0
                 db.execSQL(
                     "INSERT OR IGNORE INTO level_progress (level, unlocked, completed, bestScore) VALUES (?, ?, 0, 0)",
                     arrayOf(level, unlocked)

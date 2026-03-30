@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.WrongRed
+import com.example.spanishconjugation.viewmodel.GameConfig
 import com.example.spanishconjugation.viewmodel.GameUiState
 import com.example.spanishconjugation.viewmodel.IncorrectRecord
 
@@ -34,10 +35,11 @@ import com.example.spanishconjugation.viewmodel.IncorrectRecord
 fun LevelEndContent(
     state: GameUiState.LevelEnd,
     onTryAgain: () -> Unit,
-    onBackToHome: () -> Unit
+    onBackToHome: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     LazyColumn(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -66,7 +68,7 @@ fun LevelEndContent(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
-                if (state.levelNum < 13) {
+                if (state.levelNum in 1 until GameConfig.MAX_STANDARD_LEVEL) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "Next level unlocked!",
@@ -84,7 +86,7 @@ fun LevelEndContent(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "You need 28/${state.totalQuestions} to advance.",
+                    text = "You need ${GameConfig.PASS_THRESHOLD}/${state.totalQuestions} to advance.",
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

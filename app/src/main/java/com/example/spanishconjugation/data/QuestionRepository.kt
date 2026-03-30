@@ -9,6 +9,10 @@ import java.io.InputStreamReader
 
 open class QuestionRepository(private val context: Context?) {
 
+    companion object {
+        const val RANDOM_LEVEL = 0
+    }
+
     private var cachedData: QuestionsData? = null
     private var questionMap: Map<String, Question> = emptyMap()
 
@@ -16,7 +20,16 @@ open class QuestionRepository(private val context: Context?) {
         if (cachedData != null) return
         val stream = context!!.assets.open("questions.json")
         val reader = InputStreamReader(stream, Charsets.UTF_8)
-        val data = reader.use { Gson().fromJson(it, QuestionsData::class.java) }
+        val rawData = reader.use { Gson().fromJson(it, QuestionsData::class.java) }
+        val data = QuestionsData(
+            levels = rawData.levels.map { level ->
+                level.copy(
+                    questions = level.questions.map { question ->
+                        question.copy(level = level.level)
+                    }
+                )
+            }
+        )
         cachedData = data
         questionMap = data.levels
             .flatMap { it.questions }
@@ -30,11 +43,26 @@ open class QuestionRepository(private val context: Context?) {
 
     open fun getLevel(levelNum: Int): Level {
         ensureLoaded()
+        if (levelNum == RANDOM_LEVEL) {
+            return Level(
+                level = RANDOM_LEVEL,
+                name = "Random",
+                tense = "Mixed Practice",
+                grammarNote = "Thirty questions selected at random from the levels you have already unlocked.",
+                questions = emptyList()
+            )
+        }
         return cachedData!!.levels.first { it.level == levelNum }
     }
 
-    open fun getQuestionsForAttempt(levelNum: Int): List<Question> {
+    open fun getQuestionsForAttempt(levelNum: Int, unlockedLevels: List<Int> = emptyList()): List<Question> {
         ensureLoaded()
+        if (levelNum == RANDOM_LEVEL) {
+            val pool = cachedData!!.levels
+                .filter { it.level in unlockedLevels }
+                .flatMap { it.questions }
+            return pool.shuffled().take(30)
+        }
         val level = getLevel(levelNum)
         return level.questions.shuffled().take(30)
     }
