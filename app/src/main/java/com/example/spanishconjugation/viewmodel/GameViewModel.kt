@@ -53,7 +53,8 @@ sealed class GameUiState {
     data class ShowingResult(
         val sentenceEs: String,
         val sentenceEn: String,
-        val answer: String
+        val answer: String,
+        val template: String
     ) : GameUiState()
 
     data class LevelEnd(
@@ -178,7 +179,8 @@ class GameViewModel(
                     _uiState.value = GameUiState.ShowingResult(
                         sentenceEs = q.sentenceEs,
                         sentenceEn = q.sentenceEn,
-                        answer = q.answer
+                        answer = q.answer,
+                        template = q.template
                     )
                 } else {
                     showLevelEnd()
@@ -276,7 +278,8 @@ class GameViewModel(
         _uiState.value = GameUiState.ShowingResult(
             sentenceEs = q.sentenceEs,
             sentenceEn = q.sentenceEn,
-            answer = q.answer
+            answer = q.answer,
+            template = q.template
         )
     }
 
