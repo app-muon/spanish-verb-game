@@ -4,19 +4,23 @@ Android app for practicing Spanish verb conjugation through progressively unlock
 
 ## What It Does
 
-- Presents 13 playable levels covering Spanish tenses and moods from present indicative through subjunctive and imperative forms.
-- Draws 30 random questions per level attempt from the bundled question bank.
+- Presents 13 standard playable levels covering Spanish tenses and moods from present indicative through subjunctive and imperative forms.
+- Adds a `Random` mode at the top of the home screen that pulls 30 questions from currently unlocked levels.
+- Draws 30 questions per attempt.
 - Gives the player two attempts per question.
-- Tracks score during a run and requires `28/30` to pass a level.
-- Unlocks the next level when the current one is passed.
+- Tracks score during a run and requires `28/30` to pass a standard level.
+- Unlocks the next standard level when the current one is passed.
 - Saves unlock state, completion state, and best score locally with Room.
+- Shows the tense, infinitive, person prompt, and sentence with a missing verb on the question screen.
 - Shows the correct Spanish sentence and English translation after each question.
+- Shows any incorrect attempt(s) on the result screen with the differences highlighted.
 - Uses Android Text-to-Speech to read Spanish example sentences aloud on the result screen.
 - Includes accented-character input buttons (`á`, `é`, `í`, `ó`, `ú`, `ñ`) for answer entry.
+- Lets the player leave a test from the game screen, with a confirmation dialog before progress is discarded.
 
 ## Current Data Set
 
-- 13 playable levels are exposed in the app.
+- 13 standard playable levels are exposed in the app, plus a `Random` practice mode.
 - The bundled `questions.json` asset currently contains roughly 6,969 questions in total.
 - One extra level entry exists in the asset file but has no questions, so it is ignored by the repository and not shown in the UI.
 
@@ -35,27 +39,32 @@ Android app for practicing Spanish verb conjugation through progressively unlock
 
 ```text
 app/
-├── src/main/java/com/example/spanishconjugation/
-│   ├── data/                 # Question loading and domain models
-│   ├── data/local/           # Room database and DAO
-│   ├── navigation/           # App navigation graph
-│   ├── ui/home/              # Home screen with level cards
-│   ├── ui/game/              # Intro, question, result, and level-end UI
-│   ├── util/                 # Text-to-speech wrapper
-│   ├── viewmodel/            # Home and game view models
-│   ├── MainActivity.kt
-│   └── SpanishConjugationApp.kt
-└── src/main/assets/questions.json
+|-- src/main/java/com/example/spanishconjugation/
+|   |-- data/                 # Question loading and domain models
+|   |-- data/local/           # Room database and DAO
+|   |-- navigation/           # App navigation graph
+|   |-- ui/home/              # Home screen with level cards
+|   |-- ui/game/              # Intro, question, result, and level-end UI
+|   |-- util/                 # Text-to-speech wrapper
+|   |-- viewmodel/            # Home and game view models
+|   |-- MainActivity.kt
+|   `-- SpanishConjugationApp.kt
+`-- src/main/assets/questions.json
 ```
 
 ## Gameplay Flow
 
-1. The home screen shows all levels and their lock/completion state.
-2. Selecting an unlocked level opens a short intro with the tense name and grammar note.
-3. Each run uses 30 shuffled questions from that level.
-4. Correct answers on either attempt count toward the score.
-5. After each question, the app shows the completed Spanish sentence, the English translation, and optional TTS playback.
-6. At the end of the run, the app shows the score and any incorrect answers.
+1. The home screen shows all standard levels and their lock/completion state.
+2. A `Random` card appears first and builds a mixed test from unlocked levels.
+3. Selecting an unlocked level opens a short intro with the tense name and grammar note.
+4. Each run uses 30 shuffled questions.
+5. In standard levels, all 30 questions come from that level. In `Random`, they are drawn from unlocked levels.
+6. Each question shows the tense, infinitive, person prompt, and sentence with a missing verb.
+7. Correct answers on either attempt count toward the score.
+8. After each question, the app shows the completed Spanish sentence, the English translation, and optional TTS playback.
+9. Progression from the result screen is manual via `Next`.
+10. The player can exit a running test with the home icon and a confirmation prompt.
+11. At the end of the run, the app shows the score and any incorrect answers.
 
 ## Requirements
 
@@ -98,8 +107,9 @@ Run instrumentation tests with:
 
 - The app is fully offline; questions are loaded from `app/src/main/assets/questions.json`.
 - Progress is stored locally in the Room database `spanish_conjugation.db`.
-- Level 1 is pre-unlocked when the database is created.
+- `Random` and Level 1 are pre-unlocked when the database is created.
 - Answer checking trims whitespace and ignores letter case, but accented characters still matter because the app compares the actual strings.
+- The `Random` mode does not unlock the next standard level; it is a mixed practice mode with its own best score.
 
 ## License
 
