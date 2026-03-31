@@ -302,6 +302,41 @@ class GameViewModelTest {
         assertFalse(fakeDao.levels[2]!!.unlocked)
     }
 
+    @Test
+    fun levelEnd_includesAllIncorrectAnswersForMissedQuestion() = runTest {
+        val vm = createViewModel()
+        vm.startLevel(1)
+        vm.beginQuestions()
+
+        vm.submitAnswer("wrong1")
+        vm.submitAnswer("wrong2")
+        advanceUntilIdle()
+
+        assertTrue(vm.uiState.value is GameUiState.ShowingResult)
+        vm.advanceFromResult()
+        advanceUntilIdle()
+
+        val state = vm.uiState.value
+        assertTrue("Expected Questioning, got $state", state is GameUiState.Questioning)
+
+        repeat(29) {
+            val questionState = vm.uiState.value as GameUiState.Questioning
+            val question = fakeRepository.lastDrawnQuestions[questionState.questionIndex - 1]
+            vm.submitAnswer(question.answer)
+            advanceUntilIdle()
+            if (vm.uiState.value is GameUiState.ShowingResult) {
+                vm.advanceFromResult()
+                advanceUntilIdle()
+            }
+        }
+
+        val endState = vm.uiState.value
+        assertTrue("Expected LevelEnd, got $endState", endState is GameUiState.LevelEnd)
+        val incorrectAnswers = (endState as GameUiState.LevelEnd).incorrectAnswers
+        assertEquals(1, incorrectAnswers.size)
+        assertEquals(listOf("wrong1", "wrong2"), incorrectAnswers.single().userAnswers)
+    }
+
     // -- Fakes --
 
     class FakeLevelProgressDao : LevelProgressDao {

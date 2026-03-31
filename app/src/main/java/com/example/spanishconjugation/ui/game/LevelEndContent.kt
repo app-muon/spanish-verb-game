@@ -157,17 +157,33 @@ private fun IncorrectAnswerCard(record: IncorrectRecord) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(4.dp))
-            Row {
-                Text(
-                    text = "Your answer: ",
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Text(
-                    text = record.userAnswer,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = WrongRed,
-                    fontWeight = FontWeight.Bold
-                )
+            record.userAnswers.forEachIndexed { index, userAnswer ->
+                Row {
+                    Text(
+                        text = if (index == 0) "Your answer: " else "Your answer ${index + 1}: ",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = userAnswer,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WrongRed,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            if (record.userAnswers.isEmpty()) {
+                Row {
+                    Text(
+                        text = "Your answer: ",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = "-",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WrongRed,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
             Row {
                 Text(

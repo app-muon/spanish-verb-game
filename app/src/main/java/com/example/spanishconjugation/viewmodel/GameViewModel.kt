@@ -9,6 +9,7 @@ import com.example.spanishconjugation.data.local.LevelProgressDao
 import com.example.spanishconjugation.data.local.LevelProgress
 import com.example.spanishconjugation.data.model.Question
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,7 +26,7 @@ data class IncorrectRecord(
     val questionId: String,
     val template: String,
     val infinitive: String,
-    val userAnswer: String,
+    val userAnswers: List<String>,
     val correctAnswer: String
 )
 
@@ -291,7 +292,7 @@ class GameViewModel(
                         questionId = question.id,
                         template = question.template,
                         infinitive = question.infinitive,
-                        userAnswer = userInput.trim(),
+                        userAnswers = currentIncorrectAttempts,
                         correctAnswer = question.answer
                     )
                 )
@@ -443,8 +444,24 @@ class GameViewModel(
 
     private fun deserializeIncorrect(json: String?): MutableList<IncorrectRecord> {
         if (json.isNullOrEmpty() || json == "[]") return mutableListOf()
-        val type = object : TypeToken<List<IncorrectRecord>>() {}.type
-        return Gson().fromJson<List<IncorrectRecord>>(json, type).toMutableList()
+        val jsonArray = JsonParser.parseString(json).asJsonArray
+        return jsonArray.map { element ->
+            val obj = element.asJsonObject
+            val legacyUserAnswer = obj.get("userAnswer")?.takeIf { !it.isJsonNull }?.asString
+            val userAnswers = obj.getAsJsonArray("userAnswers")
+                ?.map { answerElement -> answerElement.asString }
+                ?.takeIf { it.isNotEmpty() }
+                ?: legacyUserAnswer?.let(::listOf)
+                ?: emptyList()
+
+            IncorrectRecord(
+                questionId = obj.get("questionId").asString,
+                template = obj.get("template").asString,
+                infinitive = obj.get("infinitive").asString,
+                userAnswers = userAnswers,
+                correctAnswer = obj.get("correctAnswer").asString
+            )
+        }.toMutableList()
     }
 
     private fun serializeStringList(values: List<String>): String {
