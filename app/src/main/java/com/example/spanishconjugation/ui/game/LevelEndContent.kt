@@ -25,9 +25,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.WrongRed
-import com.example.spanishconjugation.viewmodel.GameConfig
 import com.example.spanishconjugation.viewmodel.GameUiState
 import com.example.spanishconjugation.viewmodel.IncorrectRecord
 

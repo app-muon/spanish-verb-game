@@ -332,7 +332,7 @@ class GameViewModelTest {
         }
     }
 
-    class FakeQuestionRepository : QuestionRepository(null) {
+    class FakeQuestionRepository : QuestionRepository() {
         var lastDrawnQuestions: List<Question> = emptyList()
 
         private fun makeQuestions(levelNum: Int): List<Question> {

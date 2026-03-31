@@ -45,12 +45,12 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.savedstate.SavedStateRegistryOwner
 import com.example.spanishconjugation.SpanishConjugationApp
+import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.CurrentHighlight
 import com.example.spanishconjugation.ui.theme.LockedGrey
 import com.example.spanishconjugation.viewmodel.AppViewModelFactory
-import com.example.spanishconjugation.viewmodel.GameConfig
 import com.example.spanishconjugation.viewmodel.HomeViewModel
 import com.example.spanishconjugation.viewmodel.LevelCardState
 

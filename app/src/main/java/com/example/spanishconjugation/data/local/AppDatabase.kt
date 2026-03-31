@@ -5,6 +5,8 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.spanishconjugation.config.GameConfig
+import com.example.spanishconjugation.data.QuestionRepository
 
 @Database(entities = [LevelProgress::class], version = 1, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
@@ -44,7 +46,7 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         private fun seedLevels(db: SupportSQLiteDatabase) {
-            for (level in 0..13) {
+            for (level in QuestionRepository.RANDOM_LEVEL..GameConfig.MAX_STANDARD_LEVEL) {
                 val unlocked = if (level <= 1) 1 else 0
                 db.execSQL(
                     "INSERT OR IGNORE INTO level_progress (level, unlocked, completed, bestScore) VALUES (?, ?, 0, 0)",

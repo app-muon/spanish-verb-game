@@ -3,6 +3,7 @@ package com.example.spanishconjugation.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.data.local.LevelProgressDao
 import com.example.spanishconjugation.data.local.LevelProgress
@@ -15,14 +16,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-object GameConfig {
-    const val QUESTIONS_PER_ATTEMPT = 30
-    const val PASS_THRESHOLD = 28
-    const val FIRST_WRONG_DELAY_MS = 700L
-    const val FINAL_WRONG_DELAY_MS = 1000L
-    const val MAX_STANDARD_LEVEL = 13
-}
 
 enum class FeedbackState {
     NONE, CORRECT_FIRST, WRONG_FIRST, CORRECT_SECOND, WRONG_SECOND
@@ -108,7 +101,6 @@ class GameViewModel(
     }
 
     fun startLevel(levelNum: Int) {
-        levelEndJob?.cancel()
         val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
 
         if (savedLevel != null && savedLevel == levelNum) {
@@ -373,7 +365,7 @@ class GameViewModel(
     private fun subjectPromptFor(question: Question): String {
         return when (question.person to question.number) {
             "1" to "Sing" -> "yo"
-            "2" to "Sing" -> "tú / usted"
+            "2" to "Sing" -> "tú"
             "3" to "Sing" -> "él / ella / usted"
             "1" to "Plur" -> "nosotros / nosotras"
             "2" to "Plur" -> "vosotros / vosotras"
@@ -434,7 +426,6 @@ class GameViewModel(
 
     fun clearGameState() {
         autoAdvanceJob?.cancel()
-        levelEndJob?.cancel()
         savedStateHandle.remove<Int>(KEY_LEVEL_NUM)
         savedStateHandle.remove<ArrayList<String>>(KEY_QUESTION_IDS)
         savedStateHandle.remove<String>(KEY_PHASE)

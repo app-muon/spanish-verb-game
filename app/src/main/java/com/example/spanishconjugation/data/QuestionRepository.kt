@@ -1,13 +1,24 @@
 package com.example.spanishconjugation.data
 
 import android.content.Context
+import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.model.Level
 import com.example.spanishconjugation.data.model.Question
 import com.example.spanishconjugation.data.model.QuestionsData
 import com.google.gson.Gson
 import java.io.InputStreamReader
 
-open class QuestionRepository(private val context: Context?) {
+open class QuestionRepository {
+
+    private val context: Context?
+
+    constructor(context: Context) {
+        this.context = context
+    }
+
+    protected constructor() {
+        this.context = null
+    }
 
     companion object {
         const val RANDOM_LEVEL = 0
@@ -18,7 +29,9 @@ open class QuestionRepository(private val context: Context?) {
 
     private fun ensureLoaded() {
         if (cachedData != null) return
-        val stream = context!!.assets.open("questions.json")
+        val stream = requireNotNull(context) {
+            "QuestionRepository requires a Context when loading bundled questions."
+        }.assets.open("questions.json")
         val reader = InputStreamReader(stream, Charsets.UTF_8)
         val rawData = reader.use { Gson().fromJson(it, QuestionsData::class.java) }
         val data = QuestionsData(
@@ -61,10 +74,10 @@ open class QuestionRepository(private val context: Context?) {
             val pool = cachedData!!.levels
                 .filter { it.level in unlockedLevels }
                 .flatMap { it.questions }
-            return pool.shuffled().take(30)
+            return pool.shuffled().take(GameConfig.QUESTIONS_PER_ATTEMPT)
         }
         val level = getLevel(levelNum)
-        return level.questions.shuffled().take(30)
+        return level.questions.shuffled().take(GameConfig.QUESTIONS_PER_ATTEMPT)
     }
 
     open fun getQuestionsByIds(ids: List<String>): List<Question> {

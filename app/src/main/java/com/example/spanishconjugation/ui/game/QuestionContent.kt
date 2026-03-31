@@ -5,6 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -256,6 +259,11 @@ fun QuestionContent(
         Spacer(modifier = Modifier.height(24.dp))
 
         val isInputEnabled = state.feedback == FeedbackState.NONE
+        val submitCurrentAnswer = {
+            if (isInputEnabled && textFieldValue.text.isNotBlank()) {
+                onSubmit(textFieldValue.text)
+            }
+        }
 
         val accentChars = listOf("\u00e1", "\u00e9", "\u00ed", "\u00f3", "\u00fa", "\u00f1")
         val accentLabels = listOf("a with accent", "e with accent", "i with accent", "o with accent", "u with accent", "n with tilde")
@@ -272,13 +280,6 @@ fun QuestionContent(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "Your answer",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = inputBorderColor,
-                    fontWeight = FontWeight.SemiBold
-                )
-
                 Box(
                     modifier = Modifier.offset { IntOffset(shakeOffset.value.toInt(), 0) }
                 ) {
@@ -290,6 +291,10 @@ fun QuestionContent(
                         },
                         enabled = isInputEnabled,
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(
+                            onDone = { submitCurrentAnswer() }
+                        ),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = inputBorderColor,
                             unfocusedBorderColor = inputBorderColor,
@@ -308,35 +313,32 @@ fun QuestionContent(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    accentChars.chunked(3).forEachIndexed { rowIndex, chars ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            chars.forEachIndexed { columnIndex, char ->
-                                val index = rowIndex * 3 + columnIndex
-                                OutlinedButton(
-                                    onClick = {
-                                        val cursorPos = textFieldValue.selection.start
-                                        val before = textFieldValue.text.substring(0, cursorPos)
-                                        val after = textFieldValue.text.substring(cursorPos)
-                                        val newText = before + char + after
-                                        val newCursor = cursorPos + char.length
-                                        textFieldValue = TextFieldValue(
-                                            text = newText,
-                                            selection = TextRange(newCursor)
-                                        )
-                                        onInputChange(newText)
-                                    },
-                                    enabled = isInputEnabled,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .semantics {
-                                            contentDescription = "Insert ${accentLabels[index]}"
-                                        }
-                                ) {
-                                    Text(char, style = MaterialTheme.typography.titleMedium)
-                                }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        accentChars.forEachIndexed { index, char ->
+                            OutlinedButton(
+                                onClick = {
+                                    val cursorPos = textFieldValue.selection.start
+                                    val before = textFieldValue.text.substring(0, cursorPos)
+                                    val after = textFieldValue.text.substring(cursorPos)
+                                    val newText = before + char + after
+                                    val newCursor = cursorPos + char.length
+                                    textFieldValue = TextFieldValue(
+                                        text = newText,
+                                        selection = TextRange(newCursor)
+                                    )
+                                    onInputChange(newText)
+                                },
+                                enabled = isInputEnabled,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .semantics {
+                                        contentDescription = "Insert ${accentLabels[index]}"
+                                    }
+                            ) {
+                                Text(char, style = MaterialTheme.typography.titleMedium)
                             }
                         }
                     }
@@ -347,7 +349,7 @@ fun QuestionContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { onSubmit(textFieldValue.text) },
+            onClick = submitCurrentAnswer,
             enabled = isInputEnabled && textFieldValue.text.isNotBlank(),
             modifier = Modifier
                 .fillMaxWidth()
