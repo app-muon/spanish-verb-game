@@ -8,10 +8,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.spanishconjugation.ui.home.HomeScreen
 import com.example.spanishconjugation.ui.game.GameScreen
+import com.example.spanishconjugation.ui.settings.SettingsScreen
 
 object Routes {
     const val HOME = "home"
     const val GAME = "game/{levelNum}"
+    const val SETTINGS = "settings"
     fun game(levelNum: Int) = "game/$levelNum"
 }
 
@@ -22,7 +24,15 @@ fun AppNavGraph(navController: NavHostController) {
             HomeScreen(
                 onLevelSelected = { levelNum ->
                     navController.navigate(Routes.game(levelNum))
+                },
+                onSettingsClick = {
+                    navController.navigate(Routes.SETTINGS)
                 }
+            )
+        }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
+                onBack = { navController.popBackStack() }
             )
         }
         composable(

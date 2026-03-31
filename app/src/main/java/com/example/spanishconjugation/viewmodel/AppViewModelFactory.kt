@@ -19,9 +19,11 @@ class AppViewModelFactory(
     ): T {
         return when {
             modelClass.isAssignableFrom(GameViewModel::class.java) ->
-                GameViewModel(app.dao, app.questionRepository, handle) as T
+                GameViewModel(app.dao, app.questionRepository, handle, app.dailyQuestRepository) as T
             modelClass.isAssignableFrom(HomeViewModel::class.java) ->
-                HomeViewModel(app.dao, app.questionRepository) as T
+                HomeViewModel(app.dao, app.questionRepository, app.dailyQuestRepository, app.settingsRepository) as T
+            modelClass.isAssignableFrom(SettingsViewModel::class.java) ->
+                SettingsViewModel(app.settingsRepository) as T
             else -> throw IllegalArgumentException("Unknown ViewModel: $modelClass")
         }
     }

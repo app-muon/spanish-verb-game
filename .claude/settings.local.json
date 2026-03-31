@@ -9,7 +9,12 @@
       "Bash(JAVA_HOME=\"C:/Program Files/Android/Android Studio/jbr\" ./gradlew assembleDebug)",
       "Bash(JAVA_HOME=\"C:/Program Files/Android/Android Studio/jbr\" ./gradlew testDebugUnitTest)",
       "Bash(find C:/Users/oc313/Dropbox/AndroidStudioProjects/spanish-conjugation/app/build/test-results -name *.xml -exec cat {})",
-      "Bash(2)"
+      "Bash(2)",
+      "Bash(./gradlew compileDebugKotlin)",
+      "Read(//c/Program Files/Android/Android Studio/jbr/**)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/oc313/Dropbox/AndroidStudioProjects/spanish-conjugation/$LOCALAPPDATA/**)",
+      "Bash(JAVA_HOME=\"/c/Program Files/Android/Android Studio/jbr\" ./gradlew compileDebugKotlin)"
     ]
   }
 }

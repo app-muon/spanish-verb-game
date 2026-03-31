@@ -4,14 +4,20 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
 
-@Database(entities = [LevelProgress::class], version = 1, exportSchema = true)
+@Database(
+    entities = [LevelProgress::class, DailyQuestEntity::class, StreakStateEntity::class],
+    version = 2,
+    exportSchema = true
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun levelProgressDao(): LevelProgressDao
+    abstract fun dailyQuestDao(): DailyQuestDao
 
     companion object {
         @Volatile
@@ -30,7 +36,33 @@ abstract class AppDatabase : RoomDatabase() {
                 "spanish_conjugation.db"
             )
                 .addCallback(PrepopulateCallback())
+                .addMigrations(MIGRATION_1_2)
                 .build()
+        }
+
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS daily_quest (
+                        date TEXT NOT NULL PRIMARY KEY,
+                        type TEXT NOT NULL,
+                        targetCount INTEGER NOT NULL,
+                        targetLevelId INTEGER,
+                        progressCount INTEGER NOT NULL,
+                        status TEXT NOT NULL,
+                        isRecoveryQuest INTEGER NOT NULL
+                    )
+                """.trimIndent())
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS streak_state (
+                        id INTEGER NOT NULL PRIMARY KEY,
+                        currentStreak INTEGER NOT NULL,
+                        lastCompletedDate TEXT,
+                        recoveryPendingFromDate TEXT,
+                        streakLostOnDate TEXT
+                    )
+                """.trimIndent())
+            }
         }
     }
 

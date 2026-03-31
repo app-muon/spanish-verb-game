@@ -1,10 +1,5 @@
 package com.example.spanishconjugation.ui.home
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,15 +11,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -48,8 +46,10 @@ import com.example.spanishconjugation.SpanishConjugationApp
 import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.ui.theme.CorrectGreen
-import com.example.spanishconjugation.ui.theme.CurrentHighlight
+import com.example.spanishconjugation.ui.theme.LevelCardBlue
+import com.example.spanishconjugation.ui.theme.LevelCardBlueLight
 import com.example.spanishconjugation.ui.theme.LockedGrey
+import com.example.spanishconjugation.data.DailyQuestUiState
 import com.example.spanishconjugation.viewmodel.AppViewModelFactory
 import com.example.spanishconjugation.viewmodel.HomeViewModel
 import com.example.spanishconjugation.viewmodel.LevelCardState
@@ -57,7 +57,8 @@ import com.example.spanishconjugation.viewmodel.LevelCardState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onLevelSelected: (Int) -> Unit
+    onLevelSelected: (Int) -> Unit,
+    onSettingsClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as SpanishConjugationApp
@@ -68,11 +69,20 @@ fun HomeScreen(
         factory = AppViewModelFactory(app, savedStateOwner)
     )
     val state by viewModel.uiState.collectAsState()
+    val questState by viewModel.questState.collectAsState()
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Spanish Conjugation") }
+                title = { Text("Spanish Conjugation") },
+                actions = {
+                    IconButton(onClick = onSettingsClick) {
+                        Icon(
+                            Icons.Filled.Settings,
+                            contentDescription = "Settings"
+                        )
+                    }
+                }
             )
         }
     ) { padding ->
@@ -85,6 +95,12 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
+            val qs = questState
+            if (qs is DailyQuestUiState.Active) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    DailyQuestCard(state = qs)
+                }
+            }
             items(state.levels, key = { it.level }) { level ->
                 LevelCard(
                     level = level,
@@ -105,26 +121,13 @@ private fun LevelCard(
     val cardAlpha = if (level.unlocked) 1f else 0.5f
 
     val borderColor = when {
-        level.isCurrent -> {
-            val transition = rememberInfiniteTransition(label = "pulse")
-            val alpha by transition.animateFloat(
-                initialValue = 0.4f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(800),
-                    repeatMode = RepeatMode.Reverse
-                ),
-                label = "pulseAlpha"
-            )
-            CurrentHighlight.copy(alpha = alpha)
-        }
         level.completed -> CorrectGreen
+        level.unlocked -> LevelCardBlue.copy(alpha = 0.55f)
         else -> Color.Transparent
     }
 
     val statusDescription = when {
         level.completed -> "Completed, best score ${level.bestScore} out of ${GameConfig.QUESTIONS_PER_ATTEMPT}"
-        level.isCurrent -> "Current level, unlocked"
         level.unlocked -> "Unlocked"
         else -> "Locked"
     }
@@ -143,12 +146,13 @@ private fun LevelCard(
                 }
             },
         colors = CardDefaults.cardColors(
-            containerColor = if (level.isCurrent)
-                MaterialTheme.colorScheme.primaryContainer
-            else
+            containerColor = if (level.unlocked) {
+                LevelCardBlueLight
+            } else {
                 MaterialTheme.colorScheme.surfaceVariant
+            }
         ),
-        border = if (borderColor != Color.Transparent)
+        border = if (level.unlocked || borderColor != Color.Transparent)
             androidx.compose.foundation.BorderStroke(2.dp, borderColor)
         else null
     ) {

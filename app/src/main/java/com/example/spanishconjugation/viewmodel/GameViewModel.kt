@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.spanishconjugation.config.GameConfig
+import com.example.spanishconjugation.data.DailyQuestRepository
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.data.local.LevelProgressDao
 import com.example.spanishconjugation.data.local.LevelProgress
@@ -73,7 +74,8 @@ sealed class GameUiState {
 class GameViewModel(
     private val dao: LevelProgressDao,
     private val repository: QuestionRepository,
-    private val savedStateHandle: SavedStateHandle
+    private val savedStateHandle: SavedStateHandle,
+    private val dailyQuestRepository: DailyQuestRepository? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<GameUiState>(GameUiState.Loading)
@@ -99,6 +101,7 @@ class GameViewModel(
         private const val KEY_INPUT_TEXT = "savedInputText"
         private const val KEY_INCORRECT_JSON = "savedIncorrectAnswersJson"
         private const val KEY_CURRENT_INCORRECT_ATTEMPTS_JSON = "savedCurrentIncorrectAttemptsJson"
+        private const val KEY_DAILY_QUEST_RUN_CREDITED = "savedDailyQuestRunCredited"
     }
 
     fun startLevel(levelNum: Int) {
@@ -139,6 +142,7 @@ class GameViewModel(
             savedStateHandle[KEY_INPUT_TEXT] = ""
             savedStateHandle[KEY_INCORRECT_JSON] = "[]"
             savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
+            savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = false
 
             _uiState.value = GameUiState.LevelIntro(
                 levelNum = levelNum,
@@ -209,7 +213,9 @@ class GameViewModel(
                     showLevelEnd()
                 }
             }
-            "end" -> showLevelEnd()
+            "end" -> showLevelEnd(
+                awardDailyQuestCredit = savedStateHandle.get<Boolean>(KEY_DAILY_QUEST_RUN_CREDITED) != true
+            )
             else -> initFreshLevel(levelNum)
         }
     }
@@ -223,6 +229,7 @@ class GameViewModel(
         savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
         savedStateHandle[KEY_INPUT_TEXT] = ""
         savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
+        savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = false
         showCurrentQuestion("")
     }
 
@@ -383,7 +390,7 @@ class GameViewModel(
         }
     }
 
-    private fun showLevelEnd() {
+    private fun showLevelEnd(awardDailyQuestCredit: Boolean = true) {
         savedStateHandle[KEY_PHASE] = "end"
         val finalLevelNum = currentLevelNum
         val finalScore = score
@@ -414,6 +421,10 @@ class GameViewModel(
                     dao.upsert(current.copy(bestScore = finalScore))
                 }
             }
+            if (awardDailyQuestCredit) {
+                dailyQuestRepository?.onRunCompleted(finalLevelNum)
+                savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = true
+            }
         }
 
         _uiState.value = GameUiState.LevelEnd(
@@ -436,6 +447,7 @@ class GameViewModel(
         savedStateHandle.remove<String>(KEY_INPUT_TEXT)
         savedStateHandle.remove<String>(KEY_INCORRECT_JSON)
         savedStateHandle.remove<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
+        savedStateHandle.remove<Boolean>(KEY_DAILY_QUEST_RUN_CREDITED)
     }
 
     private fun serializeIncorrect(records: List<IncorrectRecord>): String {
