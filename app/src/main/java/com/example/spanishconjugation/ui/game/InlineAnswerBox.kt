@@ -6,24 +6,23 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 
 internal val InlineAnswerPlaceholderWidth = 8.5f
 internal val InlineAnswerPlaceholderHeight = 2.2f
@@ -32,33 +31,21 @@ internal const val InlineAnswerVerticalOffsetPx = -2
 
 @Composable
 internal fun ReadOnlyInlineAnswerBox(
-    text: AnnotatedString,
+    value: String,
     borderColor: Color,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier.offset {
-            IntOffset(0, InlineAnswerVerticalOffsetPx)
-        }
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(2.dp, borderColor, RoundedCornerShape(10.dp))
-                .background(
-                    color = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(10.dp)
-                )
-                .padding(horizontal = 10.dp, vertical = 2.dp)
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
+    EditableInlineAnswerBox(
+        value = TextFieldValue(value),
+        onValueChange = {},
+        enabled = true,
+        readOnly = true,
+        borderColor = borderColor,
+        textColor = borderColor,
+        cursorBrush = SolidColor(Color.Transparent),
+        focusRequester = null,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -66,9 +53,11 @@ internal fun EditableInlineAnswerBox(
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     enabled: Boolean,
+    readOnly: Boolean = false,
     borderColor: Color,
+    textColor: Color = MaterialTheme.colorScheme.onSurface,
     cursorBrush: Brush,
-    focusRequester: FocusRequester,
+    focusRequester: FocusRequester?,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions(),
     modifier: Modifier = Modifier
@@ -82,17 +71,24 @@ internal fun EditableInlineAnswerBox(
             value = value,
             onValueChange = onValueChange,
             enabled = enabled,
+            readOnly = readOnly,
             singleLine = true,
             textStyle = MaterialTheme.typography.headlineSmall.copy(
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface
+                color = textColor
             ),
             cursorBrush = cursorBrush,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             modifier = Modifier
                 .fillMaxWidth()
-                .focusRequester(focusRequester),
+                .then(
+                    if (focusRequester != null) {
+                        Modifier.focusRequester(focusRequester)
+                    } else {
+                        Modifier
+                    }
+                ),
             decorationBox = { innerTextField ->
                 Box(
                     modifier = Modifier

@@ -21,6 +21,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
@@ -189,9 +190,9 @@ fun ResultContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(horizontal = 24.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Top
     ) {
         if (showExitDialog) {
             ExitConfirmationDialog(
@@ -205,7 +206,8 @@ fun ResultContent(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Start
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             OutlinedIconButton(
                 onClick = { showExitDialog = true },
@@ -218,9 +220,31 @@ fun ResultContent(
                     contentDescription = null
                 )
             }
+
+            Text(
+                text = "Question ${state.questionIndex} / ${state.totalQuestions}",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 12.dp)
+            )
+
+            Text(
+                text = "Score: ${state.score}",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LinearProgressIndicator(
+            progress = { state.questionIndex.toFloat() / state.totalQuestions },
+            modifier = Modifier.fillMaxWidth(),
+            color = ActionTeal
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -285,11 +309,7 @@ fun ResultContent(
                         )
                     ) {
                         ReadOnlyInlineAnswerBox(
-                            text = buildAnnotatedString {
-                                withStyle(SpanStyle(color = CorrectGreen, fontWeight = FontWeight.Bold)) {
-                                    append(state.answer)
-                                }
-                            },
+                            value = state.answer,
                             borderColor = PromptBorder
                         )
                     }

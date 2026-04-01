@@ -54,6 +54,8 @@ sealed class GameUiState {
     ) : GameUiState()
 
     data class ShowingResult(
+        val questionIndex: Int,
+        val totalQuestions: Int,
         val tense: String,
         val template: String,
         val infinitive: String,
@@ -61,7 +63,8 @@ sealed class GameUiState {
         val sentenceEs: String,
         val sentenceEn: String,
         val answer: String,
-        val incorrectAttempts: List<String>
+        val incorrectAttempts: List<String>,
+        val score: Int
     ) : GameUiState()
 
     data class LevelEnd(
@@ -210,6 +213,8 @@ class GameViewModel(
                     if (currentIndex < questions.size) {
                         val q = questions[currentIndex]
                         _uiState.value = GameUiState.ShowingResult(
+                            questionIndex = currentIndex + 1,
+                            totalQuestions = questions.size,
                             tense = tenseFor(q),
                             template = q.template,
                             infinitive = q.infinitive,
@@ -219,7 +224,8 @@ class GameViewModel(
                             answer = q.answer,
                             incorrectAttempts = deserializeStringList(
                                 savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-                            )
+                            ),
+                            score = score
                         )
                     } else {
                         showLevelEnd()
@@ -338,6 +344,8 @@ class GameViewModel(
         val q = questions[currentIndex]
         savedStateHandle[KEY_PHASE] = "result"
         _uiState.value = GameUiState.ShowingResult(
+            questionIndex = currentIndex + 1,
+            totalQuestions = questions.size,
             tense = tenseFor(q),
             template = q.template,
             infinitive = q.infinitive,
@@ -347,7 +355,8 @@ class GameViewModel(
             answer = q.answer,
             incorrectAttempts = deserializeStringList(
                 savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-            )
+            ),
+            score = score
         )
     }
 
