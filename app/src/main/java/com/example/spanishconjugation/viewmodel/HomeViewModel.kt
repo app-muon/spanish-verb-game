@@ -1,5 +1,6 @@
 package com.example.spanishconjugation.viewmodel
 
+import com.example.spanishconjugation.config.GameConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.spanishconjugation.data.DailyQuestRepository
@@ -7,14 +8,17 @@ import com.example.spanishconjugation.data.DailyQuestUiState
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.data.SettingsRepository
 import com.example.spanishconjugation.data.local.LevelProgressDao
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class LevelCardState(
     val level: Int,
@@ -38,10 +42,7 @@ class HomeViewModel(
 
     init {
         viewModelScope.launch {
-            dailyQuestRepository.processDayBoundary()
-        }
-        viewModelScope.launch {
-            settingsRepository.observeDailyQuestEnabled().collectLatest { enabled ->
+            settingsRepository.observeDailyQuestEnabled().drop(1).collectLatest { enabled ->
                 if (enabled) {
                     dailyQuestRepository.processDayBoundary()
                 }
@@ -59,8 +60,10 @@ class HomeViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DailyQuestUiState.Loading)
 
     val uiState: StateFlow<HomeUiState> = dao.getAll()
-        .map { progressList ->
-            val levelMetadata = repository.getLevels()
+        .mapLatest { progressList ->
+            val levelMetadata = withContext(Dispatchers.Default) {
+                repository.getLevels()
+            }
 
             val randomProgress = progressList.firstOrNull { it.level == QuestionRepository.RANDOM_LEVEL }
             val randomCard = LevelCardState(
@@ -68,7 +71,7 @@ class HomeViewModel(
                 name = "Random",
                 tense = "Mixed Practice",
                 unlocked = randomProgress?.unlocked ?: true,
-                completed = (randomProgress?.bestScore ?: 0) > 0,
+                completed = (randomProgress?.bestScore ?: 0) >= GameConfig.PASS_THRESHOLD,
                 bestScore = randomProgress?.bestScore ?: 0
             )
 

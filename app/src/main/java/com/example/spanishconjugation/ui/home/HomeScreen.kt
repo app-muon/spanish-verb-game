@@ -34,23 +34,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.savedstate.SavedStateRegistryOwner
-import com.example.spanishconjugation.SpanishConjugationApp
 import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
+import com.example.spanishconjugation.data.DailyQuestUiState
+import com.example.spanishconjugation.ui.appViewModel
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.LevelCardBlue
 import com.example.spanishconjugation.ui.theme.LevelCardBlueLight
 import com.example.spanishconjugation.ui.theme.LockedGrey
-import com.example.spanishconjugation.data.DailyQuestUiState
-import com.example.spanishconjugation.viewmodel.AppViewModelFactory
 import com.example.spanishconjugation.viewmodel.HomeViewModel
 import com.example.spanishconjugation.viewmodel.LevelCardState
 
@@ -60,14 +55,7 @@ fun HomeScreen(
     onLevelSelected: (Int) -> Unit,
     onSettingsClick: () -> Unit = {}
 ) {
-    val context = LocalContext.current
-    val app = context.applicationContext as SpanishConjugationApp
-    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current)
-    val savedStateOwner = viewModelStoreOwner as SavedStateRegistryOwner
-    val viewModel: HomeViewModel = viewModel(
-        viewModelStoreOwner = viewModelStoreOwner,
-        factory = AppViewModelFactory(app, savedStateOwner)
-    )
+    val viewModel: HomeViewModel = appViewModel()
     val state by viewModel.uiState.collectAsState()
     val questState by viewModel.questState.collectAsState()
 

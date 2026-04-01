@@ -11,7 +11,6 @@ import com.example.spanishconjugation.util.AppClock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import java.time.LocalDate
@@ -64,10 +63,10 @@ class DailyQuestRepository(
                     questDescription = description,
                     progressCount = quest.progressCount,
                     targetCount = quest.targetCount,
-                    isCompleted = quest.status == QuestStatus.COMPLETED.name,
+                    isCompleted = quest.status == QuestStatus.COMPLETED,
                     isRecoveryQuest = quest.isRecoveryQuest,
                     currentStreak = streakState.currentStreak,
-                    isAtRisk = quest.isRecoveryQuest && quest.status != QuestStatus.COMPLETED.name,
+                    isAtRisk = quest.isRecoveryQuest && quest.status != QuestStatus.COMPLETED,
                     streakJustLost = streakJustLost
                 )
             }
@@ -91,8 +90,8 @@ class DailyQuestRepository(
 
         var streakState = getOrCreateStreakState()
 
-        if (mostRecent.status != QuestStatus.COMPLETED.name) {
-            dailyQuestDao.upsert(mostRecent.copy(status = QuestStatus.MISSED.name))
+        if (mostRecent.status != QuestStatus.COMPLETED) {
+            dailyQuestDao.upsert(mostRecent.copy(status = QuestStatus.MISSED))
             streakState = processMiss(streakState, mostRecent.isRecoveryQuest, lastDate)
         }
 
@@ -103,8 +102,8 @@ class DailyQuestRepository(
                 generateAndSaveQuest(today, isRecovery = isRecovery)
             } else {
                 val questForDay = dailyQuestDao.getQuestForDate(currentDate.toString())
-                if (questForDay != null && questForDay.status != QuestStatus.COMPLETED.name) {
-                    dailyQuestDao.upsert(questForDay.copy(status = QuestStatus.MISSED.name))
+                if (questForDay != null && questForDay.status != QuestStatus.COMPLETED) {
+                    dailyQuestDao.upsert(questForDay.copy(status = QuestStatus.MISSED))
                     streakState = processMiss(streakState, questForDay.isRecoveryQuest, currentDate)
                 } else if (questForDay == null) {
                     streakState = if (streakState.recoveryPendingFromDate != null) {
@@ -132,20 +131,20 @@ class DailyQuestRepository(
 
         val today = clock.today().toString()
         val quest = dailyQuestDao.getQuestForDate(today) ?: return
-        if (quest.status == QuestStatus.COMPLETED.name) return
+        if (quest.status == QuestStatus.COMPLETED) return
 
         val counts = when (quest.type) {
-            DailyQuestType.COMPLETE_N_LEVELS.name -> true
-            DailyQuestType.COMPLETE_SPECIFIC_LEVEL.name -> levelNum == quest.targetLevelId
-            DailyQuestType.COMPLETE_RANDOM_RUN.name -> levelNum == QuestionRepository.RANDOM_LEVEL
+            DailyQuestType.COMPLETE_N_LEVELS -> true
+            DailyQuestType.COMPLETE_SPECIFIC_LEVEL -> levelNum == quest.targetLevelId
+            DailyQuestType.COMPLETE_RANDOM_RUN -> levelNum == QuestionRepository.RANDOM_LEVEL
             else -> false
         }
         if (!counts) return
 
         val newProgress = quest.progressCount + 1
         val completed = newProgress >= quest.targetCount
-        val newStatus = if (completed) QuestStatus.COMPLETED.name
-        else if (quest.status == QuestStatus.NOT_STARTED.name) QuestStatus.IN_PROGRESS.name
+        val newStatus = if (completed) QuestStatus.COMPLETED
+        else if (quest.status == QuestStatus.NOT_STARTED) QuestStatus.IN_PROGRESS
         else quest.status
 
         dailyQuestDao.upsert(quest.copy(progressCount = newProgress, status = newStatus))
@@ -197,11 +196,11 @@ class DailyQuestRepository(
         val quest = if (isRecovery) {
             DailyQuestEntity(
                 date = date.toString(),
-                type = DailyQuestType.COMPLETE_N_LEVELS.name,
+                type = DailyQuestType.COMPLETE_N_LEVELS,
                 targetCount = QuestConfig.RECOVERY_TARGET,
                 targetLevelId = null,
                 progressCount = 0,
-                status = QuestStatus.NOT_STARTED.name,
+                status = QuestStatus.NOT_STARTED,
                 isRecoveryQuest = true
             )
         } else {
@@ -216,11 +215,11 @@ class DailyQuestRepository(
             roll < QuestConfig.TYPE_A_WEIGHT -> {
                 DailyQuestEntity(
                     date = date.toString(),
-                    type = DailyQuestType.COMPLETE_N_LEVELS.name,
+                    type = DailyQuestType.COMPLETE_N_LEVELS,
                     targetCount = QuestConfig.TYPE_A_TARGET,
                     targetLevelId = null,
                     progressCount = 0,
-                    status = QuestStatus.NOT_STARTED.name,
+                    status = QuestStatus.NOT_STARTED,
                     isRecoveryQuest = false
                 )
             }
@@ -229,22 +228,22 @@ class DailyQuestRepository(
                 if (unlockedLevels.isEmpty()) {
                     DailyQuestEntity(
                         date = date.toString(),
-                        type = DailyQuestType.COMPLETE_N_LEVELS.name,
+                        type = DailyQuestType.COMPLETE_N_LEVELS,
                         targetCount = QuestConfig.TYPE_A_TARGET,
                         targetLevelId = null,
                         progressCount = 0,
-                        status = QuestStatus.NOT_STARTED.name,
+                        status = QuestStatus.NOT_STARTED,
                         isRecoveryQuest = false
                     )
                 } else {
                     val targetLevel = unlockedLevels.random()
                     DailyQuestEntity(
                         date = date.toString(),
-                        type = DailyQuestType.COMPLETE_SPECIFIC_LEVEL.name,
+                        type = DailyQuestType.COMPLETE_SPECIFIC_LEVEL,
                         targetCount = 1,
                         targetLevelId = targetLevel,
                         progressCount = 0,
-                        status = QuestStatus.NOT_STARTED.name,
+                        status = QuestStatus.NOT_STARTED,
                         isRecoveryQuest = false
                     )
                 }
@@ -252,11 +251,11 @@ class DailyQuestRepository(
             else -> {
                 DailyQuestEntity(
                     date = date.toString(),
-                    type = DailyQuestType.COMPLETE_RANDOM_RUN.name,
+                    type = DailyQuestType.COMPLETE_RANDOM_RUN,
                     targetCount = 1,
                     targetLevelId = null,
                     progressCount = 0,
-                    status = QuestStatus.NOT_STARTED.name,
+                    status = QuestStatus.NOT_STARTED,
                     isRecoveryQuest = false
                 )
             }
@@ -268,9 +267,9 @@ class DailyQuestRepository(
             return "Complete ${quest.targetCount} levels to keep your streak"
         }
         return when (quest.type) {
-            DailyQuestType.COMPLETE_N_LEVELS.name ->
+            DailyQuestType.COMPLETE_N_LEVELS ->
                 "Complete ${quest.targetCount} levels today"
-            DailyQuestType.COMPLETE_SPECIFIC_LEVEL.name -> {
+            DailyQuestType.COMPLETE_SPECIFIC_LEVEL -> {
                 val levelId = quest.targetLevelId
                 if (levelId != null) {
                     val level = questionRepository.getLevel(levelId)
@@ -279,7 +278,7 @@ class DailyQuestRepository(
                     "Complete a level today"
                 }
             }
-            DailyQuestType.COMPLETE_RANDOM_RUN.name ->
+            DailyQuestType.COMPLETE_RANDOM_RUN ->
                 "Complete ${quest.targetCount} Random run today"
             else -> "Complete today's quest"
         }
@@ -313,7 +312,7 @@ class DailyQuestRepository(
             }
             delay(DATE_POLL_INTERVAL_MS)
         }
-    }.distinctUntilChanged()
+    }
 
     companion object {
         private const val DATE_POLL_INTERVAL_MS = 60_000L

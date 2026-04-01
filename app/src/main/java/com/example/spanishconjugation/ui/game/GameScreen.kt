@@ -24,12 +24,9 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.savedstate.SavedStateRegistryOwner
-import com.example.spanishconjugation.SpanishConjugationApp
+import com.example.spanishconjugation.data.QuestionRepository
+import com.example.spanishconjugation.ui.appViewModel
 import com.example.spanishconjugation.util.TtsManager
-import com.example.spanishconjugation.viewmodel.AppViewModelFactory
 import com.example.spanishconjugation.viewmodel.GameViewModel
 import com.example.spanishconjugation.viewmodel.GameUiState
 
@@ -39,13 +36,7 @@ fun GameScreen(
     onBackToHome: () -> Unit
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as SpanishConjugationApp
-    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current)
-    val savedStateOwner = viewModelStoreOwner as SavedStateRegistryOwner
-    val viewModel: GameViewModel = viewModel(
-        viewModelStoreOwner = viewModelStoreOwner,
-        factory = AppViewModelFactory(app, savedStateOwner)
-    )
+    val viewModel: GameViewModel = appViewModel()
     val state by viewModel.uiState.collectAsState()
 
     val ttsManager = remember { TtsManager(context) }
@@ -137,7 +128,7 @@ private fun LevelIntroContent(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Level ${state.levelNum}",
+            text = if (state.levelNum == QuestionRepository.RANDOM_LEVEL) "Random" else "Level ${state.levelNum}",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,

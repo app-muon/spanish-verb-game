@@ -6,11 +6,11 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "daily_quest")
 data class DailyQuestEntity(
     @PrimaryKey val date: String,
-    val type: String,
+    val type: DailyQuestType,
     val targetCount: Int,
     val targetLevelId: Int?,
     val progressCount: Int,
-    val status: String,
+    val status: QuestStatus,
     val isRecoveryQuest: Boolean
 )
 

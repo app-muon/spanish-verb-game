@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.spanishconjugation.config.GameConfig
@@ -14,6 +15,7 @@ import com.example.spanishconjugation.data.QuestionRepository
     version = 2,
     exportSchema = true
 )
+@TypeConverters(RoomConverters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun levelProgressDao(): LevelProgressDao

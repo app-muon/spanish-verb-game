@@ -7,6 +7,8 @@ import com.example.spanishconjugation.data.model.Question
 import com.example.spanishconjugation.data.model.QuestionsData
 import com.google.gson.Gson
 import java.io.InputStreamReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 open class QuestionRepository {
 
@@ -24,9 +26,13 @@ open class QuestionRepository {
         const val RANDOM_LEVEL = 0
     }
 
+    @Volatile
     private var cachedData: QuestionsData? = null
+
+    @Volatile
     private var questionMap: Map<String, Question> = emptyMap()
 
+    @Synchronized
     private fun ensureLoaded() {
         if (cachedData != null) return
         val stream = requireNotNull(context) {
@@ -47,6 +53,12 @@ open class QuestionRepository {
         questionMap = data.levels
             .flatMap { it.questions }
             .associateBy { it.id }
+    }
+
+    open suspend fun preload() {
+        withContext(Dispatchers.IO) {
+            ensureLoaded()
+        }
     }
 
     open fun getLevels(): List<Level> {

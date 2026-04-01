@@ -20,13 +20,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.savedstate.SavedStateRegistryOwner
-import com.example.spanishconjugation.SpanishConjugationApp
-import com.example.spanishconjugation.viewmodel.AppViewModelFactory
+import com.example.spanishconjugation.ui.appViewModel
 import com.example.spanishconjugation.viewmodel.SettingsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,14 +29,7 @@ import com.example.spanishconjugation.viewmodel.SettingsViewModel
 fun SettingsScreen(
     onBack: () -> Unit
 ) {
-    val context = LocalContext.current
-    val app = context.applicationContext as SpanishConjugationApp
-    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current)
-    val savedStateOwner = viewModelStoreOwner as SavedStateRegistryOwner
-    val viewModel: SettingsViewModel = viewModel(
-        viewModelStoreOwner = viewModelStoreOwner,
-        factory = AppViewModelFactory(app, savedStateOwner)
-    )
+    val viewModel: SettingsViewModel = appViewModel()
     val dailyQuestEnabled by viewModel.isDailyQuestEnabled.collectAsState()
 
     Scaffold(

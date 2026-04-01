@@ -359,12 +359,6 @@ class GameViewModelTest {
             _flow.value = levels.values.toList()
         }
 
-        override suspend fun insertIfAbsent(progress: LevelProgress) {
-            if (!levels.containsKey(progress.level)) {
-                levels[progress.level] = progress
-                _flow.value = levels.values.toList()
-            }
-        }
     }
 
     class FakeQuestionRepository : QuestionRepository() {

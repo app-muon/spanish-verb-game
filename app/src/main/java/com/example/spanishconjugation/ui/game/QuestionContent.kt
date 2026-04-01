@@ -5,12 +5,10 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -60,24 +58,17 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.InputBorder
-import com.example.spanishconjugation.ui.theme.InputPanel
 import com.example.spanishconjugation.ui.theme.PartialYellow
 import com.example.spanishconjugation.ui.theme.PromptBorder
 import com.example.spanishconjugation.ui.theme.PromptPanel
 import com.example.spanishconjugation.ui.theme.WrongRed
 import com.example.spanishconjugation.viewmodel.FeedbackState
 import com.example.spanishconjugation.viewmodel.GameUiState
-
-private const val TEMPLATE_BLANK = "_______"
-private val InlineSentenceLineHeight = 40.sp
-private const val InlineAnswerVerticalOffsetPx = -2
 
 @Composable
 fun QuestionContent(
@@ -145,15 +136,6 @@ fun QuestionContent(
             else -> MaterialTheme.colorScheme.surface
         },
         label = "feedbackBg"
-    )
-
-    val inputPanelColor by animateColorAsState(
-        targetValue = when (state.feedback) {
-            FeedbackState.WRONG_FIRST,
-            FeedbackState.WRONG_SECOND -> WrongRed.copy(alpha = 0.12f)
-            else -> InputPanel
-        },
-        label = "inputPanelColor"
     )
 
     val inputBorderColor by animateColorAsState(
@@ -282,7 +264,7 @@ fun QuestionContent(
                             append(templatePrefix)
                             append(" ")
                         }
-                        appendInlineContent(inlineAnswerId, TEMPLATE_BLANK)
+                        appendInlineContent(inlineAnswerId, InlineTemplateBlankFallback)
                         if (templateSuffix.isNotEmpty()) {
                             append(" ")
                             append(templateSuffix)
@@ -292,50 +274,32 @@ fun QuestionContent(
                 val inlineAnswerField = mapOf(
                     inlineAnswerId to InlineTextContent(
                         placeholder = Placeholder(
-                            width = 8.5f.em,
-                            height = 2.2f.em,
+                            width = InlineAnswerPlaceholderWidth.em,
+                            height = InlineAnswerPlaceholderHeight.em,
                             placeholderVerticalAlign = PlaceholderVerticalAlign.TextTop
                         )
                     ) {
                         Box(
                             modifier = Modifier.offset {
-                                IntOffset(shakeOffset.value.toInt(), InlineAnswerVerticalOffsetPx)
+                                androidx.compose.ui.unit.IntOffset(shakeOffset.value.toInt(), 0)
                             }
                         ) {
-                            BasicTextField(
+                            EditableInlineAnswerBox(
                                 value = textFieldValue,
                                 onValueChange = { newValue ->
                                     textFieldValue = newValue
                                     onInputChange(newValue.text)
                                 },
                                 enabled = isInputEnabled,
-                                singleLine = true,
-                                textStyle = MaterialTheme.typography.headlineSmall.copy(
-                                    textAlign = TextAlign.Center,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                ),
+                                borderColor = inputBorderColor,
+                                cursorBrush = SolidColor(ActionTeal),
+                                focusRequester = focusRequester,
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                                 keyboardActions = KeyboardActions(
                                     onDone = { submitCurrentAnswer() }
                                 ),
-                                cursorBrush = SolidColor(ActionTeal),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .focusRequester(focusRequester)
-                                    .semantics { contentDescription = "Type your conjugated verb answer" },
-                                decorationBox = { innerTextField ->
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .border(2.dp, inputBorderColor, RoundedCornerShape(10.dp))
-                                            .background(
-                                                color = MaterialTheme.colorScheme.surface,
-                                                shape = RoundedCornerShape(10.dp)
-                                            )
-                                            .padding(horizontal = 10.dp, vertical = 2.dp)
-                                    ) {
-                                        innerTextField()
-                                    }
+                                modifier = Modifier.semantics {
+                                    contentDescription = "Type your conjugated verb answer"
                                 }
                             )
                         }
@@ -410,12 +374,4 @@ fun QuestionContent(
             Text("Submit", style = MaterialTheme.typography.titleMedium)
         }
     }
-}
-
-private fun splitTemplateAroundBlank(template: String): Pair<String, String> {
-    val blankIndex = template.indexOf(TEMPLATE_BLANK)
-    if (blankIndex < 0) return template to ""
-    val prefix = template.substring(0, blankIndex).trimEnd()
-    val suffix = template.substring(blankIndex + TEMPLATE_BLANK.length).trimStart()
-    return prefix to suffix
 }

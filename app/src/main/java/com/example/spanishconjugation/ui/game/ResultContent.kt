@@ -1,17 +1,13 @@
 package com.example.spanishconjugation.ui.game
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,10 +47,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.PromptBorder
@@ -63,10 +57,6 @@ import com.example.spanishconjugation.ui.theme.TranslationPanel
 import com.example.spanishconjugation.ui.theme.WrongRed
 import com.example.spanishconjugation.util.TtsManager
 import com.example.spanishconjugation.viewmodel.GameUiState
-
-private const val RESULT_TEMPLATE_BLANK = "_______"
-private val ResultInlineSentenceLineHeight = 40.sp
-private const val ResultInlineAnswerVerticalOffsetPx = -2
 
 internal fun findAnswerRange(sentence: String, template: String, answer: String): IntRange? {
     val blankMatch = "_+".toRegex().find(template)
@@ -270,16 +260,16 @@ fun ResultContent(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 val (templatePrefix, templateSuffix) = remember(state.template) {
-                    splitResultTemplateAroundBlank(state.template)
+                    splitTemplateAroundBlank(state.template)
                 }
                 val inlineAnswerId = "resultInlineAnswer"
-                val sentenceWithInlineAnswer = remember(templatePrefix, templateSuffix) {
+                val sentenceWithInlineAnswer = remember(templatePrefix, templateSuffix, state.answer) {
                     buildAnnotatedString {
                         if (templatePrefix.isNotEmpty()) {
                             append(templatePrefix)
                             append(" ")
                         }
-                        appendInlineContent(inlineAnswerId, RESULT_TEMPLATE_BLANK)
+                        appendInlineContent(inlineAnswerId, state.answer)
                         if (templateSuffix.isNotEmpty()) {
                             append(" ")
                             append(templateSuffix)
@@ -289,38 +279,19 @@ fun ResultContent(
                 val inlineAnswerContent = mapOf(
                     inlineAnswerId to InlineTextContent(
                         placeholder = Placeholder(
-                            width = 8.5f.em,
-                            height = 2.2f.em,
+                            width = InlineAnswerPlaceholderWidth.em,
+                            height = InlineAnswerPlaceholderHeight.em,
                             placeholderVerticalAlign = PlaceholderVerticalAlign.TextTop
                         )
                     ) {
-                        Box(
-                            modifier = Modifier.offset {
-                                IntOffset(0, ResultInlineAnswerVerticalOffsetPx)
-                            }
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .border(2.dp, PromptBorder, RoundedCornerShape(10.dp))
-                                    .background(
-                                        color = MaterialTheme.colorScheme.surface,
-                                        shape = RoundedCornerShape(10.dp)
-                                    )
-                                    .padding(horizontal = 10.dp, vertical = 2.dp)
-                            ) {
-                                Text(
-                                    text = buildDiffAnnotatedAnswer(
-                                        state.answer,
-                                        "",
-                                        CorrectGreen
-                                    ),
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                        }
+                        ReadOnlyInlineAnswerBox(
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(color = CorrectGreen, fontWeight = FontWeight.Bold)) {
+                                    append(state.answer)
+                                }
+                            },
+                            borderColor = PromptBorder
+                        )
                     }
                 )
 
@@ -328,7 +299,7 @@ fun ResultContent(
                     text = sentenceWithInlineAnswer,
                     inlineContent = inlineAnswerContent,
                     style = MaterialTheme.typography.headlineSmall.copy(
-                        lineHeight = ResultInlineSentenceLineHeight
+                        lineHeight = InlineSentenceLineHeight
                     ),
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
@@ -475,11 +446,4 @@ private fun LabeledAnnotatedLine(
             modifier = Modifier.weight(1f)
         )
     }
-}
-
-private fun splitResultTemplateAroundBlank(template: String): Pair<String, String> {
-    val blankMatch = "_+".toRegex().find(template) ?: return template to ""
-    val prefix = template.substring(0, blankMatch.range.first).trimEnd()
-    val suffix = template.substring(blankMatch.range.last + 1).trimStart()
-    return prefix to suffix
 }
