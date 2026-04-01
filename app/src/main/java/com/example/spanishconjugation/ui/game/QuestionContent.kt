@@ -63,6 +63,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.InputBorder
@@ -75,6 +76,8 @@ import com.example.spanishconjugation.viewmodel.FeedbackState
 import com.example.spanishconjugation.viewmodel.GameUiState
 
 private const val TEMPLATE_BLANK = "_______"
+private val InlineSentenceLineHeight = 40.sp
+private const val InlineAnswerVerticalOffsetPx = -2
 
 @Composable
 fun QuestionContent(
@@ -291,11 +294,13 @@ fun QuestionContent(
                         placeholder = Placeholder(
                             width = 8.5f.em,
                             height = 2.2f.em,
-                            placeholderVerticalAlign = PlaceholderVerticalAlign.Center
+                            placeholderVerticalAlign = PlaceholderVerticalAlign.TextTop
                         )
                     ) {
                         Box(
-                            modifier = Modifier.offset { IntOffset(shakeOffset.value.toInt(), 0) }
+                            modifier = Modifier.offset {
+                                IntOffset(shakeOffset.value.toInt(), InlineAnswerVerticalOffsetPx)
+                            }
                         ) {
                             BasicTextField(
                                 value = textFieldValue,
@@ -327,7 +332,7 @@ fun QuestionContent(
                                                 color = MaterialTheme.colorScheme.surface,
                                                 shape = RoundedCornerShape(10.dp)
                                             )
-                                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                                            .padding(horizontal = 10.dp, vertical = 2.dp)
                                     ) {
                                         innerTextField()
                                     }
@@ -341,7 +346,9 @@ fun QuestionContent(
                     modifier = Modifier.fillMaxWidth(),
                     text = sentenceWithInlineAnswer,
                     inlineContent = inlineAnswerField,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        lineHeight = InlineSentenceLineHeight
+                    ),
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
                 )

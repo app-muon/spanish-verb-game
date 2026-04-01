@@ -55,10 +55,13 @@ sealed class GameUiState {
     ) : GameUiState()
 
     data class ShowingResult(
+        val tense: String,
+        val template: String,
+        val infinitive: String,
+        val subjectPrompt: String,
         val sentenceEs: String,
         val sentenceEn: String,
         val answer: String,
-        val template: String,
         val incorrectAttempts: List<String>
     ) : GameUiState()
 
@@ -201,10 +204,13 @@ class GameViewModel(
                 if (currentIndex < questions.size) {
                     val q = questions[currentIndex]
                     _uiState.value = GameUiState.ShowingResult(
+                        tense = tenseFor(q),
+                        template = q.template,
+                        infinitive = q.infinitive,
+                        subjectPrompt = subjectPromptFor(q),
                         sentenceEs = q.sentenceEs,
                         sentenceEn = q.sentenceEn,
                         answer = q.answer,
-                        template = q.template,
                         incorrectAttempts = deserializeStringList(
                             savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
                         )
@@ -323,10 +329,13 @@ class GameViewModel(
         val q = questions[currentIndex]
         savedStateHandle[KEY_PHASE] = "result"
         _uiState.value = GameUiState.ShowingResult(
+            tense = tenseFor(q),
+            template = q.template,
+            infinitive = q.infinitive,
+            subjectPrompt = subjectPromptFor(q),
             sentenceEs = q.sentenceEs,
             sentenceEn = q.sentenceEn,
             answer = q.answer,
-            template = q.template,
             incorrectAttempts = deserializeStringList(
                 savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
             )
