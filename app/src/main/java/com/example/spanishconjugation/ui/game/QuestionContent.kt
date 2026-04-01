@@ -5,10 +5,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,8 +33,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,7 +48,13 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +62,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.InputBorder
@@ -66,6 +73,8 @@ import com.example.spanishconjugation.ui.theme.PromptPanel
 import com.example.spanishconjugation.ui.theme.WrongRed
 import com.example.spanishconjugation.viewmodel.FeedbackState
 import com.example.spanishconjugation.viewmodel.GameUiState
+
+private const val TEMPLATE_BLANK = "_______"
 
 @Composable
 fun QuestionContent(
@@ -152,6 +161,13 @@ fun QuestionContent(
         },
         label = "inputBorderColor"
     )
+
+    val isInputEnabled = state.feedback == FeedbackState.NONE
+    val submitCurrentAnswer = {
+        if (isInputEnabled && textFieldValue.text.isNotBlank()) {
+            onSubmit(textFieldValue.text)
+        }
+    }
 
     val scrollState = rememberScrollState()
 
@@ -253,101 +269,120 @@ fun QuestionContent(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                val (templatePrefix, templateSuffix) = remember(state.template) {
+                    splitTemplateAroundBlank(state.template)
+                }
+                val inlineAnswerId = "inlineAnswer"
+                val sentenceWithInlineAnswer = remember(templatePrefix, templateSuffix) {
+                    buildAnnotatedString {
+                        if (templatePrefix.isNotEmpty()) {
+                            append(templatePrefix)
+                            append(" ")
+                        }
+                        appendInlineContent(inlineAnswerId, TEMPLATE_BLANK)
+                        if (templateSuffix.isNotEmpty()) {
+                            append(" ")
+                            append(templateSuffix)
+                        }
+                    }
+                }
+                val inlineAnswerField = mapOf(
+                    inlineAnswerId to InlineTextContent(
+                        placeholder = Placeholder(
+                            width = 8.5f.em,
+                            height = 2.2f.em,
+                            placeholderVerticalAlign = PlaceholderVerticalAlign.Center
+                        )
+                    ) {
+                        Box(
+                            modifier = Modifier.offset { IntOffset(shakeOffset.value.toInt(), 0) }
+                        ) {
+                            BasicTextField(
+                                value = textFieldValue,
+                                onValueChange = { newValue ->
+                                    textFieldValue = newValue
+                                    onInputChange(newValue.text)
+                                },
+                                enabled = isInputEnabled,
+                                singleLine = true,
+                                textStyle = MaterialTheme.typography.headlineSmall.copy(
+                                    textAlign = TextAlign.Center,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                ),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(
+                                    onDone = { submitCurrentAnswer() }
+                                ),
+                                cursorBrush = SolidColor(ActionTeal),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(focusRequester)
+                                    .semantics { contentDescription = "Type your conjugated verb answer" },
+                                decorationBox = { innerTextField ->
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .border(2.dp, inputBorderColor, RoundedCornerShape(10.dp))
+                                            .background(
+                                                color = MaterialTheme.colorScheme.surface,
+                                                shape = RoundedCornerShape(10.dp)
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                                    ) {
+                                        innerTextField()
+                                    }
+                                }
+                            )
+                        }
+                    }
+                )
+
                 Text(
-                    text = state.template,
+                    modifier = Modifier.fillMaxWidth(),
+                    text = sentenceWithInlineAnswer,
+                    inlineContent = inlineAnswerField,
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    textAlign = TextAlign.Center
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        val isInputEnabled = state.feedback == FeedbackState.NONE
-        val submitCurrentAnswer = {
-            if (isInputEnabled && textFieldValue.text.isNotBlank()) {
-                onSubmit(textFieldValue.text)
-            }
-        }
-
         val accentChars = listOf("\u00e1", "\u00e9", "\u00ed", "\u00f3", "\u00fa", "\u00f1")
         val accentLabels = listOf("a with accent", "e with accent", "i with accent", "o with accent", "u with accent", "n with tilde")
 
-        Card(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = inputPanelColor),
-            border = BorderStroke(2.dp, inputBorderColor),
-            shape = RoundedCornerShape(20.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Box(
-                    modifier = Modifier.offset { IntOffset(shakeOffset.value.toInt(), 0) }
-                ) {
-                    OutlinedTextField(
-                        value = textFieldValue,
-                        onValueChange = { newValue ->
-                            textFieldValue = newValue
-                            onInputChange(newValue.text)
+                accentChars.forEachIndexed { index, char ->
+                    OutlinedButton(
+                        onClick = {
+                            val cursorPos = textFieldValue.selection.start
+                            val before = textFieldValue.text.substring(0, cursorPos)
+                            val after = textFieldValue.text.substring(cursorPos)
+                            val newText = before + char + after
+                            val newCursor = cursorPos + char.length
+                            textFieldValue = TextFieldValue(
+                                text = newText,
+                                selection = TextRange(newCursor)
+                            )
+                            onInputChange(newText)
                         },
                         enabled = isInputEnabled,
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(
-                            onDone = { submitCurrentAnswer() }
-                        ),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = inputBorderColor,
-                            unfocusedBorderColor = inputBorderColor,
-                            focusedLabelColor = inputBorderColor,
-                            cursorColor = ActionTeal,
-                            errorBorderColor = WrongRed
-                        ),
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                            .semantics { contentDescription = "Type your conjugated verb answer" }
-                    )
-                }
-
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        accentChars.forEachIndexed { index, char ->
-                            OutlinedButton(
-                                onClick = {
-                                    val cursorPos = textFieldValue.selection.start
-                                    val before = textFieldValue.text.substring(0, cursorPos)
-                                    val after = textFieldValue.text.substring(cursorPos)
-                                    val newText = before + char + after
-                                    val newCursor = cursorPos + char.length
-                                    textFieldValue = TextFieldValue(
-                                        text = newText,
-                                        selection = TextRange(newCursor)
-                                    )
-                                    onInputChange(newText)
-                                },
-                                enabled = isInputEnabled,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .semantics {
-                                        contentDescription = "Insert ${accentLabels[index]}"
-                                    }
-                            ) {
-                                Text(char, style = MaterialTheme.typography.titleMedium)
+                            .weight(1f)
+                            .semantics {
+                                contentDescription = "Insert ${accentLabels[index]}"
                             }
-                        }
+                    ) {
+                        Text(char, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -368,4 +403,12 @@ fun QuestionContent(
             Text("Submit", style = MaterialTheme.typography.titleMedium)
         }
     }
+}
+
+private fun splitTemplateAroundBlank(template: String): Pair<String, String> {
+    val blankIndex = template.indexOf(TEMPLATE_BLANK)
+    if (blankIndex < 0) return template to ""
+    val prefix = template.substring(0, blankIndex).trimEnd()
+    val suffix = template.substring(blankIndex + TEMPLATE_BLANK.length).trimStart()
+    return prefix to suffix
 }
