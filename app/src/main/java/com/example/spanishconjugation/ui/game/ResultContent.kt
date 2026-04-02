@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
@@ -180,6 +182,7 @@ fun ResultContent(
 ) {
     val ttsReady by (ttsManager?.isReady ?: kotlinx.coroutines.flow.MutableStateFlow(false)).collectAsState()
     var showExitDialog by remember { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
 
     LaunchedEffect(state.sentenceEs, ttsReady) {
         if (ttsReady) {
@@ -190,6 +193,7 @@ fun ResultContent(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(scrollState)
             .padding(horizontal = 24.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
@@ -264,7 +268,7 @@ fun ResultContent(
 
                 Text(
                     text = state.infinitive,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = promptTextStyle(),
                     fontStyle = FontStyle.Italic,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
@@ -274,7 +278,7 @@ fun ResultContent(
 
                 Text(
                     text = state.subjectPrompt,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = promptTextStyle(color = ActionTeal),
                     fontWeight = FontWeight.Medium,
                     color = ActionTeal,
                     textAlign = TextAlign.Center,
@@ -318,7 +322,7 @@ fun ResultContent(
                 Text(
                     text = sentenceWithInlineAnswer,
                     inlineContent = inlineAnswerContent,
-                    style = MaterialTheme.typography.headlineSmall.copy(
+                    style = promptTextStyle().copy(
                         lineHeight = InlineSentenceLineHeight
                     ),
                     textAlign = TextAlign.Center,

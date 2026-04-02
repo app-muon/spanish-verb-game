@@ -427,14 +427,27 @@ class GameViewModel(
         levelEndJob = viewModelScope.launch {
             if (finalLevelNum == QuestionRepository.RANDOM_LEVEL) {
                 val current = dao.getByLevel(finalLevelNum)
-                if (current != null && finalScore > current.bestScore) {
-                    dao.upsert(current.copy(bestScore = finalScore))
+                if (current != null) {
+                    dao.upsert(
+                        current.copy(
+                            bestScore = maxOf(current.bestScore, finalScore),
+                            successfulCompletions = current.successfulCompletions + if (passed) 1 else 0,
+                            attemptCount = current.attemptCount + 1
+                        )
+                    )
                 }
             } else if (passed) {
                 val current = dao.getByLevel(finalLevelNum)
                 if (current != null) {
                     val newBest = maxOf(current.bestScore, finalScore)
-                    dao.upsert(current.copy(completed = true, bestScore = newBest))
+                    dao.upsert(
+                        current.copy(
+                            completed = true,
+                            bestScore = newBest,
+                            successfulCompletions = current.successfulCompletions + 1,
+                            attemptCount = current.attemptCount + 1
+                        )
+                    )
                 }
                 if (finalLevelNum < GameConfig.MAX_STANDARD_LEVEL) {
                     val next = dao.getByLevel(finalLevelNum + 1)
@@ -444,8 +457,13 @@ class GameViewModel(
                 }
             } else {
                 val current = dao.getByLevel(finalLevelNum)
-                if (current != null && finalScore > current.bestScore) {
-                    dao.upsert(current.copy(bestScore = finalScore))
+                if (current != null) {
+                    dao.upsert(
+                        current.copy(
+                            bestScore = maxOf(current.bestScore, finalScore),
+                            attemptCount = current.attemptCount + 1
+                        )
+                    )
                 }
             }
             if (awardDailyQuestCredit) {

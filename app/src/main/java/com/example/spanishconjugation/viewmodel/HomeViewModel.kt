@@ -26,7 +26,8 @@ data class LevelCardState(
     val tense: String,
     val unlocked: Boolean,
     val completed: Boolean,
-    val bestScore: Int
+    val successfulCompletions: Int,
+    val attemptCount: Int
 )
 
 data class HomeUiState(
@@ -71,8 +72,9 @@ class HomeViewModel(
                 name = "Random",
                 tense = "Mixed Practice",
                 unlocked = randomProgress?.unlocked ?: true,
-                completed = (randomProgress?.bestScore ?: 0) >= GameConfig.PASS_THRESHOLD,
-                bestScore = randomProgress?.bestScore ?: 0
+                completed = (randomProgress?.successfulCompletions ?: 0) > 0,
+                successfulCompletions = randomProgress?.successfulCompletions ?: 0,
+                attemptCount = randomProgress?.attemptCount ?: 0
             )
 
             val normalCards = progressList
@@ -85,7 +87,8 @@ class HomeViewModel(
                     tense = meta.tense,
                     unlocked = progress.unlocked,
                     completed = progress.completed,
-                    bestScore = progress.bestScore
+                    successfulCompletions = progress.successfulCompletions,
+                    attemptCount = progress.attemptCount
                 )
             }
             HomeUiState(levels = listOf(randomCard) + normalCards)

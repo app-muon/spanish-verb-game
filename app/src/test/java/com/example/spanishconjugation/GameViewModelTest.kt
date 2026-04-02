@@ -1,6 +1,7 @@
 package com.example.spanishconjugation
 
 import androidx.lifecycle.SavedStateHandle
+import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.local.LevelProgress
 import com.example.spanishconjugation.data.local.LevelProgressDao
 import com.example.spanishconjugation.data.model.Level
@@ -65,7 +66,7 @@ class GameViewModelTest {
         assertTrue("Expected Questioning, got $state", state is GameUiState.Questioning)
         val q = state as GameUiState.Questioning
         assertEquals(1, q.questionIndex)
-        assertEquals(30, q.totalQuestions)
+        assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, q.totalQuestions)
         assertEquals("el / ella / usted", q.subjectPrompt)
         assertEquals(1, q.attemptNumber)
         assertEquals(0, q.score)
@@ -86,7 +87,7 @@ class GameViewModelTest {
         assertEquals("Random", (intro as GameUiState.LevelIntro).name)
 
         vm.beginQuestions()
-        assertEquals(30, fakeRepository.lastDrawnQuestions.size)
+        assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, fakeRepository.lastDrawnQuestions.size)
         assertTrue(fakeRepository.lastDrawnQuestions.all { it.id.startsWith("l01_") || it.id.startsWith("l02_") })
     }
 
@@ -245,8 +246,8 @@ class GameViewModelTest {
         vm.startLevel(1)
         vm.beginQuestions()
 
-        // Answer all 30 correctly to get score 30
-        repeat(30) {
+        // Answer all questions correctly to get a perfect score
+        repeat(GameConfig.QUESTIONS_PER_ATTEMPT) {
             val state = vm.uiState.value
             if (state is GameUiState.Questioning) {
                 val question = fakeRepository.lastDrawnQuestions[state.questionIndex - 1]
@@ -264,12 +265,14 @@ class GameViewModelTest {
         assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
         val endState = state as GameUiState.LevelEnd
         assertTrue(endState.passed)
-        assertEquals(30, endState.score)
+        assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, endState.score)
 
         // DAO should reflect completion
         advanceUntilIdle()
         assertTrue(fakeDao.levels[1]!!.completed)
         assertTrue(fakeDao.levels[2]!!.unlocked)
+        assertEquals(1, fakeDao.levels[1]!!.successfulCompletions)
+        assertEquals(1, fakeDao.levels[1]!!.attemptCount)
     }
 
     @Test
@@ -281,8 +284,8 @@ class GameViewModelTest {
         vm.startLevel(1)
         vm.beginQuestions()
 
-        // Answer all 30 wrong (score = 0)
-        repeat(30) {
+        // Answer all questions wrong (score = 0)
+        repeat(GameConfig.QUESTIONS_PER_ATTEMPT) {
             val state = vm.uiState.value
             if (state is GameUiState.Questioning) {
                 vm.submitAnswer("wrong1")
@@ -300,6 +303,8 @@ class GameViewModelTest {
         assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
         assertFalse((state as GameUiState.LevelEnd).passed)
         assertFalse(fakeDao.levels[2]!!.unlocked)
+        assertEquals(0, fakeDao.levels[1]!!.successfulCompletions)
+        assertEquals(1, fakeDao.levels[1]!!.attemptCount)
     }
 
     @Test
@@ -319,7 +324,7 @@ class GameViewModelTest {
         val state = vm.uiState.value
         assertTrue("Expected Questioning, got $state", state is GameUiState.Questioning)
 
-        repeat(29) {
+        repeat(GameConfig.QUESTIONS_PER_ATTEMPT - 1) {
             val questionState = vm.uiState.value as GameUiState.Questioning
             val question = fakeRepository.lastDrawnQuestions[questionState.questionIndex - 1]
             vm.submitAnswer(question.answer)
@@ -400,9 +405,10 @@ class GameViewModelTest {
 
         override fun getQuestionsForAttempt(levelNum: Int, unlockedLevels: List<Int>): List<Question> {
             lastDrawnQuestions = if (levelNum == QuestionRepository.RANDOM_LEVEL) {
-                unlockedLevels.flatMap { makeQuestions(it).take(15) }.take(30)
+                unlockedLevels.flatMap { makeQuestions(it).take(GameConfig.QUESTIONS_PER_ATTEMPT) }
+                    .take(GameConfig.QUESTIONS_PER_ATTEMPT)
             } else {
-                makeQuestions(levelNum).take(30)
+                makeQuestions(levelNum).take(GameConfig.QUESTIONS_PER_ATTEMPT)
             }
             return lastDrawnQuestions
         }

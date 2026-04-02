@@ -23,11 +23,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.TextStyle
 
 internal val InlineAnswerPlaceholderWidth = 8.5f
-internal val InlineAnswerPlaceholderHeight = 2.2f
-internal val InlineSentenceLineHeight = 40.sp
+internal val InlineAnswerPlaceholderHeight = 2.0f
+internal val InlineSentenceLineHeight = 36.sp
 internal const val InlineAnswerVerticalOffsetPx = -2
+
+@Composable
+internal fun promptTextStyle(
+    color: Color = MaterialTheme.colorScheme.onSurface
+): TextStyle = MaterialTheme.typography.titleLarge.copy(color = color)
 
 @Composable
 internal fun ReadOnlyInlineAnswerBox(
@@ -73,9 +79,10 @@ internal fun EditableInlineAnswerBox(
             enabled = enabled,
             readOnly = readOnly,
             singleLine = true,
-            textStyle = MaterialTheme.typography.headlineSmall.copy(
-                textAlign = TextAlign.Center,
+            textStyle = promptTextStyle(
                 color = textColor
+            ).copy(
+                textAlign = TextAlign.Center,
             ),
             cursorBrush = cursorBrush,
             keyboardOptions = keyboardOptions,

@@ -12,7 +12,7 @@ import com.example.spanishconjugation.data.QuestionRepository
 
 @Database(
     entities = [LevelProgress::class, DailyQuestEntity::class, StreakStateEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 @TypeConverters(RoomConverters::class)
@@ -38,7 +38,7 @@ abstract class AppDatabase : RoomDatabase() {
                 "spanish_conjugation.db"
             )
                 .addCallback(PrepopulateCallback())
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
         }
 
@@ -66,6 +66,17 @@ abstract class AppDatabase : RoomDatabase() {
                 """.trimIndent())
             }
         }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE level_progress ADD COLUMN successfulCompletions INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    "ALTER TABLE level_progress ADD COLUMN attemptCount INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
     }
 
     private class PrepopulateCallback : Callback() {
@@ -83,7 +94,7 @@ abstract class AppDatabase : RoomDatabase() {
             for (level in QuestionRepository.RANDOM_LEVEL..GameConfig.MAX_STANDARD_LEVEL) {
                 val unlocked = if (level <= 1) 1 else 0
                 db.execSQL(
-                    "INSERT OR IGNORE INTO level_progress (level, unlocked, completed, bestScore) VALUES (?, ?, 0, 0)",
+                    "INSERT OR IGNORE INTO level_progress (level, unlocked, completed, bestScore, successfulCompletions, attemptCount) VALUES (?, ?, 0, 0, 0, 0)",
                     arrayOf(level, unlocked)
                 )
             }

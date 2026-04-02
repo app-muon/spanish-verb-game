@@ -234,7 +234,7 @@ fun QuestionContent(
 
                 Text(
                     text = state.infinitive,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = promptTextStyle(),
                     fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
@@ -245,7 +245,7 @@ fun QuestionContent(
 
                 Text(
                     text = state.subjectPrompt,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = promptTextStyle(color = ActionTeal),
                     fontWeight = FontWeight.Medium,
                     color = ActionTeal,
                     textAlign = TextAlign.Center,
@@ -310,7 +310,7 @@ fun QuestionContent(
                     modifier = Modifier.fillMaxWidth(),
                     text = sentenceWithInlineAnswer,
                     inlineContent = inlineAnswerField,
-                    style = MaterialTheme.typography.headlineSmall.copy(
+                    style = promptTextStyle().copy(
                         lineHeight = InlineSentenceLineHeight
                     ),
                     color = MaterialTheme.colorScheme.onSurface,

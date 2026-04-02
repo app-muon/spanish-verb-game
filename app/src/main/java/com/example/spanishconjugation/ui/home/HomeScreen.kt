@@ -38,7 +38,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.spanishconjugation.config.GameConfig
 import com.example.spanishconjugation.data.QuestionRepository
 import com.example.spanishconjugation.data.DailyQuestUiState
 import com.example.spanishconjugation.ui.appViewModel
@@ -115,7 +114,7 @@ private fun LevelCard(
     }
 
     val statusDescription = when {
-        level.completed -> "Completed, best score ${level.bestScore} out of ${GameConfig.QUESTIONS_PER_ATTEMPT}"
+        level.attemptCount > 0 -> "${level.successfulCompletions} successful completions in ${level.attemptCount} attempts"
         level.unlocked -> "Unlocked"
         else -> "Locked"
     }
@@ -183,12 +182,12 @@ private fun LevelCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            if (level.completed) {
+            if (level.attemptCount > 0) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Best: ${level.bestScore}/${GameConfig.QUESTIONS_PER_ATTEMPT}",
+                    text = "${level.successfulCompletions}/${level.attemptCount} passes",
                     style = MaterialTheme.typography.labelSmall,
-                    color = CorrectGreen
+                    color = if (level.successfulCompletions > 0) CorrectGreen else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

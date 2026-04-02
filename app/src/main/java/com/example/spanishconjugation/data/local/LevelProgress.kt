@@ -8,5 +8,7 @@ data class LevelProgress(
     @PrimaryKey val level: Int,
     val unlocked: Boolean,
     val completed: Boolean,
-    val bestScore: Int
+    val bestScore: Int,
+    val successfulCompletions: Int = 0,
+    val attemptCount: Int = 0
 )
