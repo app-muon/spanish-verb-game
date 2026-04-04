@@ -126,7 +126,7 @@ private fun LevelCard(
             .fillMaxWidth()
             .alpha(cardAlpha)
             .semantics {
-                contentDescription = if (level.level == QuestionRepository.RANDOM_LEVEL) {
+                contentDescription = if (level.level <= QuestionRepository.RANDOM_LEVEL) {
                     "${level.name}, $statusDescription"
                 } else {
                     "Level ${level.level}: ${level.name}, $statusDescription"
@@ -151,7 +151,11 @@ private fun LevelCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = if (level.level == QuestionRepository.RANDOM_LEVEL) "Random" else "${level.level}",
+                    text = when (level.level) {
+                        QuestionRepository.RANDOM_LEVEL -> "Random"
+                        QuestionRepository.RANDOM_STANDARD_LEVEL -> "Random level"
+                        else -> "${level.level}"
+                    },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)

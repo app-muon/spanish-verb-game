@@ -48,10 +48,15 @@ class GameViewModelTest {
         return GameViewModel(fakeDao, fakeRepository, handle)
     }
 
+    private fun startLevelSync(vm: GameViewModel, levelNum: Int) {
+        vm.startLevel(levelNum)
+        testDispatcher.scheduler.advanceUntilIdle()
+    }
+
     @Test
     fun startLevel_showsIntro() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         val state = vm.uiState.value
         assertTrue("Expected LevelIntro, got $state", state is GameUiState.LevelIntro)
         assertEquals(1, (state as GameUiState.LevelIntro).levelNum)
@@ -60,14 +65,14 @@ class GameViewModelTest {
     @Test
     fun beginQuestions_showsFirstQuestion() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
         val state = vm.uiState.value
         assertTrue("Expected Questioning, got $state", state is GameUiState.Questioning)
         val q = state as GameUiState.Questioning
         assertEquals(1, q.questionIndex)
         assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, q.totalQuestions)
-        assertEquals("el / ella / usted", q.subjectPrompt)
+        assertEquals("él / ella / usted", q.subjectPrompt)
         assertEquals(1, q.attemptNumber)
         assertEquals(0, q.score)
     }
@@ -80,7 +85,7 @@ class GameViewModelTest {
         fakeDao.levels[3] = LevelProgress(3, unlocked = false, completed = false, bestScore = 0)
 
         val vm = createViewModel()
-        vm.startLevel(QuestionRepository.RANDOM_LEVEL)
+        startLevelSync(vm, QuestionRepository.RANDOM_LEVEL)
 
         val intro = vm.uiState.value
         assertTrue("Expected LevelIntro, got $intro", intro is GameUiState.LevelIntro)
@@ -92,9 +97,86 @@ class GameViewModelTest {
     }
 
     @Test
+    fun randomUnlockedLevel_showsChosenLevelIntroAndDrawsItsQuestions() {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[3] = LevelProgress(3, unlocked = false, completed = false, bestScore = 0)
+        fakeRepository.forcedRandomUnlockedLevel = 2
+
+        val vm = createViewModel()
+        startLevelSync(vm, QuestionRepository.RANDOM_STANDARD_LEVEL)
+
+        val intro = vm.uiState.value
+        assertTrue("Expected LevelIntro, got $intro", intro is GameUiState.LevelIntro)
+        assertEquals(2, (intro as GameUiState.LevelIntro).levelNum)
+        assertEquals("Level 2", intro.name)
+
+        vm.beginQuestions()
+        assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, fakeRepository.lastDrawnQuestions.size)
+        assertTrue(fakeRepository.lastDrawnQuestions.all { it.id.startsWith("l02_") })
+    }
+
+    @Test
+    fun randomUnlockedLevel_pass_updatesChosenLevelProgress() = runTest {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[3] = LevelProgress(3, unlocked = false, completed = false, bestScore = 0)
+        fakeRepository.forcedRandomUnlockedLevel = 2
+
+        val vm = createViewModel()
+        startLevelSync(vm, QuestionRepository.RANDOM_STANDARD_LEVEL)
+        vm.beginQuestions()
+
+        repeat(GameConfig.QUESTIONS_PER_ATTEMPT) {
+            val state = vm.uiState.value
+            if (state is GameUiState.Questioning) {
+                val question = fakeRepository.lastDrawnQuestions[state.questionIndex - 1]
+                vm.submitAnswer(question.answer)
+                advanceUntilIdle()
+                if (vm.uiState.value is GameUiState.ShowingResult) {
+                    vm.advanceFromResult()
+                }
+            }
+        }
+
+        advanceUntilIdle()
+
+        val endState = vm.uiState.value
+        assertTrue("Expected LevelEnd, got $endState", endState is GameUiState.LevelEnd)
+        assertEquals(2, (endState as GameUiState.LevelEnd).levelNum)
+        assertTrue(endState.passed)
+        assertTrue(fakeDao.levels[2]!!.completed)
+        assertTrue(fakeDao.levels[3]!!.unlocked)
+        assertEquals(1, fakeDao.levels[2]!!.successfulCompletions)
+        assertEquals(1, fakeDao.levels[2]!!.attemptCount)
+    }
+
+    @Test
+    fun randomUnlockedLevel_restore_keepsChosenLevel() = runTest {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = false, bestScore = 0)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = true, completed = false, bestScore = 0)
+        fakeRepository.forcedRandomUnlockedLevel = 2
+
+        val handle = SavedStateHandle()
+        val vm1 = createViewModel(handle)
+        startLevelSync(vm1, QuestionRepository.RANDOM_STANDARD_LEVEL)
+        vm1.beginQuestions()
+        vm1.submitAnswer("habla")
+        advanceUntilIdle()
+
+        fakeRepository.forcedRandomUnlockedLevel = 1
+
+        val vm2 = createViewModel(handle)
+        startLevelSync(vm2, QuestionRepository.RANDOM_STANDARD_LEVEL)
+        val state = vm2.uiState.value
+        assertTrue("Expected ShowingResult after restore, got $state", state is GameUiState.ShowingResult)
+        assertTrue(fakeRepository.lastDrawnQuestions.all { it.id.startsWith("l02_") })
+    }
+
+    @Test
     fun correctFirstAttempt_incrementsScore() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
         vm.submitAnswer("habla")
         val state = vm.uiState.value
@@ -104,7 +186,7 @@ class GameViewModelTest {
     @Test
     fun wrongFirstAttempt_movesToAttempt2() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
         vm.submitAnswer("wrong")
         val state = vm.uiState.value as GameUiState.Questioning
@@ -117,7 +199,7 @@ class GameViewModelTest {
     @Test
     fun wrongFirstAttempt_delaysResetBeforeAttempt2() = runTest {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         vm.submitAnswer("wrong")
@@ -140,9 +222,11 @@ class GameViewModelTest {
     @Test
     fun correctSecondAttempt_incrementsScore() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
         vm.submitAnswer("wrong")
+        testDispatcher.scheduler.advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+        testDispatcher.scheduler.advanceUntilIdle()
         vm.submitAnswer("habla")
         val state = vm.uiState.value
         assertTrue("Expected ShowingResult, got $state", state is GameUiState.ShowingResult)
@@ -151,10 +235,12 @@ class GameViewModelTest {
     @Test
     fun resultAfterCorrectSecondAttempt_containsFirstIncorrectAnswer() = runTest {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         vm.submitAnswer("hablo")
+        advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+        advanceUntilIdle()
         vm.submitAnswer("habla")
         advanceUntilIdle()
 
@@ -166,9 +252,11 @@ class GameViewModelTest {
     @Test
     fun wrongSecondAttempt_noScore_recordsIncorrect() {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
         vm.submitAnswer("wrong1")
+        testDispatcher.scheduler.advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+        testDispatcher.scheduler.advanceUntilIdle()
         vm.submitAnswer("wrong2")
         val state = vm.uiState.value as GameUiState.Questioning
         assertEquals(FeedbackState.WRONG_SECOND, state.feedback)
@@ -178,10 +266,12 @@ class GameViewModelTest {
     @Test
     fun resultAfterWrongSecondAttempt_containsBothIncorrectAnswers() = runTest {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         vm.submitAnswer("hablo")
+        advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+        advanceUntilIdle()
         vm.submitAnswer("como")
         advanceUntilIdle()
 
@@ -194,13 +284,13 @@ class GameViewModelTest {
     fun savedState_restoresLevel() {
         val handle = SavedStateHandle()
         val vm1 = createViewModel(handle)
-        vm1.startLevel(1)
+        startLevelSync(vm1, 1)
         vm1.beginQuestions()
         vm1.submitAnswer("habla") // correct, score = 1
 
         // Simulate process death: create new VM with same handle
         val vm2 = createViewModel(handle)
-        vm2.startLevel(1)
+        startLevelSync(vm2, 1)
         val state = vm2.uiState.value
         assertTrue("Expected ShowingResult after restore, got $state", state is GameUiState.ShowingResult)
     }
@@ -209,12 +299,12 @@ class GameViewModelTest {
     fun savedState_mismatchedLevel_startsFresh() {
         val handle = SavedStateHandle()
         val vm1 = createViewModel(handle)
-        vm1.startLevel(1)
+        startLevelSync(vm1, 1)
         vm1.beginQuestions()
 
         // Start level 2 with same handle — should clear and start fresh
         val vm2 = createViewModel(handle)
-        vm2.startLevel(2)
+        startLevelSync(vm2, 2)
         val state = vm2.uiState.value
         assertTrue("Expected LevelIntro for level 2, got $state", state is GameUiState.LevelIntro)
         assertEquals(2, (state as GameUiState.LevelIntro).levelNum)
@@ -224,7 +314,7 @@ class GameViewModelTest {
     fun clearGameState_removesAllKeys() {
         val handle = SavedStateHandle()
         val vm = createViewModel(handle)
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         // Keys should be set
@@ -243,7 +333,7 @@ class GameViewModelTest {
         fakeDao.levels[2] = LevelProgress(2, unlocked = false, completed = false, bestScore = 0)
 
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         // Answer all questions correctly to get a perfect score
@@ -281,7 +371,7 @@ class GameViewModelTest {
         fakeDao.levels[2] = LevelProgress(2, unlocked = false, completed = false, bestScore = 0)
 
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         // Answer all questions wrong (score = 0)
@@ -289,6 +379,8 @@ class GameViewModelTest {
             val state = vm.uiState.value
             if (state is GameUiState.Questioning) {
                 vm.submitAnswer("wrong1")
+                advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+                advanceUntilIdle()
                 vm.submitAnswer("wrong2")
                 advanceUntilIdle()
                 if (vm.uiState.value is GameUiState.ShowingResult) {
@@ -310,10 +402,12 @@ class GameViewModelTest {
     @Test
     fun levelEnd_includesAllIncorrectAnswersForMissedQuestion() = runTest {
         val vm = createViewModel()
-        vm.startLevel(1)
+        startLevelSync(vm, 1)
         vm.beginQuestions()
 
         vm.submitAnswer("wrong1")
+        advanceTimeBy(GameConfig.FIRST_WRONG_DELAY_MS)
+        advanceUntilIdle()
         vm.submitAnswer("wrong2")
         advanceUntilIdle()
 
@@ -368,6 +462,9 @@ class GameViewModelTest {
 
     class FakeQuestionRepository : QuestionRepository() {
         var lastDrawnQuestions: List<Question> = emptyList()
+        var forcedRandomUnlockedLevel: Int? = null
+
+        override suspend fun preload() = Unit
 
         private fun makeQuestions(levelNum: Int): List<Question> {
             return (1..100).map { i ->
@@ -391,6 +488,15 @@ class GameViewModelTest {
         }
 
         override fun getLevel(levelNum: Int): Level {
+            if (levelNum == QuestionRepository.RANDOM_STANDARD_LEVEL) {
+                return Level(
+                    levelNum,
+                    "Random level",
+                    "Unlocked Levels",
+                    "Grammar note random level",
+                    emptyList()
+                )
+            }
             if (levelNum == QuestionRepository.RANDOM_LEVEL) {
                 return Level(
                     levelNum,
@@ -411,6 +517,10 @@ class GameViewModelTest {
                 makeQuestions(levelNum).take(GameConfig.QUESTIONS_PER_ATTEMPT)
             }
             return lastDrawnQuestions
+        }
+
+        override fun chooseRandomUnlockedLevel(unlockedLevels: List<Int>): Int? {
+            return forcedRandomUnlockedLevel ?: unlockedLevels.firstOrNull()
         }
 
         override fun getQuestionsByIds(ids: List<String>): List<Question> {

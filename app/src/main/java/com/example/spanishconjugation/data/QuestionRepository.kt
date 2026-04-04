@@ -9,6 +9,7 @@ import com.google.gson.Gson
 import java.io.InputStreamReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.random.Random
 
 open class QuestionRepository {
 
@@ -23,6 +24,7 @@ open class QuestionRepository {
     }
 
     companion object {
+        const val RANDOM_STANDARD_LEVEL = -1
         const val RANDOM_LEVEL = 0
     }
 
@@ -68,6 +70,15 @@ open class QuestionRepository {
 
     open fun getLevel(levelNum: Int): Level {
         ensureLoaded()
+        if (levelNum == RANDOM_STANDARD_LEVEL) {
+            return Level(
+                level = RANDOM_STANDARD_LEVEL,
+                name = "Random level",
+                tense = "Unlocked Levels",
+                grammarNote = "One unlocked standard level selected at random, then played as a normal level.",
+                questions = emptyList()
+            )
+        }
         if (levelNum == RANDOM_LEVEL) {
             return Level(
                 level = RANDOM_LEVEL,
@@ -90,6 +101,11 @@ open class QuestionRepository {
         }
         val level = getLevel(levelNum)
         return level.questions.shuffled().take(GameConfig.QUESTIONS_PER_ATTEMPT)
+    }
+
+    open fun chooseRandomUnlockedLevel(unlockedLevels: List<Int>): Int? {
+        if (unlockedLevels.isEmpty()) return null
+        return unlockedLevels.random(Random)
     }
 
     open fun getQuestionsByIds(ids: List<String>): List<Question> {

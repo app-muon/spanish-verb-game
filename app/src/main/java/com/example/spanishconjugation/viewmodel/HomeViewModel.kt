@@ -76,6 +76,15 @@ class HomeViewModel(
                 successfulCompletions = randomProgress?.successfulCompletions ?: 0,
                 attemptCount = randomProgress?.attemptCount ?: 0
             )
+            val randomLevelCard = LevelCardState(
+                level = QuestionRepository.RANDOM_STANDARD_LEVEL,
+                name = "Random level",
+                tense = "Unlocked Levels",
+                unlocked = progressList.any { it.unlocked && it.level > QuestionRepository.RANDOM_LEVEL },
+                completed = false,
+                successfulCompletions = 0,
+                attemptCount = 0
+            )
 
             val normalCards = progressList
                 .filter { it.level > QuestionRepository.RANDOM_LEVEL }
@@ -91,7 +100,7 @@ class HomeViewModel(
                     attemptCount = progress.attemptCount
                 )
             }
-            HomeUiState(levels = listOf(randomCard) + normalCards)
+            HomeUiState(levels = listOf(randomCard, randomLevelCard) + normalCards)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState())
 

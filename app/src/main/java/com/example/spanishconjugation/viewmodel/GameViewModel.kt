@@ -97,6 +97,7 @@ class GameViewModel(
     private var levelEndJob: Job? = null
 
     companion object {
+        private const val KEY_REQUESTED_LEVEL_NUM = "savedRequestedLevelNum"
         private const val KEY_LEVEL_NUM = "savedLevelNum"
         private const val KEY_QUESTION_IDS = "savedQuestionIds"
         private const val KEY_PHASE = "savedPhase"
@@ -110,36 +111,82 @@ class GameViewModel(
     }
 
     fun startLevel(levelNum: Int) {
+        if (levelNum == QuestionRepository.RANDOM_STANDARD_LEVEL) {
+            startRandomUnlockedLevel()
+            return
+        }
+
+        startResolvedLevel(requestedLevelNum = levelNum, actualLevelNum = levelNum)
+    }
+
+    private fun startRandomUnlockedLevel() {
+        val savedRequestedLevel = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM)
         val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
 
-        if (savedLevel != null && savedLevel == levelNum) {
-            restoreState(levelNum)
-        } else {
-            clearGameState()
-            initFreshLevel(levelNum)
+        if (
+            savedRequestedLevel == QuestionRepository.RANDOM_STANDARD_LEVEL &&
+            savedLevel != null &&
+            savedLevel > QuestionRepository.RANDOM_LEVEL
+        ) {
+            restoreState(savedLevel)
+            return
+        }
+
+        clearGameState()
+        _uiState.value = GameUiState.Loading
+
+        viewModelScope.launch {
+            val unlockedLevels = dao.getUnlockedLevelNumbers()
+            val selectedLevel = repository.chooseRandomUnlockedLevel(unlockedLevels)
+            if (selectedLevel == null) {
+                _uiState.value = GameUiState.LevelIntro(
+                    levelNum = QuestionRepository.RANDOM_STANDARD_LEVEL,
+                    name = "Random level",
+                    tense = "Unlocked Levels",
+                    grammarNote = "Unlock a standard level first to use this mode."
+                )
+                return@launch
+            }
+            startResolvedLevel(
+                requestedLevelNum = QuestionRepository.RANDOM_STANDARD_LEVEL,
+                actualLevelNum = selectedLevel
+            )
         }
     }
 
-    private fun initFreshLevel(levelNum: Int) {
-        currentLevelNum = levelNum
+    private fun startResolvedLevel(requestedLevelNum: Int, actualLevelNum: Int) {
+        val savedRequestedLevel = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM)
+        val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
+
+        if (savedRequestedLevel == requestedLevelNum && savedLevel == actualLevelNum) {
+            restoreState(actualLevelNum)
+        } else {
+            clearGameState()
+            initFreshLevel(requestedLevelNum, actualLevelNum)
+        }
+    }
+
+    private fun initFreshLevel(requestedLevelNum: Int, actualLevelNum: Int) {
+        currentLevelNum = actualLevelNum
         _uiState.value = GameUiState.Loading
 
         viewModelScope.launch {
             repository.preload()
-            val level = repository.getLevel(levelNum)
+            val level = repository.getLevel(actualLevelNum)
             currentLevelTense = level.tense
-            val unlockedLevels = if (levelNum == QuestionRepository.RANDOM_LEVEL) {
+            val unlockedLevels = if (actualLevelNum == QuestionRepository.RANDOM_LEVEL) {
                 dao.getUnlockedLevelNumbers()
             } else {
                 emptyList()
             }
-            questions = repository.getQuestionsForAttempt(levelNum, unlockedLevels)
+            questions = repository.getQuestionsForAttempt(actualLevelNum, unlockedLevels)
             currentIndex = 0
             score = 0
             attemptNumber = 1
             incorrectAnswers = mutableListOf()
 
-            savedStateHandle[KEY_LEVEL_NUM] = levelNum
+            savedStateHandle[KEY_REQUESTED_LEVEL_NUM] = requestedLevelNum
+            savedStateHandle[KEY_LEVEL_NUM] = actualLevelNum
             savedStateHandle[KEY_QUESTION_IDS] = ArrayList(questions.map { it.id })
             savedStateHandle[KEY_PHASE] = "intro"
             savedStateHandle[KEY_QUESTION_INDEX] = 0
@@ -151,7 +198,7 @@ class GameViewModel(
             savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = false
 
             _uiState.value = GameUiState.LevelIntro(
-                levelNum = levelNum,
+                levelNum = actualLevelNum,
                 name = level.name,
                 tense = level.tense,
                 grammarNote = level.grammarNote
@@ -161,7 +208,9 @@ class GameViewModel(
 
     private fun restoreState(levelNum: Int) {
         currentLevelNum = levelNum
-        val questionIds = savedStateHandle.get<ArrayList<String>>(KEY_QUESTION_IDS) ?: return initFreshLevel(levelNum)
+        val requestedLevelNum = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM) ?: levelNum
+        val questionIds = savedStateHandle.get<ArrayList<String>>(KEY_QUESTION_IDS)
+            ?: return initFreshLevel(requestedLevelNum, levelNum)
         currentIndex = savedStateHandle.get<Int>(KEY_QUESTION_INDEX) ?: 0
         score = savedStateHandle.get<Int>(KEY_SCORE) ?: 0
         attemptNumber = savedStateHandle.get<Int>(KEY_ATTEMPT_NUMBER) ?: 1
@@ -176,7 +225,7 @@ class GameViewModel(
             currentLevelTense = repository.getLevel(levelNum).tense
             questions = repository.getQuestionsByIds(questionIds)
             if (questions.size != questionIds.size) {
-                initFreshLevel(levelNum)
+                initFreshLevel(requestedLevelNum, levelNum)
                 return@launch
             }
 
@@ -234,7 +283,7 @@ class GameViewModel(
                 "end" -> showLevelEnd(
                     awardDailyQuestCredit = savedStateHandle.get<Boolean>(KEY_DAILY_QUEST_RUN_CREDITED) != true
                 )
-                else -> initFreshLevel(levelNum)
+                else -> initFreshLevel(requestedLevelNum, levelNum)
             }
         }
     }
@@ -485,6 +534,7 @@ class GameViewModel(
         autoAdvanceJob?.cancel()
         levelEndJob?.cancel()
         savedStateHandle.remove<Int>(KEY_LEVEL_NUM)
+        savedStateHandle.remove<Int>(KEY_REQUESTED_LEVEL_NUM)
         savedStateHandle.remove<ArrayList<String>>(KEY_QUESTION_IDS)
         savedStateHandle.remove<String>(KEY_PHASE)
         savedStateHandle.remove<Int>(KEY_QUESTION_INDEX)

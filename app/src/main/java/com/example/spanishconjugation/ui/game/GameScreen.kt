@@ -101,7 +101,7 @@ fun GameScreen(
                     state = currentState,
                     onTryAgain = {
                         viewModel.clearGameState()
-                        viewModel.startLevel(levelNum)
+                        viewModel.startLevel(currentState.levelNum)
                     },
                     onBackToHome = {
                         viewModel.clearGameState()
