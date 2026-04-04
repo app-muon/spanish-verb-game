@@ -8747,7 +8747,7 @@
         {
           "id": "l02_0153",
           "infinitive": "enterarse",
-          "template": "_______ de eso me entraron ganas de gritar.",
+          "template": "Cuando _______ de eso me entraron ganas de gritar.",
           "answer": "me enteré",
           "sentenceEs": "Cuando me enteré de eso me entraron ganas de gritar.",
           "sentenceEn": "When I found out about it, I felt like screaming.",
@@ -10737,7 +10737,7 @@
         {
           "id": "l02_0352",
           "infinitive": "venir",
-          "template": "A la fiesta _______ con vuestros compañeros.",
+          "template": "A la fiesta _______ con vestros compañeros.",
           "answer": "vinisteis",
           "sentenceEs": "A la fiesta vinisteis con vestros compañeros.",
           "sentenceEn": "To the party you came with your classmates.",
@@ -13317,7 +13317,7 @@
         {
           "id": "l02_0610",
           "infinitive": "decir",
-          "template": "_______ : \"La vi hace cinco días\".",
+          "template": "_______: \"La vi hace cinco días\".",
           "answer": "Dijo",
           "sentenceEs": "Dijo: \"La vi hace cinco días\".",
           "sentenceEn": "\"I saw her five days ago,\" he said.",
@@ -16025,7 +16025,7 @@
         {
           "id": "l03_0079",
           "infinitive": "estarse",
-          "template": "_______ criticando el uno al otro.",
+          "template": "Ellos _______ criticando el uno al otro.",
           "answer": "se estaban",
           "sentenceEs": "Ellos se estaban criticando el uno al otro.",
           "sentenceEn": "They were criticizing each other.",
@@ -16415,7 +16415,7 @@
         {
           "id": "l03_0118",
           "infinitive": "verse",
-          "template": "_______ pequeños desde el cielo.",
+          "template": "Las casas y los coches _______ pequeños desde el cielo.",
           "answer": "se veían",
           "sentenceEs": "Las casas y los coches se veían pequeños desde el cielo.",
           "sentenceEn": "The houses and cars looked small from the sky.",
@@ -16645,7 +16645,7 @@
         {
           "id": "l03_0141",
           "infinitive": "quejarse",
-          "template": "_______ del ruido.",
+          "template": "Él _______ del ruido.",
           "answer": "se quejaba",
           "sentenceEs": "Él se quejaba del ruido.",
           "sentenceEn": "He complained about the noise.",
@@ -17285,7 +17285,7 @@
         {
           "id": "l03_0205",
           "infinitive": "deslizarse",
-          "template": "_______ por sus mejillas.",
+          "template": "Las lágrimas _______ por sus mejillas.",
           "answer": "se deslizaban",
           "sentenceEs": "Las lágrimas se deslizaban por sus mejillas.",
           "sentenceEn": "Tears were sliding down her cheeks.",
@@ -17555,7 +17555,7 @@
         {
           "id": "l03_0232",
           "infinitive": "ocuparse",
-          "template": "_______ del bebé.",
+          "template": "Los gemelos _______ del bebé.",
           "answer": "se ocupaban",
           "sentenceEs": "Los gemelos se ocupaban del bebé.",
           "sentenceEn": "The twins looked after the baby.",
@@ -17845,7 +17845,7 @@
         {
           "id": "l03_0261",
           "infinitive": "irse",
-          "template": "_______ moviendo más y más rápido.",
+          "template": "La gente _______ moviendo más y más rápido.",
           "answer": "se iba",
           "sentenceEs": "La gente se iba moviendo más y más rápido.",
           "sentenceEn": "People were moving faster and faster.",
@@ -18745,7 +18745,7 @@
         {
           "id": "l03_0351",
           "infinitive": "sentirse",
-          "template": "_______ sola cuando todos sus amigos volvieron a casa.",
+          "template": "Ella _______ sola cuando todos sus amigos volvieron a casa.",
           "answer": "se sentía",
           "sentenceEs": "Ella se sentía sola cuando todos sus amigos volvieron a casa.",
           "sentenceEn": "She felt lonely when all her friends had gone home.",
@@ -18985,7 +18985,7 @@
         {
           "id": "l03_0375",
           "infinitive": "acercarse",
-          "template": "_______ a nuestra ciudad.",
+          "template": "Una tormenta _______ a nuestra ciudad.",
           "answer": "se acercaba",
           "sentenceEs": "Una tormenta se acercaba a nuestra ciudad.",
           "sentenceEn": "A storm was approaching our town.",
@@ -19685,7 +19685,7 @@
         {
           "id": "l03_0445",
           "infinitive": "trasladarse",
-          "template": "_______ hacia el oeste.",
+          "template": "Una larga fila de camellos _______ hacia el oeste.",
           "answer": "se trasladaba",
           "sentenceEs": "Una larga fila de camellos se trasladaba hacia el oeste.",
           "sentenceEn": "A long line of camels was moving toward the west.",
@@ -19825,7 +19825,7 @@
         {
           "id": "l03_0459",
           "infinitive": "sentirse",
-          "template": "_______ con confianza de poder hacer eso.",
+          "template": "No _______ con confianza de poder hacer eso.",
           "answer": "me sentía",
           "sentenceEs": "No me sentía con confianza de poder hacer eso.",
           "sentenceEn": "I was not confident that I could do it.",
@@ -19935,7 +19935,7 @@
         {
           "id": "l03_0470",
           "infinitive": "sentirse",
-          "template": "_______ pobre.",
+          "template": "Tony no _______ pobre.",
           "answer": "se sentía",
           "sentenceEs": "Tony no se sentía pobre.",
           "sentenceEn": "Tony did not feel poor.",
@@ -20335,7 +20335,7 @@
         {
           "id": "l03_0510",
           "infinitive": "basarse",
-          "template": "_______ en hechos.",
+          "template": "Su argumento _______ en hechos.",
           "answer": "se basaba",
           "sentenceEs": "Su argumento se basaba en hechos.",
           "sentenceEn": "His argument was based on facts.",
@@ -21075,7 +21075,7 @@
         {
           "id": "l03_0584",
           "infinitive": "verse",
-          "template": "_______ preocupado por el resultado de una prueba de inglés.",
+          "template": "Tom _______ preocupado por el resultado de una prueba de inglés.",
           "answer": "se veía",
           "sentenceEs": "Tom se veía preocupado por el resultado de una prueba de inglés.",
           "sentenceEn": "Tom looked worried about the result of an English test.",
@@ -21305,7 +21305,7 @@
         {
           "id": "l03_0607",
           "infinitive": "expresarse",
-          "template": "_______ muy bien en inglés.",
+          "template": "Él _______ muy bien en inglés.",
           "answer": "se expresaba",
           "sentenceEs": "Él se expresaba muy bien en inglés.",
           "sentenceEn": "He expressed himself very well in English.",
@@ -21435,7 +21435,7 @@
         {
           "id": "l03_0620",
           "infinitive": "verse",
-          "template": "_______ tan pálida.",
+          "template": "La muchacha _______ tan pálida.",
           "answer": "se veía",
           "sentenceEs": "La muchacha se veía tan pálida.",
           "sentenceEn": "The girl looked so pale.",
@@ -21645,7 +21645,7 @@
         {
           "id": "l03_0641",
           "infinitive": "verse",
-          "template": "_______ triste, y cansada.",
+          "template": "La señorita _______ triste, y cansada.",
           "answer": "se veía",
           "sentenceEs": "La señorita se veía triste, y cansada.",
           "sentenceEn": "The lady looked sad and tired.",
@@ -22425,7 +22425,7 @@
         {
           "id": "l03_0719",
           "infinitive": "verse",
-          "template": "_______ realmente feliz.",
+          "template": "Comparado a los de alrededor, él _______ realmente feliz.",
           "answer": "se veía",
           "sentenceEs": "Comparado a los de alrededor, él se veía realmente feliz.",
           "sentenceEn": "Compared to those around him, he looked really happy.",
@@ -22935,7 +22935,7 @@
         {
           "id": "l03_0770",
           "infinitive": "avecinarse",
-          "template": "_______ una tremenda tormenta.",
+          "template": "Para empeorar las cosas, _______ una tremenda tormenta.",
           "answer": "se avecinaba",
           "sentenceEs": "Para empeorar las cosas, se avecinaba una tremenda tormenta.",
           "sentenceEn": "To make matters worse, a terrible storm was approaching.",
@@ -22965,7 +22965,7 @@
         {
           "id": "l03_0773",
           "infinitive": "ganarse",
-          "template": "_______ la vida como maestro.",
+          "template": "Él _______ la vida como maestro.",
           "answer": "se ganaba",
           "sentenceEs": "Él se ganaba la vida como maestro.",
           "sentenceEn": "He earned his living as a teacher.",
@@ -23085,7 +23085,7 @@
         {
           "id": "l03_0785",
           "infinitive": "fundirse",
-          "template": "_______ con el cielo en el horizonte.",
+          "template": "El mar _______ con el cielo en el horizonte.",
           "answer": "se fundía",
           "sentenceEs": "El mar se fundía con el cielo en el horizonte.",
           "sentenceEn": "The ocean merged into the sky on the horizon.",
@@ -23293,7 +23293,7 @@
         {
           "id": "l04_0002",
           "infinitive": "enterarse",
-          "template": "_______ del secreto.",
+          "template": "Tarde o temprano _______ del secreto.",
           "answer": "se enterará",
           "sentenceEs": "Tarde o temprano se enterará del secreto.",
           "sentenceEn": "He'll find out about the secret sooner or later.",
@@ -23373,7 +23373,7 @@
         {
           "id": "l04_0010",
           "infinitive": "emitirse",
-          "template": "_______ a continuación.",
+          "template": "Las noticias locales _______ a continuación.",
           "answer": "se emitirán",
           "sentenceEs": "Las noticias locales se emitirán a continuación.",
           "sentenceEn": "The local news will be broadcast next.",
@@ -23803,7 +23803,7 @@
         {
           "id": "l04_0053",
           "infinitive": "enfrentarse",
-          "template": "_______ con el enemigo.",
+          "template": "Mañana, _______ con el enemigo.",
           "answer": "nos enfrentaremos",
           "sentenceEs": "Mañana, nos enfrentaremos con el enemigo.",
           "sentenceEn": "Tomorrow we will face the enemy.",
@@ -23963,7 +23963,7 @@
         {
           "id": "l04_0069",
           "infinitive": "tolerarse",
-          "template": "_______ comentarios que falten al respeto.",
+          "template": "No _______ comentarios que falten al respeto.",
           "answer": "se tolerarán",
           "sentenceEs": "No se tolerarán comentarios que falten al respeto.",
           "sentenceEn": "Disrespectful comments will not be tolerated.",
@@ -24063,7 +24063,7 @@
         {
           "id": "l04_0079",
           "infinitive": "sustituirse",
-          "template": "_______ por el carácter '_'.",
+          "template": "Atención: los caracteres no soportados _______ por el carácter '_'.",
           "answer": "se sustituirán",
           "sentenceEs": "Atención: los caracteres no soportados se sustituirán por el carácter '_'.",
           "sentenceEn": "Warning: unsupported characters will be replaced with the '_' character.",
@@ -24263,7 +24263,7 @@
         {
           "id": "l04_0099",
           "infinitive": "resolverse",
-          "template": "_______ en un futuro próximo.",
+          "template": "Estos problemas _______ en un futuro próximo.",
           "answer": "se resolverán",
           "sentenceEs": "Estos problemas se resolverán en un futuro próximo.",
           "sentenceEn": "These problems will be solved in the near future.",
@@ -24513,7 +24513,7 @@
         {
           "id": "l04_0124",
           "infinitive": "volverse",
-          "template": "_______ rojas en el otoño.",
+          "template": "Estas hojas verdes _______ rojas en el otoño.",
           "answer": "se volverán",
           "sentenceEs": "Estas hojas verdes se volverán rojas en el otoño.",
           "sentenceEn": "These green leaves will turn red in the fall.",
@@ -24643,7 +24643,7 @@
         {
           "id": "l04_0137",
           "infinitive": "mudarse",
-          "template": "_______ a su nuevo edificio en Yokohama.",
+          "template": "El uno de abril, Nanyo Foods Co. Ltd. _______ a su nuevo edificio en Yokohama.",
           "answer": "se mudará",
           "sentenceEs": "El uno de abril, Nanyo Foods Co. Ltd. se mudará a su nuevo edificio en Yokohama.",
           "sentenceEn": "On April 1, Nanyo Foods Co. Ltd. will move to its new building in Yokohama.",
@@ -25013,7 +25013,7 @@
         {
           "id": "l04_0174",
           "infinitive": "resolverse",
-          "template": "_______ cuando la caja finalmente sea abierta.",
+          "template": "Los misterios _______ cuando la caja finalmente sea abierta.",
           "answer": "se resolverán",
           "sentenceEs": "Los misterios se resolverán cuando la caja finalmente sea abierta.",
           "sentenceEn": "The mysteries will be unveiled when the box is finally opened.",
@@ -25733,7 +25733,7 @@
         {
           "id": "l04_0246",
           "infinitive": "acordarse",
-          "template": "_______ de ti.",
+          "template": "Siempre _______ de ti.",
           "answer": "me acordaré",
           "sentenceEs": "Siempre me acordaré de ti.",
           "sentenceEn": "I will always remember you.",
@@ -26523,7 +26523,7 @@
         {
           "id": "l04_0325",
           "infinitive": "aclararse",
-          "template": "_______ pronto.",
+          "template": "El cielo _______ pronto.",
           "answer": "se aclarará",
           "sentenceEs": "El cielo se aclarará pronto.",
           "sentenceEn": "The sky will soon clear up.",
@@ -29733,7 +29733,7 @@
         {
           "id": "l04_0646",
           "infinitive": "hacer",
-          "template": "\"¿Tocarás el piano mañana?\" \"No, no lo _______\"",
+          "template": "\"¿Tocarás el piano mañana?\" \"No, no lo _______.\"",
           "answer": "haré",
           "sentenceEs": "\"¿Tocarás el piano mañana?\" \"No, no lo haré.\"",
           "sentenceEn": "\"Will you play the piano tomorrow?\" \"No, I won't.\"",
@@ -33211,7 +33211,7 @@
         {
           "id": "l05_0198",
           "infinitive": "poder",
-          "template": "¿_______ darme cambio de un billete de cien dólares?",
+          "template": "¿_______ usted darme cambio de un billete de cien dólares?",
           "answer": "Podría",
           "sentenceEs": "¿Podría usted darme cambio de un billete de cien dólares?",
           "sentenceEn": "Could you give me change for a hundred-dollar bill?",
@@ -36901,11 +36901,11 @@
         {
           "id": "l05_0567",
           "infinitive": "decirse",
-          "template": "\"¿Qué _______ hacer a continuación?\" -a sí misma.",
+          "template": "\"¿Qué debería hacer a continuación?\" -_______ a sí misma.",
           "answer": "se dijo",
           "sentenceEs": "\"¿Qué debería hacer a continuación?\" -se dijo a sí misma.",
           "sentenceEn": "\"What should I do next?\" she said to herself.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -37351,7 +37351,7 @@
         {
           "id": "l05_0612",
           "infinitive": "gustar",
-          "template": "Me _______ entender como el comercio funciona.",
+          "template": "Me _______ entender cómo el comercio funciona.",
           "answer": "gustaría",
           "sentenceEs": "Me gustaría entender cómo el comercio funciona.",
           "sentenceEn": "I'd like to understand how commerce works.",
@@ -37845,7 +37845,7 @@
           "answer": "Sería",
           "sentenceEs": "\"No me he estado sintiendo muy bien últimamente.\" \"Sería mejor que fueras a un médico.\"",
           "sentenceEn": "\"I haven't been feeling too good lately.\" \"It would be better if you went to a doctor.\"",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -39349,7 +39349,7 @@
         {
           "id": "l06_0079",
           "infinitive": "sentirse",
-          "template": "_______ bien últimamente.",
+          "template": "No _______ bien últimamente.",
           "answer": "me he sentido",
           "sentenceEs": "No me he sentido bien últimamente.",
           "sentenceEn": "I have not felt well recently.",
@@ -39629,7 +39629,7 @@
         {
           "id": "l06_0107",
           "infinitive": "verse",
-          "template": "_______ desde nuestros días de escolares.",
+          "template": "No _______ desde nuestros días de escolares.",
           "answer": "nos hemos visto",
           "sentenceEs": "No nos hemos visto desde nuestros días de escolares.",
           "sentenceEn": "We have not seen each other since our school days.",
@@ -40079,7 +40079,7 @@
         {
           "id": "l06_0152",
           "infinitive": "lavarse",
-          "template": "_______ las manos todavía, ¿verdad?",
+          "template": "No _______ las manos todavía, ¿verdad?",
           "answer": "te has lavado",
           "sentenceEs": "No te has lavado las manos todavía, ¿verdad?",
           "sentenceEn": "You haven't washed your hands yet, have you?",
@@ -40229,7 +40229,7 @@
         {
           "id": "l06_0167",
           "infinitive": "encontrarse",
-          "template": "\"¿_______ antes?\", preguntó el estudiante.",
+          "template": "\"¿No _______ antes?\", preguntó el estudiante.",
           "answer": "nos hemos encontrado",
           "sentenceEs": "\"¿No nos hemos encontrado antes?\", preguntó el estudiante.",
           "sentenceEn": "\"Haven't we met before?\" asked the student.",
@@ -41129,7 +41129,7 @@
         {
           "id": "l06_0257",
           "infinitive": "cambiarse",
-          "template": "_______ en absoluto.",
+          "template": "No _______ en absoluto.",
           "answer": "te has cambiado",
           "sentenceEs": "No te has cambiado en absoluto.",
           "sentenceEn": "You haven't changed at all.",
@@ -42389,7 +42389,7 @@
         {
           "id": "l06_0383",
           "infinitive": "saberse",
-          "template": "_______ nada más de él desde que se marchó a América.",
+          "template": "No _______ nada más de él desde que se marchó a América.",
           "answer": "se ha sabido",
           "sentenceEs": "No se ha sabido nada más de él desde que se marchó a América.",
           "sentenceEn": "Nothing has been heard from him since he left for America.",
@@ -43818,7 +43818,7 @@
         },
         {
           "id": "l06_0526",
-          "infinitive": "topare",
+          "infinitive": "toparse",
           "template": "Nunca _______ con un caso tan extraño.",
           "answer": "me he topado",
           "sentenceEs": "Nunca me he topado con un caso tan extraño.",
@@ -43874,16 +43874,6 @@
           "sentenceEs": "He comido mucho esta semana.",
           "sentenceEn": "I have eaten a lot this week.",
           "person": "1",
-          "number": "Sing"
-        },
-        {
-          "id": "l06_0532",
-          "infinitive": "hincharse",
-          "template": "El ojo _______.",
-          "answer": "se me ha hinchado",
-          "sentenceEs": "El ojo se me ha hinchado.",
-          "sentenceEn": "My eye has swollen up.",
-          "person": "3",
           "number": "Sing"
         },
         {
@@ -44579,7 +44569,7 @@
         {
           "id": "l06_0602",
           "infinitive": "volverse",
-          "template": "¿Acaso el mundo _______?",
+          "template": "¿Acaso el mundo _______ loco?",
           "answer": "se ha vuelto",
           "sentenceEs": "¿Acaso el mundo se ha vuelto loco?",
           "sentenceEn": "Has the world gone mad?",
@@ -45927,7 +45917,7 @@
         {
           "id": "l07_0005",
           "infinitive": "contestar",
-          "template": "Ya _______ (contestar) correctamente.",
+          "template": "Ya _______ correctamente.",
           "answer": "habíais contestado",
           "sentenceEs": "Ya habíais contestado correctamente.",
           "sentenceEn": "You had already answered correctly.",
@@ -45977,7 +45967,7 @@
         {
           "id": "l07_0010",
           "infinitive": "leer",
-          "template": "Ya _______ (leer) las noticias antes.",
+          "template": "Ya _______ las noticias antes.",
           "answer": "habíais leído",
           "sentenceEs": "Ya habíais leído las noticias antes.",
           "sentenceEn": "You had already read the news before.",
@@ -46027,7 +46017,7 @@
         {
           "id": "l07_0015",
           "infinitive": "aprender",
-          "template": "Para entonces, vosotros _______ (aprender) español.",
+          "template": "Para entonces, vosotros _______ español.",
           "answer": "habíais aprendido",
           "sentenceEs": "Para entonces, vosotros habíais aprendido español.",
           "sentenceEn": "By then, you had learned Spanish.",
@@ -46077,7 +46067,7 @@
         {
           "id": "l07_0020",
           "infinitive": "correr",
-          "template": "Antes de la carrera, vosotros _______ (correr) mucho.",
+          "template": "Antes de la carrera, vosotros _______ mucho.",
           "answer": "habíais corrido",
           "sentenceEs": "Antes de la carrera, vosotros habíais corrido mucho.",
           "sentenceEn": "Before the race, you had run a lot.",
@@ -46127,7 +46117,7 @@
         {
           "id": "l07_0025",
           "infinitive": "abrir",
-          "template": "Antes del público, vosotros _______ (abrir) el evento.",
+          "template": "Antes del público, vosotros _______ el evento.",
           "answer": "habíais abierto",
           "sentenceEs": "Antes del público, vosotros habíais abierto el evento.",
           "sentenceEn": "Before the audience, you had opened the event.",
@@ -46177,7 +46167,7 @@
         {
           "id": "l07_0030",
           "infinitive": "excluir",
-          "template": "Ya _______ (excluir) esa opción antes.",
+          "template": "Ya _______ esa opción antes.",
           "answer": "habíais excluido",
           "sentenceEs": "Ya habíais excluido esa opción antes.",
           "sentenceEn": "You had already excluded that option before.",
@@ -46217,7 +46207,7 @@
         {
           "id": "l07_0034",
           "infinitive": "vender",
-          "template": "Antes del cierre, vosotros _______ (vender) todo.",
+          "template": "Antes del cierre, vosotros _______ todo.",
           "answer": "habíais vendido",
           "sentenceEs": "Antes del cierre, vosotros habíais vendido todo.",
           "sentenceEn": "Before closing, you had sold everything.",
@@ -46257,7 +46247,7 @@
         {
           "id": "l07_0038",
           "infinitive": "permanecer",
-          "template": "Antes, vosotros _______ (permanecer) allí.",
+          "template": "Antes, vosotros _______ allí.",
           "answer": "habíais permanecido",
           "sentenceEs": "Antes, vosotros habíais permanecido allí.",
           "sentenceEn": "Before, you had remained there.",
@@ -46287,7 +46277,7 @@
         {
           "id": "l07_0041",
           "infinitive": "crecer",
-          "template": "Ya _______ (crecer) mucho antes.",
+          "template": "Ya _______ mucho antes.",
           "answer": "habíais crecido",
           "sentenceEs": "Ya habíais crecido mucho antes.",
           "sentenceEn": "You had already grown a lot before.",
@@ -46317,7 +46307,7 @@
         {
           "id": "l07_0044",
           "infinitive": "guardar",
-          "template": "Ya _______ (guardar) el archivo antes.",
+          "template": "Ya _______ el archivo antes.",
           "answer": "habíais guardado",
           "sentenceEs": "Ya habíais guardado el archivo antes.",
           "sentenceEn": "You had already saved the file before.",
@@ -46347,7 +46337,7 @@
         {
           "id": "l07_0047",
           "infinitive": "llevar",
-          "template": "Antes del viaje, vosotros _______ (llevar) equipaje.",
+          "template": "Antes del viaje, vosotros _______ equipaje.",
           "answer": "habíais llevado",
           "sentenceEs": "Antes del viaje, vosotros habíais llevado equipaje.",
           "sentenceEn": "Before the trip, you had carried luggage.",
@@ -46377,7 +46367,7 @@
         {
           "id": "l07_0050",
           "infinitive": "ocultar",
-          "template": "Antes, vosotros _______ (ocultar) eso.",
+          "template": "Antes, vosotros _______ eso.",
           "answer": "habíais ocultado",
           "sentenceEs": "Antes, vosotros habíais ocultado eso.",
           "sentenceEn": "Before, you had hidden that.",
@@ -46407,7 +46397,7 @@
         {
           "id": "l07_0053",
           "infinitive": "despertar",
-          "template": "Antes del ruido, vosotros _______ (despertar).",
+          "template": "Antes del ruido, vosotros _______.",
           "answer": "habíais despertado",
           "sentenceEs": "Antes del ruido, vosotros habíais despertado.",
           "sentenceEn": "Before the noise, you had woken up.",
@@ -46437,7 +46427,7 @@
         {
           "id": "l07_0056",
           "infinitive": "terminar",
-          "template": "Antes de salir, vosotros _______ (terminar) el trabajo.",
+          "template": "Antes de salir, vosotros _______ el trabajo.",
           "answer": "habíais terminado",
           "sentenceEs": "Antes de salir, vosotros habíais terminado el trabajo.",
           "sentenceEn": "Before leaving, you had finished the work.",
@@ -46467,7 +46457,7 @@
         {
           "id": "l07_0059",
           "infinitive": "caer",
-          "template": "Ya _______ (caer) en ese error antes.",
+          "template": "Ya _______ en ese error antes.",
           "answer": "habíais caído",
           "sentenceEs": "Ya habíais caído en ese error antes.",
           "sentenceEn": "You had already fallen into that mistake before.",
@@ -46497,7 +46487,7 @@
         {
           "id": "l07_0062",
           "infinitive": "seguir",
-          "template": "Ya _______ (seguir) las instrucciones antes.",
+          "template": "Ya _______ las instrucciones antes.",
           "answer": "habíais seguido",
           "sentenceEs": "Ya habíais seguido las instrucciones antes.",
           "sentenceEn": "You had already followed the instructions before.",
@@ -46527,7 +46517,7 @@
         {
           "id": "l07_0065",
           "infinitive": "explicar",
-          "template": "Antes, vosotros _______ (explicar) todo.",
+          "template": "Antes, vosotros _______ todo.",
           "answer": "habíais explicado",
           "sentenceEs": "Antes, vosotros habíais explicado todo.",
           "sentenceEn": "Before, you had explained everything.",
@@ -46557,7 +46547,7 @@
         {
           "id": "l07_0068",
           "infinitive": "creer",
-          "template": "Antes, vosotros _______ (creer) esa historia.",
+          "template": "Antes, vosotros _______ esa historia.",
           "answer": "habíais creído",
           "sentenceEs": "Antes, vosotros habíais creído esa historia.",
           "sentenceEn": "Before, you had believed that story.",
@@ -46587,7 +46577,7 @@
         {
           "id": "l07_0071",
           "infinitive": "llegar",
-          "template": "Cuando empezó la reunión, vosotros _______ (llegar).",
+          "template": "Cuando empezó la reunión, vosotros _______.",
           "answer": "habíais llegado",
           "sentenceEs": "Cuando empezó la reunión, vosotros habíais llegado.",
           "sentenceEn": "When the meeting started, you had arrived.",
@@ -46617,7 +46607,7 @@
         {
           "id": "l07_0074",
           "infinitive": "cubrir",
-          "template": "Ya _______ (cubrir) el evento antes.",
+          "template": "Ya _______ el evento antes.",
           "answer": "habíais cubierto",
           "sentenceEs": "Ya habíais cubierto el evento antes.",
           "sentenceEn": "You had already covered the event before.",
@@ -46647,7 +46637,7 @@
         {
           "id": "l07_0077",
           "infinitive": "salir",
-          "template": "Antes de la lluvia, vosotros _______ (salir).",
+          "template": "Antes de la lluvia, vosotros _______.",
           "answer": "habíais salido",
           "sentenceEs": "Antes de la lluvia, vosotros habíais salido.",
           "sentenceEn": "Before the rain, you had left.",
@@ -46677,7 +46667,7 @@
         {
           "id": "l07_0080",
           "infinitive": "escuchar",
-          "template": "Ya _______ (escuchar) esa canción antes.",
+          "template": "Ya _______ esa canción antes.",
           "answer": "habíais escuchado",
           "sentenceEs": "Ya habíais escuchado esa canción antes.",
           "sentenceEn": "You had already listened to that song before.",
@@ -46707,7 +46697,7 @@
         {
           "id": "l07_0083",
           "infinitive": "enviar",
-          "template": "Antes, vosotros _______ (enviar) el correo.",
+          "template": "Antes, vosotros _______ el correo.",
           "answer": "habíais enviado",
           "sentenceEs": "Antes, vosotros habíais enviado el correo.",
           "sentenceEn": "Before, you had sent the email.",
@@ -46737,7 +46727,7 @@
         {
           "id": "l07_0086",
           "infinitive": "entrar",
-          "template": "Ya _______ (entrar) en casa antes.",
+          "template": "Ya _______ en casa antes.",
           "answer": "habíais entrado",
           "sentenceEs": "Ya habíais entrado en casa antes.",
           "sentenceEn": "You had already entered the house before.",
@@ -46767,7 +46757,7 @@
         {
           "id": "l07_0089",
           "infinitive": "oír",
-          "template": "Antes del concierto, vosotros _______ (oír) la canción.",
+          "template": "Antes del concierto, vosotros _______ la canción.",
           "answer": "habíais oído",
           "sentenceEs": "Antes del concierto, vosotros habíais oído la canción.",
           "sentenceEn": "Before the concert, you had heard the song.",
@@ -46797,7 +46787,7 @@
         {
           "id": "l07_0092",
           "infinitive": "recibir",
-          "template": "Ya _______ (recibir) el paquete antes.",
+          "template": "Ya _______ el paquete antes.",
           "answer": "habíais recibido",
           "sentenceEs": "Ya habíais recibido el paquete antes.",
           "sentenceEn": "You had already received the package before.",
@@ -46827,7 +46817,7 @@
         {
           "id": "l07_0095",
           "infinitive": "mostrar",
-          "template": "Ya _______ (mostrar) el resultado antes.",
+          "template": "Ya _______ el resultado antes.",
           "answer": "habíais mostrado",
           "sentenceEs": "Ya habíais mostrado el resultado antes.",
           "sentenceEn": "You had already shown the result before.",
@@ -46857,7 +46847,7 @@
         {
           "id": "l07_0098",
           "infinitive": "quedar",
-          "template": "Ya _______ (quedar) con ellos antes.",
+          "template": "Ya _______ con ellos antes.",
           "answer": "habíais quedado",
           "sentenceEs": "Ya habíais quedado con ellos antes.",
           "sentenceEn": "You had already met with them before.",
@@ -46887,7 +46877,7 @@
         {
           "id": "l07_0101",
           "infinitive": "empezar",
-          "template": "Cuando llegué, vosotros _______ (empezar).",
+          "template": "Cuando llegué, vosotros _______.",
           "answer": "habíais empezado",
           "sentenceEs": "Cuando llegué, vosotros habíais empezado.",
           "sentenceEn": "When I arrived, you had started.",
@@ -46917,7 +46907,7 @@
         {
           "id": "l07_0104",
           "infinitive": "ver",
-          "template": "Nunca _______ (ver) algo así.",
+          "template": "Nunca _______ algo así.",
           "answer": "habíais visto",
           "sentenceEs": "Nunca habíais visto algo así.",
           "sentenceEn": "You had never seen something like that.",
@@ -46947,7 +46937,7 @@
         {
           "id": "l07_0107",
           "infinitive": "reducir",
-          "template": "Ya _______ (reducir) gastos antes.",
+          "template": "Ya _______ gastos antes.",
           "answer": "habíais reducido",
           "sentenceEs": "Ya habíais reducido gastos antes.",
           "sentenceEn": "You had already reduced expenses before.",
@@ -46977,7 +46967,7 @@
         {
           "id": "l07_0110",
           "infinitive": "comprar",
-          "template": "Para entonces, vosotros _______ (comprar) pan.",
+          "template": "Para entonces, vosotros _______ pan.",
           "answer": "habíais comprado",
           "sentenceEs": "Para entonces, vosotros habíais comprado pan.",
           "sentenceEn": "By then, you had bought bread.",
@@ -47007,7 +46997,7 @@
         {
           "id": "l07_0113",
           "infinitive": "traer",
-          "template": "Ya _______ (traer) comida antes.",
+          "template": "Ya _______ comida antes.",
           "answer": "habíais traído",
           "sentenceEs": "Ya habíais traído comida antes.",
           "sentenceEn": "You had already brought food before.",
@@ -47037,7 +47027,7 @@
         {
           "id": "l07_0116",
           "infinitive": "decir",
-          "template": "Ya _______ (decir) la verdad antes.",
+          "template": "Ya _______ la verdad antes.",
           "answer": "habíais dicho",
           "sentenceEs": "Ya habíais dicho la verdad antes.",
           "sentenceEn": "You had already told the truth before.",
@@ -47067,7 +47057,7 @@
         {
           "id": "l07_0119",
           "infinitive": "incluir",
-          "template": "Antes del informe, vosotros _______ (incluir) datos.",
+          "template": "Antes del informe, vosotros _______ datos.",
           "answer": "habíais incluido",
           "sentenceEs": "Antes del informe, vosotros habíais incluido datos.",
           "sentenceEn": "Before the report, you had included data.",
@@ -47097,7 +47087,7 @@
         {
           "id": "l07_0122",
           "infinitive": "servir",
-          "template": "Ya _______ (servir) la cena antes.",
+          "template": "Ya _______ la cena antes.",
           "answer": "habíais servido",
           "sentenceEs": "Ya habíais servido la cena antes.",
           "sentenceEn": "You had already served dinner before.",
@@ -47127,7 +47117,7 @@
         {
           "id": "l07_0125",
           "infinitive": "desaparecer",
-          "template": "Ya _______ (desaparecer) antes.",
+          "template": "Ya _______ antes.",
           "answer": "habíais desaparecido",
           "sentenceEs": "Ya habíais desaparecido antes.",
           "sentenceEn": "You had already disappeared before.",
@@ -47157,7 +47147,7 @@
         {
           "id": "l07_0128",
           "infinitive": "sentir",
-          "template": "Ya _______ (sentir) eso antes.",
+          "template": "Ya _______ eso antes.",
           "answer": "habíais sentido",
           "sentenceEs": "Ya habíais sentido eso antes.",
           "sentenceEn": "You had already felt that before.",
@@ -47187,7 +47177,7 @@
         {
           "id": "l07_0131",
           "infinitive": "caminar",
-          "template": "Ese día, vosotros _______ (caminar) kilómetros.",
+          "template": "Ese día, vosotros _______ kilómetros.",
           "answer": "habíais caminado",
           "sentenceEs": "Ese día, vosotros habíais caminado kilómetros.",
           "sentenceEn": "That day, you had walked kilometers.",
@@ -47217,7 +47207,7 @@
         {
           "id": "l07_0134",
           "infinitive": "probar",
-          "template": "Antes de comprar, vosotros _______ (probar) el producto.",
+          "template": "Antes de comprar, vosotros _______ el producto.",
           "answer": "habíais probado",
           "sentenceEs": "Antes de comprar, vosotros habíais probado el producto.",
           "sentenceEn": "Before buying, you had tried the product.",
@@ -47247,7 +47237,7 @@
         {
           "id": "l07_0137",
           "infinitive": "hacer",
-          "template": "Para entonces, vosotros _______ (hacer) todo.",
+          "template": "Para entonces, vosotros _______ todo.",
           "answer": "habíais hecho",
           "sentenceEs": "Para entonces, vosotros habíais hecho todo.",
           "sentenceEn": "By then, you had done everything.",
@@ -47277,7 +47267,7 @@
         {
           "id": "l07_0140",
           "infinitive": "usar",
-          "template": "Ya _______ (usar) esa app antes.",
+          "template": "Ya _______ esa app antes.",
           "answer": "habíais usado",
           "sentenceEs": "Ya habíais usado esa app antes.",
           "sentenceEn": "You had already used that app before.",
@@ -47307,7 +47297,7 @@
         {
           "id": "l07_0143",
           "infinitive": "estudiar",
-          "template": "Antes del examen, vosotros _______ (estudiar) bastante.",
+          "template": "Antes del examen, vosotros _______ bastante.",
           "answer": "habíais estudiado",
           "sentenceEs": "Antes del examen, vosotros habíais estudiado bastante.",
           "sentenceEn": "Before the exam, you had studied enough.",
@@ -47337,7 +47327,7 @@
         {
           "id": "l07_0146",
           "infinitive": "olvidar",
-          "template": "Ya _______ (olvidar) las llaves antes.",
+          "template": "Ya _______ las llaves antes.",
           "answer": "habíais olvidado",
           "sentenceEs": "Ya habíais olvidado las llaves antes.",
           "sentenceEn": "You had already forgotten the keys before.",
@@ -47367,7 +47357,7 @@
         {
           "id": "l07_0149",
           "infinitive": "sonreír",
-          "template": "Antes de la foto, vosotros _______ (sonreír).",
+          "template": "Antes de la foto, vosotros _______.",
           "answer": "habíais sonreído",
           "sentenceEs": "Antes de la foto, vosotros habíais sonreído.",
           "sentenceEn": "Before the photo, you had smiled.",
@@ -47397,7 +47387,7 @@
         {
           "id": "l07_0152",
           "infinitive": "producir",
-          "template": "Antes, vosotros _______ (producir) eso.",
+          "template": "Antes, vosotros _______ eso.",
           "answer": "habíais producido",
           "sentenceEs": "Antes, vosotros habíais producido eso.",
           "sentenceEn": "Before, you had produced that.",
@@ -47427,7 +47417,7 @@
         {
           "id": "l07_0155",
           "infinitive": "recordar",
-          "template": "Antes del examen, vosotros _______ (recordar) todo.",
+          "template": "Antes del examen, vosotros _______ todo.",
           "answer": "habíais recordado",
           "sentenceEs": "Antes del examen, vosotros habíais recordado todo.",
           "sentenceEn": "Before the exam, you had remembered everything.",
@@ -47457,7 +47447,7 @@
         {
           "id": "l07_0158",
           "infinitive": "perder",
-          "template": "Ese día, vosotros _______ (perder) el tren.",
+          "template": "Ese día, vosotros _______ el tren.",
           "answer": "habíais perdido",
           "sentenceEs": "Ese día, vosotros habíais perdido el tren.",
           "sentenceEn": "That day, you had missed the train.",
@@ -47477,7 +47467,7 @@
         {
           "id": "l07_0160",
           "infinitive": "trabajar",
-          "template": "Ya _______ (trabajar) allí antes.",
+          "template": "Ya _______ allí antes.",
           "answer": "habíais trabajado",
           "sentenceEs": "Ya habíais trabajado allí antes.",
           "sentenceEn": "You had already worked there before.",
@@ -47497,7 +47487,7 @@
         {
           "id": "l07_0162",
           "infinitive": "hablar",
-          "template": "Cuando llegué, vosotros ya _______ (hablar).",
+          "template": "Cuando llegué, vosotros ya _______.",
           "answer": "habíais hablado",
           "sentenceEs": "Cuando llegué, vosotros ya habíais hablado.",
           "sentenceEn": "When I arrived, you had already spoken.",
@@ -47517,7 +47507,7 @@
         {
           "id": "l07_0164",
           "infinitive": "pedir",
-          "template": "Antes de pagar, vosotros _______ (pedir) comida.",
+          "template": "Antes de pagar, vosotros _______ comida.",
           "answer": "habíais pedido",
           "sentenceEs": "Antes de pagar, vosotros habíais pedido comida.",
           "sentenceEn": "Before paying, you had ordered food.",
@@ -47537,7 +47527,7 @@
         {
           "id": "l07_0166",
           "infinitive": "ofrecer",
-          "template": "Antes, vosotros _______ (ofrecer) ayuda.",
+          "template": "Antes, vosotros _______ ayuda.",
           "answer": "habíais ofrecido",
           "sentenceEs": "Antes, vosotros habíais ofrecido ayuda.",
           "sentenceEn": "Before, you had offered help.",
@@ -47557,7 +47547,7 @@
         {
           "id": "l07_0168",
           "infinitive": "romper",
-          "template": "Sin querer, vosotros _______ (romper) el vaso.",
+          "template": "Sin querer, vosotros _______ el vaso.",
           "answer": "habíais roto",
           "sentenceEs": "Sin querer, vosotros habíais roto el vaso.",
           "sentenceEn": "Unintentionally, you had broken the glass.",
@@ -47577,7 +47567,7 @@
         {
           "id": "l07_0170",
           "infinitive": "escribir",
-          "template": "Antes del examen, vosotros _______ (escribir) mucho.",
+          "template": "Antes del examen, vosotros _______ mucho.",
           "answer": "habíais escrito",
           "sentenceEs": "Antes del examen, vosotros habíais escrito mucho.",
           "sentenceEn": "Before the exam, you had written a lot.",
@@ -47597,7 +47587,7 @@
         {
           "id": "l07_0172",
           "infinitive": "leer",
-          "template": "Ya _______ (leer) ese libro antes.",
+          "template": "Ya _______ ese libro antes.",
           "answer": "habíais leído",
           "sentenceEs": "Ya habíais leído ese libro antes.",
           "sentenceEn": "You had already read that book before.",
@@ -47617,7 +47607,7 @@
         {
           "id": "l07_0174",
           "infinitive": "mirar",
-          "template": "Antes de decidir, vosotros _______ (mirar) todo.",
+          "template": "Antes de decidir, vosotros _______ todo.",
           "answer": "habíais mirado",
           "sentenceEs": "Antes de decidir, vosotros habíais mirado todo.",
           "sentenceEn": "Before deciding, you had looked at everything.",
@@ -47637,7 +47627,7 @@
         {
           "id": "l07_0176",
           "infinitive": "beber",
-          "template": "Antes de conducir, vosotros _______ (beber) poco.",
+          "template": "Antes de conducir, vosotros _______ poco.",
           "answer": "habíais bebido",
           "sentenceEs": "Antes de conducir, vosotros habíais bebido poco.",
           "sentenceEn": "Before driving, you had drunk little.",
@@ -47657,7 +47647,7 @@
         {
           "id": "l07_0178",
           "infinitive": "enseñar",
-          "template": "Ya _______ (enseñar) eso a los niños.",
+          "template": "Ya _______ eso a los niños.",
           "answer": "habíais enseñado",
           "sentenceEs": "Ya habíais enseñado eso a los niños.",
           "sentenceEn": "You had already taught that to the children.",
@@ -47677,7 +47667,7 @@
         {
           "id": "l07_0180",
           "infinitive": "vivir",
-          "template": "En ese momento, vosotros _______ (vivir) allí.",
+          "template": "En ese momento, vosotros _______ allí.",
           "answer": "habíais vivido",
           "sentenceEs": "En ese momento, vosotros habíais vivido allí.",
           "sentenceEn": "At that time, you had lived there.",
@@ -47697,7 +47687,7 @@
         {
           "id": "l07_0182",
           "infinitive": "admitir",
-          "template": "Ya _______ (admitir) el error antes.",
+          "template": "Ya _______ el error antes.",
           "answer": "habíais admitido",
           "sentenceEs": "Ya habíais admitido el error antes.",
           "sentenceEn": "You had already admitted the mistake before.",
@@ -47717,7 +47707,7 @@
         {
           "id": "l07_0184",
           "infinitive": "volver",
-          "template": "Cuando llamé, vosotros ya _______ (volver).",
+          "template": "Cuando llamé, vosotros ya _______.",
           "answer": "habíais vuelto",
           "sentenceEs": "Cuando llamé, vosotros ya habíais vuelto.",
           "sentenceEn": "When I called, you had already returned.",
@@ -47737,7 +47727,7 @@
         {
           "id": "l07_0186",
           "infinitive": "preguntar",
-          "template": "Antes, vosotros _______ (preguntar) eso.",
+          "template": "Antes, vosotros _______ eso.",
           "answer": "habíais preguntado",
           "sentenceEs": "Antes, vosotros habíais preguntado eso.",
           "sentenceEn": "Before, you had asked that.",
@@ -47757,7 +47747,7 @@
         {
           "id": "l07_0188",
           "infinitive": "permitir",
-          "template": "Antes del evento, vosotros _______ (permitir) entrada.",
+          "template": "Antes del evento, vosotros _______ entrada.",
           "answer": "habíais permitido",
           "sentenceEs": "Antes del evento, vosotros habíais permitido entrada.",
           "sentenceEn": "Before the event, you had allowed entry.",
@@ -47777,7 +47767,7 @@
         {
           "id": "l07_0190",
           "infinitive": "descubrir",
-          "template": "Antes del viaje, vosotros _______ (descubrir) el lugar.",
+          "template": "Antes del viaje, vosotros _______ el lugar.",
           "answer": "habíais descubierto",
           "sentenceEs": "Antes del viaje, vosotros habíais descubierto el lugar.",
           "sentenceEn": "Before the trip, you had discovered the place.",
@@ -47797,7 +47787,7 @@
         {
           "id": "l07_0192",
           "infinitive": "limpiar",
-          "template": "Antes de irme, vosotros _______ (limpiar) la casa.",
+          "template": "Antes de irme, vosotros _______ la casa.",
           "answer": "habíais limpiado",
           "sentenceEs": "Antes de irme, vosotros habíais limpiado la casa.",
           "sentenceEn": "Before I left, you had cleaned the house.",
@@ -47817,7 +47807,7 @@
         {
           "id": "l07_0194",
           "infinitive": "abrir",
-          "template": "Al llegar, vosotros ya _______ (abrir) la tienda.",
+          "template": "Al llegar, vosotros ya _______ la tienda.",
           "answer": "habíais abierto",
           "sentenceEs": "Al llegar, vosotros ya habíais abierto la tienda.",
           "sentenceEn": "Upon arriving, you had already opened the shop.",
@@ -47837,7 +47827,7 @@
         {
           "id": "l07_0196",
           "infinitive": "cocinar",
-          "template": "Para la cena, vosotros _______ (cocinar) todo.",
+          "template": "Para la cena, vosotros _______ todo.",
           "answer": "habíais cocinado",
           "sentenceEs": "Para la cena, vosotros habíais cocinado todo.",
           "sentenceEn": "For dinner, you had cooked everything.",
@@ -47857,7 +47847,7 @@
         {
           "id": "l07_0198",
           "infinitive": "reír",
-          "template": "Ya _______ (reír) mucho antes.",
+          "template": "Ya _______ mucho antes.",
           "answer": "habíais reído",
           "sentenceEs": "Ya habíais reído mucho antes.",
           "sentenceEn": "You had already laughed a lot before.",
@@ -47877,7 +47867,7 @@
         {
           "id": "l07_0200",
           "infinitive": "cambiar",
-          "template": "Antes del verano, vosotros _______ (cambiar) de casa.",
+          "template": "Antes del verano, vosotros _______ de casa.",
           "answer": "habíais cambiado",
           "sentenceEs": "Antes del verano, vosotros habíais cambiado de casa.",
           "sentenceEn": "Before summer, you had moved house.",
@@ -47897,7 +47887,7 @@
         {
           "id": "l07_0202",
           "infinitive": "viajar",
-          "template": "Ese año, vosotros _______ (viajar) mucho.",
+          "template": "Ese año, vosotros _______ mucho.",
           "answer": "habíais viajado",
           "sentenceEs": "Ese año, vosotros habíais viajado mucho.",
           "sentenceEn": "That year, you had traveled a lot.",
@@ -47917,7 +47907,7 @@
         {
           "id": "l07_0204",
           "infinitive": "responder",
-          "template": "Ya _______ (responder) antes.",
+          "template": "Ya _______ antes.",
           "answer": "habíais respondido",
           "sentenceEs": "Ya habíais respondido antes.",
           "sentenceEn": "You had already responded before.",
@@ -47937,7 +47927,7 @@
         {
           "id": "l07_0206",
           "infinitive": "permitir",
-          "template": "Ya _______ (permitir) eso antes.",
+          "template": "Ya _______ eso antes.",
           "answer": "habíais permitido",
           "sentenceEs": "Ya habíais permitido eso antes.",
           "sentenceEn": "You had already allowed that before.",
@@ -47957,7 +47947,7 @@
         {
           "id": "l07_0208",
           "infinitive": "decidir",
-          "template": "Para entonces, vosotros _______ (decidir) el plan.",
+          "template": "Para entonces, vosotros _______ el plan.",
           "answer": "habíais decidido",
           "sentenceEs": "Para entonces, vosotros habíais decidido el plan.",
           "sentenceEn": "By then, you had decided the plan.",
@@ -47977,7 +47967,7 @@
         {
           "id": "l07_0210",
           "infinitive": "conocer",
-          "template": "Antes del viaje, vosotros _______ (conocer) la ciudad.",
+          "template": "Antes del viaje, vosotros _______ la ciudad.",
           "answer": "habíais conocido",
           "sentenceEs": "Antes del viaje, vosotros habíais conocido la ciudad.",
           "sentenceEn": "Before the trip, you were already familiar with the city.",
@@ -47997,7 +47987,7 @@
         {
           "id": "l07_0212",
           "infinitive": "freír",
-          "template": "Antes de comer, vosotros _______ (freír) patatas.",
+          "template": "Antes de comer, vosotros _______ patatas.",
           "answer": "habíais frito",
           "sentenceEs": "Antes de comer, vosotros habíais frito patatas.",
           "sentenceEn": "Before eating, you had fried potatoes.",
@@ -48017,7 +48007,7 @@
         {
           "id": "l07_0214",
           "infinitive": "visitar",
-          "template": "Ya _______ (visitar) ese museo antes.",
+          "template": "Ya _______ ese museo antes.",
           "answer": "habíais visitado",
           "sentenceEs": "Ya habíais visitado ese museo antes.",
           "sentenceEn": "You had already visited that museum before.",
@@ -48037,7 +48027,7 @@
         {
           "id": "l07_0216",
           "infinitive": "dormir",
-          "template": "Cuando llegué, vosotros _______ (dormir).",
+          "template": "Cuando llegué, vosotros _______.",
           "answer": "habíais dormido",
           "sentenceEs": "Cuando llegué, vosotros habíais dormido.",
           "sentenceEn": "When I arrived, you had slept.",
@@ -48057,7 +48047,7 @@
         {
           "id": "l07_0218",
           "infinitive": "comer",
-          "template": "Antes de salir, vosotros _______ (comer).",
+          "template": "Antes de salir, vosotros _______.",
           "answer": "habíais comido",
           "sentenceEs": "Antes de salir, vosotros habíais comido.",
           "sentenceEn": "Before leaving, you had eaten.",
@@ -48077,7 +48067,7 @@
         {
           "id": "l07_0220",
           "infinitive": "aparecer",
-          "template": "Antes, vosotros _______ (aparecer) en escena.",
+          "template": "Antes, vosotros _______ en escena.",
           "answer": "habíais aparecido",
           "sentenceEs": "Antes, vosotros habíais aparecido en escena.",
           "sentenceEn": "Before, you had appeared on stage.",
@@ -48097,7 +48087,7 @@
         {
           "id": "l07_0222",
           "infinitive": "prohibir",
-          "template": "Antes, vosotros _______ (prohibir) eso.",
+          "template": "Antes, vosotros _______ eso.",
           "answer": "habíais prohibido",
           "sentenceEs": "Antes, vosotros habíais prohibido eso.",
           "sentenceEn": "Before, you had forbidden that.",
@@ -48117,7 +48107,7 @@
         {
           "id": "l07_0224",
           "infinitive": "cerrar",
-          "template": "Cuando volví, vosotros _______ (cerrar) la puerta.",
+          "template": "Cuando volví, vosotros _______ la puerta.",
           "answer": "habíais cerrado",
           "sentenceEs": "Cuando volví, vosotros habíais cerrado la puerta.",
           "sentenceEn": "When I returned, you had closed the door.",
@@ -48137,7 +48127,7 @@
         {
           "id": "l07_0226",
           "infinitive": "conseguir",
-          "template": "Para entonces, vosotros _______ (conseguir) entradas.",
+          "template": "Para entonces, vosotros _______ entradas.",
           "answer": "habíais conseguido",
           "sentenceEs": "Para entonces, vosotros habíais conseguido entradas.",
           "sentenceEn": "By then, you had gotten tickets.",
@@ -48157,7 +48147,7 @@
         {
           "id": "l07_0228",
           "infinitive": "lograr",
-          "template": "Ya _______ (lograr) ese objetivo antes.",
+          "template": "Ya _______ ese objetivo antes.",
           "answer": "habíais logrado",
           "sentenceEs": "Ya habíais logrado ese objetivo antes.",
           "sentenceEn": "You had already achieved that goal before.",
@@ -48177,7 +48167,7 @@
         {
           "id": "l07_0230",
           "infinitive": "intentar",
-          "template": "Antes de rendiros, vosotros _______ (intentar) todo.",
+          "template": "Antes de rendiros, vosotros _______ todo.",
           "answer": "habíais intentado",
           "sentenceEs": "Antes de rendiros, vosotros habíais intentado todo.",
           "sentenceEn": "Before giving up, you had tried everything.",
@@ -48197,7 +48187,7 @@
         {
           "id": "l07_0232",
           "infinitive": "poner",
-          "template": "Antes de irnos, vosotros _______ (poner) la mesa.",
+          "template": "Antes de irnos, vosotros _______ la mesa.",
           "answer": "habíais puesto",
           "sentenceEs": "Antes de irnos, vosotros habíais puesto la mesa.",
           "sentenceEn": "Before leaving, you had set the table.",
@@ -48217,7 +48207,7 @@
         {
           "id": "l07_0234",
           "infinitive": "pagar",
-          "template": "Ya _______ (pagar) la cuenta antes.",
+          "template": "Ya _______ la cuenta antes.",
           "answer": "habíais pagado",
           "sentenceEs": "Ya habíais pagado la cuenta antes.",
           "sentenceEn": "You had already paid the bill before.",
@@ -48237,7 +48227,7 @@
         {
           "id": "l07_0236",
           "infinitive": "construir",
-          "template": "Para entonces, vosotros _______ (construir) la casa.",
+          "template": "Para entonces, vosotros _______ la casa.",
           "answer": "habíais construido",
           "sentenceEs": "Para entonces, vosotros habíais construido la casa.",
           "sentenceEn": "By then, you had built the house.",
@@ -48257,7 +48247,7 @@
         {
           "id": "l07_0238",
           "infinitive": "ganar",
-          "template": "Antes del final, vosotros _______ (ganar) puntos.",
+          "template": "Antes del final, vosotros _______ puntos.",
           "answer": "habíais ganado",
           "sentenceEs": "Antes del final, vosotros habíais ganado puntos.",
           "sentenceEn": "Before the end, you had earned points.",
@@ -50595,7 +50585,7 @@
         {
           "id": "l08_0002",
           "infinitive": "haber",
-          "template": "Para mañana, esta niña lo _______ .",
+          "template": "Para mañana, esta niña lo _______.",
           "answer": "habrá hecho",
           "sentenceEs": "Para mañana, esta niña lo habrá hecho.",
           "sentenceEn": "By tomorrow, this girl will have done it.",
@@ -50605,7 +50595,7 @@
         {
           "id": "l08_0003",
           "infinitive": "haber",
-          "template": "Mis felices días escolares ya pronto _______ .",
+          "template": "Mis felices días escolares ya pronto _______.",
           "answer": "habrán pasado",
           "sentenceEs": "Mis felices días escolares ya pronto habrán pasado.",
           "sentenceEn": "My happy schooldays will soon be behind me.",
@@ -50615,7 +50605,7 @@
         {
           "id": "l08_0004",
           "infinitive": "haber",
-          "template": "Mañana a estas horas ya _______ .",
+          "template": "Mañana a estas horas ya _______.",
           "answer": "habremos llegado",
           "sentenceEs": "Mañana a estas horas ya habremos llegado.",
           "sentenceEn": "By this time tomorrow, we will have already arrived.",
@@ -50665,7 +50655,7 @@
         {
           "id": "l08_0009",
           "infinitive": "haber",
-          "template": "Haz otros cinco y _______ .",
+          "template": "Haz otros cinco y _______.",
           "answer": "habrás terminado",
           "sentenceEs": "Haz otros cinco y habrás terminado.",
           "sentenceEn": "Do another five and you'll have finished.",
@@ -50695,7 +50685,7 @@
         {
           "id": "l08_0012",
           "infinitive": "haber",
-          "template": "Haz otros cinco y _______ .",
+          "template": "Haz otros cinco y _______.",
           "answer": "habrás acabado",
           "sentenceEs": "Haz otros cinco y habrás acabado.",
           "sentenceEn": "Do another five and you'll have finished.",
@@ -50845,7 +50835,7 @@
         {
           "id": "l08_0027",
           "infinitive": "haber",
-          "template": "Considerando que se lo explicaste muchas veces, ya lo _______ .",
+          "template": "Considerando que se lo explicaste muchas veces, ya lo _______.",
           "answer": "habrá entendido",
           "sentenceEs": "Considerando que se lo explicaste muchas veces, ya lo habrá entendido.",
           "sentenceEn": "Considering that you explained it to him many times, he must have already understood it.",
@@ -50865,7 +50855,7 @@
         {
           "id": "l08_0029",
           "infinitive": "haber",
-          "template": "Para cuando llegues allí, ya casi _______ .",
+          "template": "Para cuando llegues allí, ya casi _______.",
           "answer": "habrá oscurecido",
           "sentenceEs": "Para cuando llegues allí, ya casi habrá oscurecido.",
           "sentenceEn": "By the time you get there, it will be nearly dark.",
@@ -50964,7 +50954,7 @@
         },
         {
           "id": "l08_0039",
-          "infinitive": "olvidárselo",
+          "infinitive": "olvidárse",
           "template": "Alguien _______ ahí.",
           "answer": "se lo habrá olvidado",
           "sentenceEs": "Alguien se lo habrá olvidado ahí.",
@@ -50974,9 +50964,9 @@
         },
         {
           "id": "l08_0040",
-          "infinitive": "dejárselo",
-          "template": "Alguien _______ ahí.",
-          "answer": "se lo habrá dejado",
+          "infinitive": "dejárse",
+          "template": "Alguien se lo _______ ahí.",
+          "answer": "habrá dejado",
           "sentenceEs": "Alguien se lo habrá dejado ahí.",
           "sentenceEn": "Someone must have left it there.",
           "person": "3",
@@ -50985,7 +50975,7 @@
         {
           "id": "l08_0041",
           "infinitive": "haber",
-          "template": "En un par de días todo _______ .",
+          "template": "En un par de días todo _______.",
           "answer": "habrá terminado",
           "sentenceEs": "En un par de días todo habrá terminado.",
           "sentenceEn": "In a couple of days, it'll be all over.",
@@ -52487,7 +52477,7 @@
           "answer": "habría",
           "sentenceEs": "¿Quién habría traído la tarta?",
           "sentenceEn": "I wonder who brought the cake.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -54091,7 +54081,7 @@
         {
           "id": "l10_0074",
           "infinitive": "quedarse",
-          "template": "_______ aquí mucho tiempo.",
+          "template": "No _______ aquí mucho tiempo.",
           "answer": "nos quedemos",
           "sentenceEs": "No nos quedemos aquí mucho tiempo.",
           "sentenceEn": "Let's not stay here long.",
@@ -54491,7 +54481,7 @@
         {
           "id": "l10_0114",
           "infinitive": "irse",
-          "template": "_______ a los detalles.",
+          "template": "No _______ a los detalles.",
           "answer": "nos vayamos",
           "sentenceEs": "No nos vayamos a los detalles.",
           "sentenceEn": "Let's not get into the details.",
@@ -57575,7 +57565,7 @@
           "answer": "haga",
           "sentenceEs": "Iré, haga el tiempo que haga.",
           "sentenceEn": "I will go, whatever the weather.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58205,7 +58195,7 @@
           "answer": "gane",
           "sentenceEs": "Gane quien gane, estaré contento.",
           "sentenceEn": "Whichever wins, I'll be happy.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58265,7 +58255,7 @@
           "answer": "llegue",
           "sentenceEs": "Ojalá el apoyo llegue a tiempo.",
           "sentenceEn": "I hope the support arrives on time.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58325,7 +58315,7 @@
           "answer": "se entere",
           "sentenceEs": "Ojalá nadie se entere de lo que he tramado todo este tiempo.",
           "sentenceEn": "I hope no one finds out what I've been planning all this time.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58375,7 +58365,7 @@
           "answer": "esté",
           "sentenceEs": "Ojalá esté todo bien en casa.",
           "sentenceEn": "I hope everything is fine at home.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58495,7 +58485,7 @@
           "answer": "salga",
           "sentenceEs": "Ojalá la nueva versión salga pronto.",
           "sentenceEn": "I hope the new version comes out soon.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -58911,7 +58901,7 @@
         {
           "id": "l10_0556",
           "infinitive": "acercarse",
-          "template": "¡No dejes que ese perro _______ !",
+          "template": "¡No dejes que ese perro _______!",
           "answer": "se me acerque",
           "sentenceEs": "¡No dejes que ese perro se me acerque!",
           "sentenceEn": "Don't let that dog come near me!",
@@ -59495,7 +59485,7 @@
           "answer": "tome",
           "sentenceEs": "Ojalá nadie tome mis herramientas.",
           "sentenceEn": "I hope no one takes my tools.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -59799,7 +59789,7 @@
         {
           "id": "l11_0003",
           "infinitive": "haber",
-          "template": "¡¡No te nos acerques, hasta que te _______ !! Algún día, te arrepentirás de lo que hiciste.",
+          "template": "¡¡No te nos acerques, hasta que te _______!! Algún día, te arrepentirás de lo que hiciste.",
           "answer": "hayamos perdonado",
           "sentenceEs": "¡¡No te nos acerques, hasta que te hayamos perdonado!! Algún día, te arrepentirás de lo que hiciste.",
           "sentenceEn": "Don't come near us until we have forgiven you! One day, you will regret what you did.",
@@ -59829,7 +59819,7 @@
         {
           "id": "l11_0006",
           "infinitive": "haber",
-          "template": "No cuentes tus polluelos hasta que _______ .",
+          "template": "No cuentes tus polluelos hasta que _______.",
           "answer": "hayan nacido",
           "sentenceEs": "No cuentes tus polluelos hasta que hayan nacido.",
           "sentenceEn": "Don't count your chickens before they hatch.",
@@ -59859,7 +59849,7 @@
         {
           "id": "l11_0009",
           "infinitive": "haber",
-          "template": "¿Consumes opiáceos como morfina, Percocet, Vicodin y OxyContin, que no te _______ ?",
+          "template": "¿Consumes opiáceos como morfina, Percocet, Vicodin y OxyContin, que no te _______?",
           "answer": "hayan prescrito",
           "sentenceEs": "¿Consumes opiáceos como morfina, Percocet, Vicodin y OxyContin, que no te hayan prescrito?",
           "sentenceEn": "Do you use opiates like morphine, Percocet, Vicodin, and OxyContin that have not been prescribed to you?",
@@ -60089,7 +60079,7 @@
         {
           "id": "l11_0032",
           "infinitive": "haber",
-          "template": "Quienquiera que lo _______ , lo dudo.",
+          "template": "Quienquiera que lo _______, lo dudo.",
           "answer": "haya dicho",
           "sentenceEs": "Quienquiera que lo haya dicho, lo dudo.",
           "sentenceEn": "Whoever said it, I doubt it.",
@@ -60269,7 +60259,7 @@
         {
           "id": "l11_0050",
           "infinitive": "haber",
-          "template": "Qué bueno que le _______ .",
+          "template": "Qué bueno que le _______.",
           "answer": "haya gustado",
           "sentenceEs": "Qué bueno que le haya gustado.",
           "sentenceEn": "I'm glad she liked it.",
@@ -60349,7 +60339,7 @@
         {
           "id": "l11_0058",
           "infinitive": "haber",
-          "template": "Has tenido suerte de que no te _______ .",
+          "template": "Has tenido suerte de que no te _______.",
           "answer": "haya mordido",
           "sentenceEs": "Has tenido suerte de que no te haya mordido.",
           "sentenceEn": "You're lucky that he didn't bite you.",
@@ -61517,7 +61507,7 @@
         {
           "id": "l12_0095",
           "infinitive": "esperar",
-          "template": "_______ que todo vaya bien",
+          "template": "_______ que todo vaya bien.",
           "answer": "Esperemos",
           "sentenceEs": "Esperemos que todo vaya bien.",
           "sentenceEn": "Let's hope everything goes well.",
@@ -61867,7 +61857,7 @@
         {
           "id": "l12_0130",
           "infinitive": "mirar",
-          "template": "¡_______ como planea el avión hacia el aeródromo!",
+          "template": "¡_______ cómo planea el avión hacia el aeródromo!",
           "answer": "Mira",
           "sentenceEs": "¡Mira cómo planea el avión hacia el aeródromo!",
           "sentenceEn": "Look how the plane is gliding toward the landing field!",
@@ -63615,7 +63605,7 @@
         {
           "id": "l13_0014",
           "infinitive": "poder",
-          "template": "Ojalá _______ averiguar como grabar un DVD.",
+          "template": "Ojalá _______ averiguar cómo grabar un DVD.",
           "answer": "pudiera",
           "sentenceEs": "Ojalá pudiera averiguar cómo grabar un DVD.",
           "sentenceEn": "I wish I could figure out how to burn a DVD.",
@@ -64535,7 +64525,7 @@
         {
           "id": "l13_0106",
           "infinitive": "ser",
-          "template": "Si no _______ por su ayuda, tú éxito sería imposible.",
+          "template": "Si no _______ por su ayuda, tu éxito sería imposible.",
           "answer": "fuera",
           "sentenceEs": "Si no fuera por su ayuda, tu éxito sería imposible.",
           "sentenceEn": "But for his help, your success would be impossible.",
@@ -64655,7 +64645,7 @@
         {
           "id": "l13_0118",
           "infinitive": "estar",
-          "template": "Sin importar cuan enfadado _______, él nunca recurría a la violencia.",
+          "template": "Sin importar cuán enfadado _______, él nunca recurría a la violencia.",
           "answer": "estuviera",
           "sentenceEs": "Sin importar cuán enfadado estuviera, él nunca recurría a la violencia.",
           "sentenceEn": "No matter how angry he was, he would never resort to violence.",
@@ -65409,7 +65399,7 @@
           "answer": "se comiera",
           "sentenceEs": "Ojalá se comiera lo que le doy sin quejarse.",
           "sentenceEn": "I wish she would eat what I give her without complaining.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -65579,7 +65569,7 @@
           "answer": "hablase",
           "sentenceEs": "Ojalá Tom no hablase siempre acerca del trabajo.",
           "sentenceEn": "I wish Tom wouldn't always talk about work.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -65699,7 +65689,7 @@
           "answer": "ocurriera",
           "sentenceEs": "Ojalá ocurriera con más frecuencia.",
           "sentenceEn": "I wish it would happen more often.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -65707,7 +65697,7 @@
           "infinitive": "mirar",
           "template": "Ojalá ella me _______ a los ojos.",
           "answer": "mirara",
-          "sentenceEs": "Ojalá ella me _______ a los ojos.",
+          "sentenceEs": "Ojalá ella me mirara a los ojos.",
           "sentenceEn": "I wish she'd look me in the eyes.",
           "person": "3",
           "number": "Sing"
@@ -65889,7 +65879,7 @@
           "answer": "tuviera",
           "sentenceEs": "Ojalá nuestra clase tuviera aire acondicionado.",
           "sentenceEn": "I wish our classroom were air-conditioned.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -66589,7 +66579,7 @@
           "answer": "fuera",
           "sentenceEs": "Ojalá fuera un barco real.",
           "sentenceEn": "I wish it were a real ship.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -66609,7 +66599,7 @@
           "answer": "hubiera",
           "sentenceEs": "Ojalá hubiera más variedad en mi trabajo.",
           "sentenceEn": "I wish there was more variety in my work.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -66999,7 +66989,7 @@
           "answer": "pasara",
           "sentenceEs": "Ojalá pasara más a menudo.",
           "sentenceEn": "I wish it would happen more often.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -67139,7 +67129,7 @@
           "answer": "se portara",
           "sentenceEs": "Ojalá se portara bien.",
           "sentenceEn": "I wish Jim would behave himself.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
