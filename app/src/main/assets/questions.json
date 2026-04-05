@@ -8262,7 +8262,7 @@
           "sentenceEs": "Los ojos de ella se llenaron de lágrimas.",
           "sentenceEn": "Her eyes filled with tears.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l02_0105",
@@ -24207,8 +24207,8 @@
           "answer": "cambiaremos",
           "sentenceEs": "Esté él de acuerdo o no, no cambiaremos nuestros planes.",
           "sentenceEn": "Whether he agrees or not, we won't change our plans.",
-          "person": "3",
-          "number": "Sing"
+          "person": "1",
+          "number": "Plur"
         },
         {
           "id": "l04_0094",
@@ -38713,7 +38713,7 @@
           "answer": "He decidido",
           "sentenceEs": "He decidido que no iremos.",
           "sentenceEn": "I've decided that we won't go.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -39133,7 +39133,7 @@
           "answer": "he tenido",
           "sentenceEs": "Nunca he tenido más de quinientos dólares en mi posesión.",
           "sentenceEn": "I have never had more than $500 in my possession.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -39243,7 +39243,7 @@
           "answer": "He estado",
           "sentenceEs": "He estado aquí a menudo.",
           "sentenceEn": "I have often been here.",
-          "person": "2",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -39423,7 +39423,7 @@
           "answer": "he visto",
           "sentenceEs": "A pesar de todos los programas de cocina que he visto todavía soy inútil en la cocina.",
           "sentenceEn": "In spite of all the cooking shows I've watched, I'm still no good in the kitchen.",
-          "person": "2",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -39593,7 +39593,7 @@
           "answer": "te has tomado",
           "sentenceEs": "¿Ya te has tomado la medicina?",
           "sentenceEn": "Have you taken your medicine yet?",
-          "person": "1",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -39684,7 +39684,7 @@
           "sentenceEs": "Las novelas de él han salido también en francés.",
           "sentenceEn": "His novels have also been published in French.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l06_0113",
@@ -39744,7 +39744,7 @@
           "sentenceEs": "Ha pasado mucho tiempo desde su ruptura.",
           "sentenceEn": "It's been a long time since the breakup.",
           "person": "3",
-          "number": "Plur"
+          "number": "Sing"
         },
         {
           "id": "l06_0119",
@@ -39973,7 +39973,7 @@
           "answer": "He visto",
           "sentenceEs": "He visto estornudar a mi perro, pero nunca a mi gato.",
           "sentenceEn": "I've seen my dog sneeze but never my cat.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -40253,7 +40253,7 @@
           "answer": "se ha debilitado",
           "sentenceEs": "Mi fuerza muscular se ha debilitado por falta de ejercicio.",
           "sentenceEn": "My muscular strength has weakened from lack of exercise.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -40323,7 +40323,7 @@
           "answer": "He dejado",
           "sentenceEs": "He dejado lo mejor para el final.",
           "sentenceEn": "I've saved the best for last.",
-          "person": "2",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -40523,7 +40523,7 @@
           "answer": "has presentado",
           "sentenceEs": "No disputo los hechos que has presentado sino sólo la conclusión que sacas a partir de ellos.",
           "sentenceEn": "I don't dispute the facts you've presented but only the conclusion you draw from them.",
-          "person": "1",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -40903,8 +40903,8 @@
           "answer": "he jugado",
           "sentenceEs": "Nunca he jugado a golf, pero lo intentaré.",
           "sentenceEn": "I've never played golf, but I'll try.",
-          "person": "3",
-          "number": "Plur"
+          "person": "1",
+          "number": "Sing"
         },
         {
           "id": "l06_0235",
@@ -41004,7 +41004,7 @@
           "sentenceEs": "Recientemente, ha disminuido la dignidad e importancia del padre japonés.",
           "sentenceEn": "Recently, the dignity and importance of the Japanese father has diminished.",
           "person": "3",
-          "number": "Plur"
+          "number": "Sing"
         },
         {
           "id": "l06_0245",
@@ -41233,7 +41233,7 @@
           "answer": "ha mostrado",
           "sentenceEs": "Filiberto no ha mostrado un carácter muy valiente.",
           "sentenceEn": "Filiberto has not shown a very brave character.",
-          "person": "2",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -41534,7 +41534,7 @@
           "sentenceEs": "Nadie jamás le ha amado.",
           "sentenceEn": "Nobody has ever loved him.",
           "person": "3",
-          "number": "Plur"
+          "number": "Sing"
         },
         {
           "id": "l06_0298",
@@ -41603,7 +41603,7 @@
           "answer": "He decidido",
           "sentenceEs": "He decidido que escribiré diez frases en español cada día. Estoy segura de que Rocío estará muy contenta de corregírmelas.",
           "sentenceEn": "I have decided to write ten sentences in Spanish each day. I'm sure Rocío will be very happy to correct them for me.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -41723,7 +41723,7 @@
           "answer": "ha aumentado",
           "sentenceEs": "El costo de vida ha aumentado.",
           "sentenceEn": "The cost of living has risen.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -41753,7 +41753,7 @@
           "answer": "se ha burlado",
           "sentenceEs": "El hijo de mi vecina se ha burlado de mi hija hoy en la escuela.",
           "sentenceEn": "My neighbor's son made fun of my daughter today at school.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -41853,7 +41853,7 @@
           "answer": "He intentado",
           "sentenceEs": "He intentado desanimarle de ir al extranjero.",
           "sentenceEn": "I have tried to discourage him from going abroad.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -42083,8 +42083,8 @@
           "answer": "han pasado",
           "sentenceEs": "Diez años han pasado desde que murió.",
           "sentenceEn": "Ten years have passed since he died.",
-          "person": "1",
-          "number": "Sing"
+          "person": "3",
+          "number": "Plur"
         },
         {
           "id": "l06_0353",
@@ -42304,7 +42304,7 @@
           "sentenceEs": "Los científicos todavía no han hallado la cura contra el cáncer.",
           "sentenceEn": "Scientists haven't found a cure for cancer yet.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l06_0375",
@@ -42334,7 +42334,7 @@
           "sentenceEs": "Mis padres se han ido al aeropuerto a despedirse de mi tío.",
           "sentenceEn": "My parents have gone to the airport to see my uncle off.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l06_0378",
@@ -42513,7 +42513,7 @@
           "answer": "He encontrado",
           "sentenceEs": "He encontrado exactamente lo que buscabas.",
           "sentenceEn": "I found exactly what you were looking for.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -42683,7 +42683,7 @@
           "answer": "se ha ido",
           "sentenceEs": "Mi padre se ha ido a China.",
           "sentenceEn": "My father has gone to China.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -42743,7 +42743,7 @@
           "answer": "ha parecido",
           "sentenceEs": "¿Qué os ha parecido el concierto?",
           "sentenceEn": "What did you think of the concert?",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -43463,7 +43463,7 @@
           "answer": "He perdido",
           "sentenceEs": "He perdido todo mi dinero.",
           "sentenceEn": "I've lost all my money.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -43513,7 +43513,7 @@
           "answer": "has tocado",
           "sentenceEs": "¿Alguna vez has tocado un delfín?",
           "sentenceEn": "Have you ever touched a dolphin?",
-          "person": "1",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -43603,7 +43603,7 @@
           "answer": "has visitado",
           "sentenceEs": "¿Alguna vez has visitado la Estatua de la Libertad?",
           "sentenceEn": "Have you ever visited the Statue of Liberty?",
-          "person": "3",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -43663,7 +43663,7 @@
           "answer": "has dado",
           "sentenceEs": "¡Joder! ¡Me has dado un susto de muerte!",
           "sentenceEn": "Damn! You scared me half to death!",
-          "person": "3",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -43693,7 +43693,7 @@
           "answer": "ha querido",
           "sentenceEs": "Nunca le ha querido nadie.",
           "sentenceEn": "Nobody has ever loved him.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -43743,7 +43743,7 @@
           "answer": "he visto",
           "sentenceEs": "No la he visto en años.",
           "sentenceEn": "I haven't seen her in ages.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -43823,7 +43823,7 @@
           "answer": "me he topado",
           "sentenceEs": "Nunca me he topado con un caso tan extraño.",
           "sentenceEn": "I've never come across such a strange case.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -43863,7 +43863,7 @@
           "answer": "has dicho",
           "sentenceEs": "¿Por qué no lo has dicho antes?",
           "sentenceEn": "Why didn't you say so earlier?",
-          "person": "3",
+          "person": "2",
           "number": "Sing"
         },
         {
@@ -44143,8 +44143,8 @@
           "answer": "han diagnosticado",
           "sentenceEs": "A mi tío le han diagnosticado leucemia.",
           "sentenceEn": "My uncle has been diagnosed with leukemia.",
-          "person": "1",
-          "number": "Sing"
+          "person": "3",
+          "number": "Plur"
         },
         {
           "id": "l06_0560",
@@ -44283,7 +44283,7 @@
           "answer": "se ha derretido",
           "sentenceEs": "La nieve se ha derretido.",
           "sentenceEn": "The snow has melted.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -44413,8 +44413,8 @@
           "answer": "hemos hecho",
           "sentenceEs": "Nada de lo que hemos hecho hoy ha salido como lo planeamos.",
           "sentenceEn": "Nothing we have done today has gone according to plan.",
-          "person": "3",
-          "number": "Sing"
+          "person": "1",
+          "number": "Plur"
         },
         {
           "id": "l06_0587",
@@ -44733,7 +44733,7 @@
           "answer": "He perdido",
           "sentenceEs": "He perdido mis gafas, pero las necesito para encontrarlas.",
           "sentenceEn": "I've misplaced my glasses, but I need them to find them.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -45003,7 +45003,7 @@
           "answer": "he escalado",
           "sentenceEs": "Nunca he escalado el monte Fuji.",
           "sentenceEn": "I've never climbed Mt. Fuji.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -45684,7 +45684,7 @@
           "sentenceEs": "Los progresos de la ciencia han aportado grandes cambios a nuestras vidas.",
           "sentenceEn": "The progress of science has brought about great changes in our lives.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l06_0714",
@@ -45774,7 +45774,7 @@
           "sentenceEs": "Se han revelado todos sus secretos.",
           "sentenceEn": "All their secrets have been revealed.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l06_0723",
@@ -47261,8 +47261,8 @@
           "answer": "habían terminado",
           "sentenceEs": "¿Acaso no me dijiste ayer que tú y tu novio habían terminado?",
           "sentenceEn": "Didn't you tell me yesterday that you and your boyfriend had broken up?",
-          "person": "2",
-          "number": "Sing"
+          "person": "3",
+          "number": "Plur"
         },
         {
           "id": "l07_0140",
@@ -47582,7 +47582,7 @@
           "sentenceEs": "Se habían terminado la tarta antes de que yo llegara a casa.",
           "sentenceEn": "They had finished the cake before I got home.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l07_0172",
@@ -48402,7 +48402,7 @@
           "sentenceEs": "Los nombres de los estudiantes que se habían echado el examen estaban puestos en el boletín de anuncios.",
           "sentenceEn": "The names of the students who had failed the exam were posted on the bulletin board.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l07_0254",
@@ -48611,8 +48611,8 @@
           "answer": "habíamos llegado",
           "sentenceEs": "Apenas habíamos llegado a casa cuando empezó a llover.",
           "sentenceEn": "Hardly had we come home when it began to rain.",
-          "person": "3",
-          "number": "Sing"
+          "person": "1",
+          "number": "Plur"
         },
         {
           "id": "l07_0275",
@@ -50152,7 +50152,7 @@
           "sentenceEs": "Todas habían venido menos tú.",
           "sentenceEn": "Everyone had come except you.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l07_0429",
@@ -50482,7 +50482,7 @@
           "sentenceEs": "Mis padres se habían ido antes de que yo llegara.",
           "sentenceEn": "My parents had left before I arrived.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l07_0462",
