@@ -145,6 +145,7 @@ class GameViewModelTest {
         assertTrue("Expected LevelEnd, got $endState", endState is GameUiState.LevelEnd)
         assertEquals(2, (endState as GameUiState.LevelEnd).levelNum)
         assertTrue(endState.passed)
+        assertTrue(endState.nextLevelUnlocked)
         assertTrue(fakeDao.levels[2]!!.completed)
         assertTrue(fakeDao.levels[3]!!.unlocked)
         assertEquals(1, fakeDao.levels[2]!!.successfulCompletions)
@@ -318,13 +319,12 @@ class GameViewModelTest {
         vm.beginQuestions()
 
         // Keys should be set
-        assertNotNull(handle.get<Int>("savedLevelNum"))
+        assertNotNull(handle.get<String>("savedGameSessionJson"))
 
         vm.clearGameState()
 
         // Keys should be cleared
-        assertNull(handle.get<Int>("savedLevelNum"))
-        assertNull(handle.get<String>("savedPhase"))
+        assertNull(handle.get<String>("savedGameSessionJson"))
     }
 
     @Test
@@ -356,6 +356,7 @@ class GameViewModelTest {
         val endState = state as GameUiState.LevelEnd
         assertTrue(endState.passed)
         assertEquals(GameConfig.QUESTIONS_PER_ATTEMPT, endState.score)
+        assertTrue(endState.nextLevelUnlocked)
 
         // DAO should reflect completion
         advanceUntilIdle()
@@ -394,9 +395,38 @@ class GameViewModelTest {
         val state = vm.uiState.value
         assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
         assertFalse((state as GameUiState.LevelEnd).passed)
+        assertFalse(state.nextLevelUnlocked)
         assertFalse(fakeDao.levels[2]!!.unlocked)
         assertEquals(0, fakeDao.levels[1]!!.successfulCompletions)
         assertEquals(1, fakeDao.levels[1]!!.attemptCount)
+    }
+
+    @Test
+    fun replayPassedLevel_doesNotReportNextLevelUnlockedWhenItWasAlreadyUnlocked() = runTest {
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = true, bestScore = 30)
+        fakeDao.levels[2] = LevelProgress(2, unlocked = true, completed = false, bestScore = 0)
+
+        val vm = createViewModel()
+        startLevelSync(vm, 1)
+        vm.beginQuestions()
+
+        repeat(GameConfig.QUESTIONS_PER_ATTEMPT) {
+            val state = vm.uiState.value
+            if (state is GameUiState.Questioning) {
+                val question = fakeRepository.lastDrawnQuestions[state.questionIndex - 1]
+                vm.submitAnswer(question.answer)
+                advanceUntilIdle()
+                if (vm.uiState.value is GameUiState.ShowingResult) {
+                    vm.advanceFromResult()
+                }
+            }
+        }
+
+        advanceUntilIdle()
+
+        val state = vm.uiState.value
+        assertTrue("Expected LevelEnd, got $state", state is GameUiState.LevelEnd)
+        assertFalse((state as GameUiState.LevelEnd).nextLevelUnlocked)
     }
 
     @Test

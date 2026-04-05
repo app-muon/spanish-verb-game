@@ -1,6 +1,5 @@
 package com.example.spanishconjugation.ui.game
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -23,9 +21,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,24 +34,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.Placeholder
-import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.CorrectGreen
 import com.example.spanishconjugation.ui.theme.PromptBorder
-import com.example.spanishconjugation.ui.theme.PromptPanel
 import com.example.spanishconjugation.ui.theme.TranslationPanel
 import com.example.spanishconjugation.ui.theme.WrongRed
 import com.example.spanishconjugation.util.TtsManager
@@ -208,127 +196,25 @@ fun ResultContent(
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OutlinedIconButton(
-                onClick = { showExitDialog = true },
-                modifier = Modifier.semantics {
-                    contentDescription = "Return to home screen"
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Home,
-                    contentDescription = null
-                )
-            }
-
-            Text(
-                text = "Question ${state.questionIndex} / ${state.totalQuestions}",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 12.dp)
-            )
-
-            Text(
-                text = "Score: ${state.score}",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        LinearProgressIndicator(
-            progress = { state.questionIndex.toFloat() / state.totalQuestions },
-            modifier = Modifier.fillMaxWidth(),
-            color = ActionTeal
+        GameRoundHeader(
+            questionIndex = state.questionIndex,
+            totalQuestions = state.totalQuestions,
+            score = state.score,
+            onHomeClick = { showExitDialog = true }
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = PromptPanel),
-            border = BorderStroke(1.dp, PromptBorder),
-            shape = RoundedCornerShape(20.dp)
+        GamePromptCard(
+            tense = state.tense,
+            infinitive = state.infinitive,
+            subjectPrompt = state.subjectPrompt,
+            template = state.template
         ) {
-            Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
-                Text(
-                    text = state.tense,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = PromptBorder,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = state.infinitive,
-                    style = promptTextStyle(),
-                    fontStyle = FontStyle.Italic,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = state.subjectPrompt,
-                    style = promptTextStyle(color = ActionTeal),
-                    fontWeight = FontWeight.Medium,
-                    color = ActionTeal,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                val (templatePrefix, templateSuffix) = remember(state.template) {
-                    splitTemplateAroundBlank(state.template)
-                }
-                val inlineAnswerId = "resultInlineAnswer"
-                val sentenceWithInlineAnswer = remember(templatePrefix, templateSuffix, state.answer) {
-                    buildAnnotatedString {
-                        if (templatePrefix.isNotEmpty()) {
-                            append(templatePrefix)
-                            append(" ")
-                        }
-                        appendInlineContent(inlineAnswerId, state.answer)
-                        if (templateSuffix.isNotEmpty()) {
-                            append(" ")
-                            append(templateSuffix)
-                        }
-                    }
-                }
-                val inlineAnswerContent = mapOf(
-                    inlineAnswerId to InlineTextContent(
-                        placeholder = Placeholder(
-                            width = InlineAnswerPlaceholderWidth.em,
-                            height = InlineAnswerPlaceholderHeight.em,
-                            placeholderVerticalAlign = PlaceholderVerticalAlign.TextTop
-                        )
-                    ) {
-                        ReadOnlyInlineAnswerBox(
-                            value = state.answer,
-                            borderColor = PromptBorder
-                        )
-                    }
-                )
-
-                Text(
-                    text = sentenceWithInlineAnswer,
-                    inlineContent = inlineAnswerContent,
-                    style = promptTextStyle().copy(
-                        lineHeight = InlineSentenceLineHeight
-                    ),
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
+            ReadOnlyInlineAnswerBox(
+                value = state.answer,
+                borderColor = PromptBorder
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))

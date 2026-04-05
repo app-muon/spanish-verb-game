@@ -68,7 +68,7 @@ fun LevelEndContent(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
-                if (state.levelNum in 1 until GameConfig.MAX_STANDARD_LEVEL) {
+                if (state.nextLevelUnlocked) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "Next level unlocked!",

@@ -8,6 +8,7 @@ import com.example.spanishconjugation.data.local.LevelProgressDao
 import com.example.spanishconjugation.data.local.QuestStatus
 import com.example.spanishconjugation.data.local.StreakStateEntity
 import com.example.spanishconjugation.util.AppClock
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -39,6 +40,7 @@ class DailyQuestRepository(
     private val clock: AppClock
 ) {
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     fun observeTodayQuestState(): Flow<DailyQuestUiState> {
         return observeCurrentDate().flatMapLatest { today ->
             combine(
@@ -49,10 +51,7 @@ class DailyQuestRepository(
                 if (!enabled) return@combine DailyQuestUiState.Disabled
                 if (quest == null) return@combine DailyQuestUiState.Loading
 
-                val streakState = streak ?: StreakStateEntity(
-                    id = 0, currentStreak = 0,
-                    lastCompletedDate = null, recoveryPendingFromDate = null
-                )
+                val streakState = streak ?: defaultStreakState()
 
                 val description = buildQuestDescription(quest)
                 val streakJustLost = streakState.streakLostOnDate == LocalDate.parse(today)
@@ -107,17 +106,9 @@ class DailyQuestRepository(
                     streakState = processMiss(streakState, questForDay.isRecoveryQuest, currentDate)
                 } else if (questForDay == null) {
                     streakState = if (streakState.recoveryPendingFromDate != null) {
-                        StreakStateEntity(
-                            id = 0, currentStreak = 0,
-                            lastCompletedDate = streakState.lastCompletedDate,
-                            recoveryPendingFromDate = null,
-                            streakLostOnDate = currentDate.toString()
-                        )
+                        lostStreakState(streakState.lastCompletedDate, currentDate)
                     } else {
-                        streakState.copy(
-                            recoveryPendingFromDate = currentDate.toString(),
-                            streakLostOnDate = null
-                        )
+                        pendingRecoveryState(streakState, currentDate)
                     }
                     dailyQuestDao.upsertStreakState(streakState)
                 }
@@ -137,7 +128,6 @@ class DailyQuestRepository(
             DailyQuestType.COMPLETE_N_LEVELS -> true
             DailyQuestType.COMPLETE_SPECIFIC_LEVEL -> levelNum == quest.targetLevelId
             DailyQuestType.COMPLETE_RANDOM_RUN -> levelNum == QuestionRepository.RANDOM_LEVEL
-            else -> false
         }
         if (!counts) return
 
@@ -166,27 +156,10 @@ class DailyQuestRepository(
         wasRecoveryQuest: Boolean,
         missDate: LocalDate
     ): StreakStateEntity {
-        val newState = if (wasRecoveryQuest) {
-            StreakStateEntity(
-                id = 0, currentStreak = 0,
-                lastCompletedDate = streakState.lastCompletedDate,
-                recoveryPendingFromDate = null,
-                streakLostOnDate = missDate.toString()
-            )
+        val newState = if (wasRecoveryQuest || streakState.recoveryPendingFromDate != null) {
+            lostStreakState(streakState.lastCompletedDate, missDate)
         } else {
-            if (streakState.recoveryPendingFromDate != null) {
-                StreakStateEntity(
-                    id = 0, currentStreak = 0,
-                    lastCompletedDate = streakState.lastCompletedDate,
-                    recoveryPendingFromDate = null,
-                    streakLostOnDate = missDate.toString()
-                )
-            } else {
-                streakState.copy(
-                    recoveryPendingFromDate = missDate.toString(),
-                    streakLostOnDate = null
-                )
-            }
+            pendingRecoveryState(streakState, missDate)
         }
         dailyQuestDao.upsertStreakState(newState)
         return newState
@@ -194,13 +167,9 @@ class DailyQuestRepository(
 
     private suspend fun generateAndSaveQuest(date: LocalDate, isRecovery: Boolean) {
         val quest = if (isRecovery) {
-            DailyQuestEntity(
-                date = date.toString(),
-                type = DailyQuestType.COMPLETE_N_LEVELS,
+            completeLevelsQuest(
+                date = date,
                 targetCount = QuestConfig.RECOVERY_TARGET,
-                targetLevelId = null,
-                progressCount = 0,
-                status = QuestStatus.NOT_STARTED,
                 isRecoveryQuest = true
             )
         } else {
@@ -212,53 +181,25 @@ class DailyQuestRepository(
     private suspend fun generateRandomQuest(date: LocalDate): DailyQuestEntity {
         val roll = Random.nextInt(100)
         return when {
-            roll < QuestConfig.TYPE_A_WEIGHT -> {
-                DailyQuestEntity(
-                    date = date.toString(),
-                    type = DailyQuestType.COMPLETE_N_LEVELS,
-                    targetCount = QuestConfig.TYPE_A_TARGET,
-                    targetLevelId = null,
-                    progressCount = 0,
-                    status = QuestStatus.NOT_STARTED,
-                    isRecoveryQuest = false
-                )
-            }
+            roll < QuestConfig.TYPE_A_WEIGHT -> completeLevelsQuest(
+                date = date,
+                targetCount = QuestConfig.TYPE_A_TARGET
+            )
             roll < QuestConfig.TYPE_A_WEIGHT + QuestConfig.TYPE_B_WEIGHT -> {
                 val unlockedLevels = levelProgressDao.getUnlockedLevelNumbers()
                 if (unlockedLevels.isEmpty()) {
-                    DailyQuestEntity(
-                        date = date.toString(),
-                        type = DailyQuestType.COMPLETE_N_LEVELS,
-                        targetCount = QuestConfig.TYPE_A_TARGET,
-                        targetLevelId = null,
-                        progressCount = 0,
-                        status = QuestStatus.NOT_STARTED,
-                        isRecoveryQuest = false
+                    completeLevelsQuest(
+                        date = date,
+                        targetCount = QuestConfig.TYPE_A_TARGET
                     )
                 } else {
-                    val targetLevel = unlockedLevels.random()
-                    DailyQuestEntity(
-                        date = date.toString(),
-                        type = DailyQuestType.COMPLETE_SPECIFIC_LEVEL,
-                        targetCount = 1,
-                        targetLevelId = targetLevel,
-                        progressCount = 0,
-                        status = QuestStatus.NOT_STARTED,
-                        isRecoveryQuest = false
+                    specificLevelQuest(
+                        date = date,
+                        targetLevel = unlockedLevels.random()
                     )
                 }
             }
-            else -> {
-                DailyQuestEntity(
-                    date = date.toString(),
-                    type = DailyQuestType.COMPLETE_RANDOM_RUN,
-                    targetCount = 1,
-                    targetLevelId = null,
-                    progressCount = 0,
-                    status = QuestStatus.NOT_STARTED,
-                    isRecoveryQuest = false
-                )
-            }
+            else -> randomRunQuest(date)
         }
     }
 
@@ -280,26 +221,84 @@ class DailyQuestRepository(
             }
             DailyQuestType.COMPLETE_RANDOM_RUN ->
                 "Complete ${quest.targetCount} Random run today"
-            else -> "Complete today's quest"
         }
     }
 
     private suspend fun getOrCreateStreakState(): StreakStateEntity {
-        return dailyQuestDao.getStreakState() ?: StreakStateEntity(
-            id = 0, currentStreak = 0,
-            lastCompletedDate = null, recoveryPendingFromDate = null
-        ).also { dailyQuestDao.upsertStreakState(it) }
+        return dailyQuestDao.getStreakState() ?: defaultStreakState()
+            .also { dailyQuestDao.upsertStreakState(it) }
     }
 
     private suspend fun initializeStreak() {
         if (dailyQuestDao.getStreakState() == null) {
-            dailyQuestDao.upsertStreakState(
-                StreakStateEntity(
-                    id = 0, currentStreak = 0,
-                    lastCompletedDate = null, recoveryPendingFromDate = null
-                )
-            )
+            dailyQuestDao.upsertStreakState(defaultStreakState())
         }
+    }
+
+    private fun defaultStreakState(): StreakStateEntity {
+        return StreakStateEntity(
+            id = 0,
+            currentStreak = 0,
+            lastCompletedDate = null,
+            recoveryPendingFromDate = null
+        )
+    }
+
+    private fun lostStreakState(lastCompletedDate: String?, missDate: LocalDate): StreakStateEntity {
+        return StreakStateEntity(
+            id = 0,
+            currentStreak = 0,
+            lastCompletedDate = lastCompletedDate,
+            recoveryPendingFromDate = null,
+            streakLostOnDate = missDate.toString()
+        )
+    }
+
+    private fun pendingRecoveryState(streakState: StreakStateEntity, missDate: LocalDate): StreakStateEntity {
+        return streakState.copy(
+            recoveryPendingFromDate = missDate.toString(),
+            streakLostOnDate = null
+        )
+    }
+
+    private fun completeLevelsQuest(
+        date: LocalDate,
+        targetCount: Int,
+        isRecoveryQuest: Boolean = false
+    ): DailyQuestEntity {
+        return DailyQuestEntity(
+            date = date.toString(),
+            type = DailyQuestType.COMPLETE_N_LEVELS,
+            targetCount = targetCount,
+            targetLevelId = null,
+            progressCount = 0,
+            status = QuestStatus.NOT_STARTED,
+            isRecoveryQuest = isRecoveryQuest
+        )
+    }
+
+    private fun specificLevelQuest(date: LocalDate, targetLevel: Int): DailyQuestEntity {
+        return DailyQuestEntity(
+            date = date.toString(),
+            type = DailyQuestType.COMPLETE_SPECIFIC_LEVEL,
+            targetCount = 1,
+            targetLevelId = targetLevel,
+            progressCount = 0,
+            status = QuestStatus.NOT_STARTED,
+            isRecoveryQuest = false
+        )
+    }
+
+    private fun randomRunQuest(date: LocalDate): DailyQuestEntity {
+        return DailyQuestEntity(
+            date = date.toString(),
+            type = DailyQuestType.COMPLETE_RANDOM_RUN,
+            targetCount = 1,
+            targetLevelId = null,
+            progressCount = 0,
+            status = QuestStatus.NOT_STARTED,
+            isRecoveryQuest = false
+        )
     }
 
     private fun observeCurrentDate(): Flow<String> = flow {

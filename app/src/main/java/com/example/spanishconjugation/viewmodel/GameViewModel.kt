@@ -30,6 +30,28 @@ data class IncorrectRecord(
     val correctAnswer: String
 )
 
+private enum class GamePhase {
+    INTRO,
+    QUESTIONING,
+    RESULT,
+    END
+}
+
+private data class GameSession(
+    val requestedLevelNum: Int,
+    val actualLevelNum: Int,
+    val questionIds: List<String>,
+    val phase: GamePhase,
+    val questionIndex: Int,
+    val score: Int,
+    val attemptNumber: Int,
+    val inputText: String,
+    val incorrectAnswers: List<IncorrectRecord>,
+    val currentIncorrectAttempts: List<String>,
+    val nextLevelUnlocked: Boolean,
+    val dailyQuestRunCredited: Boolean
+)
+
 sealed class GameUiState {
     data object Loading : GameUiState()
 
@@ -72,6 +94,7 @@ sealed class GameUiState {
         val score: Int,
         val totalQuestions: Int,
         val passed: Boolean,
+        val nextLevelUnlocked: Boolean,
         val incorrectAnswers: List<IncorrectRecord>
     ) : GameUiState()
 }
@@ -87,27 +110,13 @@ class GameViewModel(
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
     private var questions: List<Question> = emptyList()
-    private var currentIndex: Int = 0
-    private var score: Int = 0
-    private var attemptNumber: Int = 1
-    private var currentLevelNum: Int = 0
     private var currentLevelTense: String = ""
-    private var incorrectAnswers: MutableList<IncorrectRecord> = mutableListOf()
+    private var currentSession: GameSession? = null
     private var autoAdvanceJob: Job? = null
     private var levelEndJob: Job? = null
 
     companion object {
-        private const val KEY_REQUESTED_LEVEL_NUM = "savedRequestedLevelNum"
-        private const val KEY_LEVEL_NUM = "savedLevelNum"
-        private const val KEY_QUESTION_IDS = "savedQuestionIds"
-        private const val KEY_PHASE = "savedPhase"
-        private const val KEY_QUESTION_INDEX = "savedQuestionIndex"
-        private const val KEY_SCORE = "savedScore"
-        private const val KEY_ATTEMPT_NUMBER = "savedAttemptNumber"
-        private const val KEY_INPUT_TEXT = "savedInputText"
-        private const val KEY_INCORRECT_JSON = "savedIncorrectAnswersJson"
-        private const val KEY_CURRENT_INCORRECT_ATTEMPTS_JSON = "savedCurrentIncorrectAttemptsJson"
-        private const val KEY_DAILY_QUEST_RUN_CREDITED = "savedDailyQuestRunCredited"
+        private const val KEY_SESSION_JSON = "savedGameSessionJson"
     }
 
     fun startLevel(levelNum: Int) {
@@ -120,15 +129,13 @@ class GameViewModel(
     }
 
     private fun startRandomUnlockedLevel() {
-        val savedRequestedLevel = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM)
-        val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
+        val savedSession = loadSavedSession()
 
         if (
-            savedRequestedLevel == QuestionRepository.RANDOM_STANDARD_LEVEL &&
-            savedLevel != null &&
-            savedLevel > QuestionRepository.RANDOM_LEVEL
+            savedSession?.requestedLevelNum == QuestionRepository.RANDOM_STANDARD_LEVEL &&
+            savedSession.actualLevelNum > QuestionRepository.RANDOM_LEVEL
         ) {
-            restoreState(savedLevel)
+            restoreState(savedSession)
             return
         }
 
@@ -155,11 +162,13 @@ class GameViewModel(
     }
 
     private fun startResolvedLevel(requestedLevelNum: Int, actualLevelNum: Int) {
-        val savedRequestedLevel = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM)
-        val savedLevel = savedStateHandle.get<Int>(KEY_LEVEL_NUM)
+        val savedSession = loadSavedSession()
 
-        if (savedRequestedLevel == requestedLevelNum && savedLevel == actualLevelNum) {
-            restoreState(actualLevelNum)
+        if (
+            savedSession?.requestedLevelNum == requestedLevelNum &&
+            savedSession.actualLevelNum == actualLevelNum
+        ) {
+            restoreState(savedSession)
         } else {
             clearGameState()
             initFreshLevel(requestedLevelNum, actualLevelNum)
@@ -167,7 +176,6 @@ class GameViewModel(
     }
 
     private fun initFreshLevel(requestedLevelNum: Int, actualLevelNum: Int) {
-        currentLevelNum = actualLevelNum
         _uiState.value = GameUiState.Loading
 
         viewModelScope.launch {
@@ -180,22 +188,22 @@ class GameViewModel(
                 emptyList()
             }
             questions = repository.getQuestionsForAttempt(actualLevelNum, unlockedLevels)
-            currentIndex = 0
-            score = 0
-            attemptNumber = 1
-            incorrectAnswers = mutableListOf()
-
-            savedStateHandle[KEY_REQUESTED_LEVEL_NUM] = requestedLevelNum
-            savedStateHandle[KEY_LEVEL_NUM] = actualLevelNum
-            savedStateHandle[KEY_QUESTION_IDS] = ArrayList(questions.map { it.id })
-            savedStateHandle[KEY_PHASE] = "intro"
-            savedStateHandle[KEY_QUESTION_INDEX] = 0
-            savedStateHandle[KEY_SCORE] = 0
-            savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
-            savedStateHandle[KEY_INPUT_TEXT] = ""
-            savedStateHandle[KEY_INCORRECT_JSON] = "[]"
-            savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
-            savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = false
+            persistSession(
+                GameSession(
+                    requestedLevelNum = requestedLevelNum,
+                    actualLevelNum = actualLevelNum,
+                    questionIds = questions.map { it.id },
+                    phase = GamePhase.INTRO,
+                    questionIndex = 0,
+                    score = 0,
+                    attemptNumber = 1,
+                    inputText = "",
+                    incorrectAnswers = emptyList(),
+                    currentIncorrectAttempts = emptyList(),
+                    nextLevelUnlocked = false,
+                    dailyQuestRunCredited = false
+                )
+            )
 
             _uiState.value = GameUiState.LevelIntro(
                 levelNum = actualLevelNum,
@@ -206,63 +214,53 @@ class GameViewModel(
         }
     }
 
-    private fun restoreState(levelNum: Int) {
-        currentLevelNum = levelNum
-        val requestedLevelNum = savedStateHandle.get<Int>(KEY_REQUESTED_LEVEL_NUM) ?: levelNum
-        val questionIds = savedStateHandle.get<ArrayList<String>>(KEY_QUESTION_IDS)
-            ?: return initFreshLevel(requestedLevelNum, levelNum)
-        currentIndex = savedStateHandle.get<Int>(KEY_QUESTION_INDEX) ?: 0
-        score = savedStateHandle.get<Int>(KEY_SCORE) ?: 0
-        attemptNumber = savedStateHandle.get<Int>(KEY_ATTEMPT_NUMBER) ?: 1
-        incorrectAnswers = deserializeIncorrect(savedStateHandle.get<String>(KEY_INCORRECT_JSON))
-
-        val phase = savedStateHandle.get<String>(KEY_PHASE) ?: "intro"
-        val savedInput = savedStateHandle.get<String>(KEY_INPUT_TEXT) ?: ""
+    private fun restoreState(session: GameSession) {
+        currentSession = session
         _uiState.value = GameUiState.Loading
 
         viewModelScope.launch {
             repository.preload()
-            currentLevelTense = repository.getLevel(levelNum).tense
-            questions = repository.getQuestionsByIds(questionIds)
-            if (questions.size != questionIds.size) {
-                initFreshLevel(requestedLevelNum, levelNum)
+            currentLevelTense = repository.getLevel(session.actualLevelNum).tense
+            questions = repository.getQuestionsByIds(session.questionIds)
+            if (questions.size != session.questionIds.size) {
+                initFreshLevel(session.requestedLevelNum, session.actualLevelNum)
                 return@launch
             }
 
-            when (phase) {
-                "intro" -> {
-                    val level = repository.getLevel(levelNum)
+            when (session.phase) {
+                GamePhase.INTRO -> {
+                    val level = repository.getLevel(session.actualLevelNum)
                     _uiState.value = GameUiState.LevelIntro(
-                        levelNum = levelNum,
+                        levelNum = session.actualLevelNum,
                         name = level.name,
                         tense = level.tense,
                         grammarNote = level.grammarNote
                     )
                 }
-                "questioning" -> {
-                    if (currentIndex < questions.size) {
-                        val q = questions[currentIndex]
+                GamePhase.QUESTIONING -> {
+                    if (session.questionIndex < questions.size) {
+                        val q = questions[session.questionIndex]
                         _uiState.value = GameUiState.Questioning(
-                            questionIndex = currentIndex + 1,
+                            questionIndex = session.questionIndex + 1,
                             totalQuestions = questions.size,
                             tense = tenseFor(q),
                             template = q.template,
                             infinitive = q.infinitive,
                             subjectPrompt = subjectPromptFor(q),
-                            userInput = savedInput,
-                            attemptNumber = attemptNumber,
+                            userInput = session.inputText,
+                            attemptNumber = session.attemptNumber,
                             feedback = FeedbackState.NONE,
-                            score = score
+                            score = session.score
                         )
                     } else {
                         showLevelEnd()
                     }
                 }
-                "result" -> {
-                    if (currentIndex < questions.size) {
-                        val q = questions[currentIndex]
+                GamePhase.RESULT -> {
+                    if (session.questionIndex < questions.size) {
+                        val q = questions[session.questionIndex]
                         _uiState.value = GameUiState.ShowingResult(
-                            questionIndex = currentIndex + 1,
+                            questionIndex = session.questionIndex + 1,
                             totalQuestions = questions.size,
                             tense = tenseFor(q),
                             template = q.template,
@@ -271,38 +269,39 @@ class GameViewModel(
                             sentenceEs = q.sentenceEs,
                             sentenceEn = q.sentenceEn,
                             answer = q.answer,
-                            incorrectAttempts = deserializeStringList(
-                                savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-                            ),
-                            score = score
+                            incorrectAttempts = session.currentIncorrectAttempts,
+                            score = session.score
                         )
                     } else {
                         showLevelEnd()
                     }
                 }
-                "end" -> showLevelEnd(
-                    awardDailyQuestCredit = savedStateHandle.get<Boolean>(KEY_DAILY_QUEST_RUN_CREDITED) != true
+                GamePhase.END -> showLevelEnd(
+                    awardDailyQuestCredit = !session.dailyQuestRunCredited,
+                    restoredNextLevelUnlocked = session.nextLevelUnlocked
                 )
-                else -> initFreshLevel(requestedLevelNum, levelNum)
             }
         }
     }
 
     fun beginQuestions() {
+        val session = currentSession ?: return
         if (questions.isEmpty()) return
-        currentIndex = 0
-        attemptNumber = 1
-        savedStateHandle[KEY_PHASE] = "questioning"
-        savedStateHandle[KEY_QUESTION_INDEX] = 0
-        savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
-        savedStateHandle[KEY_INPUT_TEXT] = ""
-        savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
-        savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = false
+        persistSession(
+            session.copy(
+                phase = GamePhase.QUESTIONING,
+                questionIndex = 0,
+                attemptNumber = 1,
+                inputText = "",
+                currentIncorrectAttempts = emptyList(),
+                dailyQuestRunCredited = false
+            )
+        )
         showCurrentQuestion("")
     }
 
     fun updateInput(text: String) {
-        savedStateHandle[KEY_INPUT_TEXT] = text
+        updateSession { it.copy(inputText = text) }
         val current = _uiState.value
         if (current is GameUiState.Questioning) {
             _uiState.value = current.copy(userInput = text)
@@ -312,25 +311,33 @@ class GameViewModel(
     fun submitAnswer(userInput: String) {
         val currentState = _uiState.value as? GameUiState.Questioning ?: return
         if (currentState.feedback != FeedbackState.NONE) return
-        if (currentIndex >= questions.size) return
-        val question = questions[currentIndex]
+        val session = currentSession ?: return
+        if (session.questionIndex >= questions.size) return
+        val question = questions[session.questionIndex]
         val isCorrect = userInput.trim().equals(question.answer, ignoreCase = true)
 
         autoAdvanceJob?.cancel()
 
-        if (attemptNumber == 1) {
+        if (session.attemptNumber == 1) {
             if (isCorrect) {
-                score++
-                savedStateHandle[KEY_SCORE] = score
-                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
+                val newScore = session.score + 1
+                persistSession(
+                    session.copy(
+                        score = newScore,
+                        currentIncorrectAttempts = emptyList()
+                    )
+                )
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.CORRECT_FIRST,
-                    score = score
+                    score = newScore
                 ) ?: return
                 showResult()
             } else {
-                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = serializeStringList(
-                    listOf(userInput.trim())
+                persistSession(
+                    session.copy(
+                        currentIncorrectAttempts = listOf(userInput.trim()),
+                        inputText = userInput.trim()
+                    )
                 )
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.WRONG_FIRST,
@@ -339,9 +346,12 @@ class GameViewModel(
 
                 autoAdvanceJob = viewModelScope.launch {
                     delay(GameConfig.FIRST_WRONG_DELAY_MS)
-                    attemptNumber = 2
-                    savedStateHandle[KEY_ATTEMPT_NUMBER] = 2
-                    savedStateHandle[KEY_INPUT_TEXT] = ""
+                    updateSession {
+                        it.copy(
+                            attemptNumber = 2,
+                            inputText = ""
+                        )
+                    }
                     _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                         userInput = "",
                         attemptNumber = 2,
@@ -351,20 +361,16 @@ class GameViewModel(
             }
         } else {
             if (isCorrect) {
-                score++
-                savedStateHandle[KEY_SCORE] = score
+                val newScore = session.score + 1
+                persistSession(session.copy(score = newScore))
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.CORRECT_SECOND,
-                    score = score
+                    score = newScore
                 ) ?: return
                 showResult()
             } else {
-                val currentIncorrectAttempts = deserializeStringList(
-                    savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-                ) + userInput.trim()
-                savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] =
-                    serializeStringList(currentIncorrectAttempts)
-                incorrectAnswers.add(
+                val currentIncorrectAttempts = session.currentIncorrectAttempts + userInput.trim()
+                val updatedIncorrectAnswers = session.incorrectAnswers + listOf(
                     IncorrectRecord(
                         questionId = question.id,
                         template = question.template,
@@ -373,7 +379,12 @@ class GameViewModel(
                         correctAnswer = question.answer
                     )
                 )
-                savedStateHandle[KEY_INCORRECT_JSON] = serializeIncorrect(incorrectAnswers)
+                persistSession(
+                    session.copy(
+                        currentIncorrectAttempts = currentIncorrectAttempts,
+                        incorrectAnswers = updatedIncorrectAnswers
+                    )
+                )
                 _uiState.value = (uiState.value as? GameUiState.Questioning)?.copy(
                     feedback = FeedbackState.WRONG_SECOND
                 ) ?: return
@@ -389,11 +400,12 @@ class GameViewModel(
     }
 
     private fun showResult() {
-        if (currentIndex >= questions.size) return
-        val q = questions[currentIndex]
-        savedStateHandle[KEY_PHASE] = "result"
+        val session = currentSession ?: return
+        if (session.questionIndex >= questions.size) return
+        val q = questions[session.questionIndex]
+        persistSession(session.copy(phase = GamePhase.RESULT))
         _uiState.value = GameUiState.ShowingResult(
-            questionIndex = currentIndex + 1,
+            questionIndex = session.questionIndex + 1,
             totalQuestions = questions.size,
             tense = tenseFor(q),
             template = q.template,
@@ -402,10 +414,8 @@ class GameViewModel(
             sentenceEs = q.sentenceEs,
             sentenceEn = q.sentenceEn,
             answer = q.answer,
-            incorrectAttempts = deserializeStringList(
-                savedStateHandle.get<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-            ),
-            score = score
+            incorrectAttempts = session.currentIncorrectAttempts,
+            score = session.score
         )
     }
 
@@ -415,34 +425,39 @@ class GameViewModel(
     }
 
     private fun advanceToNextQuestion() {
-        currentIndex++
-        attemptNumber = 1
-        savedStateHandle[KEY_QUESTION_INDEX] = currentIndex
-        savedStateHandle[KEY_ATTEMPT_NUMBER] = 1
-        savedStateHandle[KEY_INPUT_TEXT] = ""
-        savedStateHandle[KEY_CURRENT_INCORRECT_ATTEMPTS_JSON] = "[]"
+        val session = currentSession ?: return
+        val nextIndex = session.questionIndex + 1
+        persistSession(
+            session.copy(
+                questionIndex = nextIndex,
+                attemptNumber = 1,
+                inputText = "",
+                currentIncorrectAttempts = emptyList(),
+                phase = if (nextIndex >= questions.size) GamePhase.END else GamePhase.QUESTIONING
+            )
+        )
 
-        if (currentIndex >= questions.size) {
+        if (nextIndex >= questions.size) {
             showLevelEnd()
         } else {
-            savedStateHandle[KEY_PHASE] = "questioning"
             showCurrentQuestion("")
         }
     }
 
     private fun showCurrentQuestion(input: String) {
-        val q = questions[currentIndex]
+        val session = currentSession ?: return
+        val q = questions[session.questionIndex]
         _uiState.value = GameUiState.Questioning(
-            questionIndex = currentIndex + 1,
+            questionIndex = session.questionIndex + 1,
             totalQuestions = questions.size,
             tense = tenseFor(q),
             template = q.template,
             infinitive = q.infinitive,
             subjectPrompt = subjectPromptFor(q),
             userInput = input,
-            attemptNumber = attemptNumber,
+            attemptNumber = session.attemptNumber,
             feedback = FeedbackState.NONE,
-            score = score
+            score = session.score
         )
     }
 
@@ -459,21 +474,31 @@ class GameViewModel(
     }
 
     private fun tenseFor(question: Question): String {
-        return if (currentLevelNum == QuestionRepository.RANDOM_LEVEL) {
+        return if (currentSession?.actualLevelNum == QuestionRepository.RANDOM_LEVEL) {
             repository.getLevel(question.level).tense
         } else {
             currentLevelTense
         }
     }
 
-    private fun showLevelEnd(awardDailyQuestCredit: Boolean = true) {
-        savedStateHandle[KEY_PHASE] = "end"
-        val finalLevelNum = currentLevelNum
-        val finalScore = score
+    private fun showLevelEnd(
+        awardDailyQuestCredit: Boolean = true,
+        restoredNextLevelUnlocked: Boolean? = null
+    ) {
+        val session = currentSession ?: return
+        val finalLevelNum = session.actualLevelNum
+        val finalScore = session.score
         val passed = finalScore >= GameConfig.PASS_THRESHOLD
+        persistSession(session.copy(phase = GamePhase.END))
 
         levelEndJob?.cancel()
         levelEndJob = viewModelScope.launch {
+            val nextLevelUnlocked = restoredNextLevelUnlocked ?: (
+                passed &&
+                    finalLevelNum in 1 until GameConfig.MAX_STANDARD_LEVEL &&
+                    dao.getByLevel(finalLevelNum + 1)?.unlocked == false
+                )
+
             if (finalLevelNum == QuestionRepository.RANDOM_LEVEL) {
                 val current = dao.getByLevel(finalLevelNum)
                 if (current != null) {
@@ -515,35 +540,48 @@ class GameViewModel(
                     )
                 }
             }
+            updateSession {
+                it.copy(
+                    phase = GamePhase.END,
+                    nextLevelUnlocked = nextLevelUnlocked,
+                    dailyQuestRunCredited = it.dailyQuestRunCredited || awardDailyQuestCredit
+                )
+            }
             if (awardDailyQuestCredit) {
                 dailyQuestRepository?.onRunCompleted(finalLevelNum)
-                savedStateHandle[KEY_DAILY_QUEST_RUN_CREDITED] = true
             }
-        }
 
-        _uiState.value = GameUiState.LevelEnd(
-            levelNum = currentLevelNum,
-            score = score,
-            totalQuestions = questions.size,
-            passed = passed,
-            incorrectAnswers = incorrectAnswers.toList()
-        )
+            _uiState.value = GameUiState.LevelEnd(
+                levelNum = finalLevelNum,
+                score = finalScore,
+                totalQuestions = questions.size,
+                passed = passed,
+                nextLevelUnlocked = nextLevelUnlocked,
+                incorrectAnswers = currentSession?.incorrectAnswers.orEmpty()
+            )
+        }
     }
 
     fun clearGameState() {
         autoAdvanceJob?.cancel()
         levelEndJob?.cancel()
-        savedStateHandle.remove<Int>(KEY_LEVEL_NUM)
-        savedStateHandle.remove<Int>(KEY_REQUESTED_LEVEL_NUM)
-        savedStateHandle.remove<ArrayList<String>>(KEY_QUESTION_IDS)
-        savedStateHandle.remove<String>(KEY_PHASE)
-        savedStateHandle.remove<Int>(KEY_QUESTION_INDEX)
-        savedStateHandle.remove<Int>(KEY_SCORE)
-        savedStateHandle.remove<Int>(KEY_ATTEMPT_NUMBER)
-        savedStateHandle.remove<String>(KEY_INPUT_TEXT)
-        savedStateHandle.remove<String>(KEY_INCORRECT_JSON)
-        savedStateHandle.remove<String>(KEY_CURRENT_INCORRECT_ATTEMPTS_JSON)
-        savedStateHandle.remove<Boolean>(KEY_DAILY_QUEST_RUN_CREDITED)
+        currentSession = null
+        savedStateHandle.remove<String>(KEY_SESSION_JSON)
+    }
+
+    private fun persistSession(session: GameSession) {
+        currentSession = session
+        savedStateHandle[KEY_SESSION_JSON] = Gson().toJson(session)
+    }
+
+    private fun updateSession(transform: (GameSession) -> GameSession) {
+        val session = currentSession ?: return
+        persistSession(transform(session))
+    }
+
+    private fun loadSavedSession(): GameSession? {
+        val json = savedStateHandle.get<String>(KEY_SESSION_JSON) ?: return null
+        return Gson().fromJson(json, GameSession::class.java)
     }
 
     private fun serializeIncorrect(records: List<IncorrectRecord>): String {
