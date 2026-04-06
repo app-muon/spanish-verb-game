@@ -39067,16 +39067,6 @@
           "number": "Sing"
         },
         {
-          "id": "l06_0051",
-          "infinitive": "reparar",
-          "template": "Su vehículo _______ recién.",
-          "answer": "ha sido reparado",
-          "sentenceEs": "Su vehículo ha sido reparado recién.",
-          "sentenceEn": "His vehicle has just been repaired.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l06_0052",
           "infinitive": "estafar",
           "template": "¡Me _______ los ahorros de toda la vida!",
@@ -40095,16 +40085,6 @@
           "sentenceEn": "Yes, Bob has helped me.",
           "person": "3",
           "number": "Sing"
-        },
-        {
-          "id": "l06_0154",
-          "infinitive": "revelar",
-          "template": "Todos sus secretos _______.",
-          "answer": "han sido revelados",
-          "sentenceEs": "Todos sus secretos han sido revelados.",
-          "sentenceEn": "All their secrets have been revealed.",
-          "person": "3",
-          "number": "Plur"
         },
         {
           "id": "l06_0155",
@@ -41397,16 +41377,6 @@
           "number": "Sing"
         },
         {
-          "id": "l06_0284",
-          "infinitive": "golpear",
-          "template": "El archipiélago japonés _______ por una terrible ola de calor.",
-          "answer": "ha sido golpeado",
-          "sentenceEs": "El archipiélago japonés ha sido golpeado por una terrible ola de calor.",
-          "sentenceEn": "The Japanese archipelago has been struck by a terrible heat wave.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l06_0285",
           "infinitive": "invitar",
           "template": "¿Te _______ a su boda?",
@@ -42275,16 +42245,6 @@
           "sentenceEn": "It has been concluded that Europe is now completely free of new cases of this disease.",
           "person": "3",
           "number": "Sing"
-        },
-        {
-          "id": "l06_0372",
-          "infinitive": "ser",
-          "template": "_______ muy amables con todos los clientes.",
-          "answer": "habéis sido",
-          "sentenceEs": "Habéis sido muy amables con todos los clientes.",
-          "sentenceEn": "You have been very kind to all the customers.",
-          "person": "2",
-          "number": "Plur"
         },
         {
           "id": "l06_0373",
@@ -45147,16 +45107,6 @@
           "number": "Sing"
         },
         {
-          "id": "l06_0660",
-          "infinitive": "robar",
-          "template": "Mi reloj _______.",
-          "answer": "ha sido robado",
-          "sentenceEs": "Mi reloj ha sido robado.",
-          "sentenceEn": "My watch has been stolen.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l06_0661",
           "infinitive": "hacer",
           "template": "Me _______ quedar como un mentiroso.",
@@ -45881,7 +45831,7 @@
           "answer": "había estado",
           "sentenceEs": "Nunca antes había estado en el extranjero, así que todo me parecía extraño.",
           "sentenceEn": "I had never been abroad before, so everything seemed strange to me.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -45931,7 +45881,7 @@
           "answer": "había contado",
           "sentenceEs": "No había contado con eso.",
           "sentenceEn": "I hadn't counted on that.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -45973,16 +45923,6 @@
           "sentenceEn": "You had already read the news before.",
           "person": "2",
           "number": "Plur"
-        },
-        {
-          "id": "l07_0011",
-          "infinitive": "derogar",
-          "template": "Esa ley _______.",
-          "answer": "había sido derogada",
-          "sentenceEs": "Esa ley había sido derogada.",
-          "sentenceEn": "That law had been repealed.",
-          "person": "3",
-          "number": "Sing"
         },
         {
           "id": "l07_0012",
@@ -46131,7 +46071,7 @@
           "answer": "había oído",
           "sentenceEs": "Jamás había oído tal cosa.",
           "sentenceEn": "I had never heard such a thing.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46221,7 +46161,7 @@
           "answer": "me había fijado",
           "sentenceEs": "No me había fijado en la importancia de este documento hasta que tú me lo dijiste.",
           "sentenceEn": "I had not noticed the importance of this document until you told me about it.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46291,7 +46231,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado ponerlo en la lista.",
           "sentenceEn": "I had forgotten to put it on the list.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46351,7 +46291,7 @@
           "answer": "Había llegado",
           "sentenceEs": "Había llegado a Italia sin muchas dificultades.",
           "sentenceEn": "I had arrived in Italy without much difficulty.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46403,16 +46343,6 @@
           "sentenceEn": "Before the noise, you had woken up.",
           "person": "2",
           "number": "Plur"
-        },
-        {
-          "id": "l07_0054",
-          "infinitive": "modificar",
-          "template": "Este dialecto, sin embargo, _______ por otras versiones del idioma habladas en otras partes de Grecia.",
-          "answer": "había sido modificado",
-          "sentenceEs": "Este dialecto, sin embargo, había sido modificado por otras versiones del idioma habladas en otras partes de Grecia.",
-          "sentenceEn": "However, this dialect had been modified by other versions of the language spoken in other parts of Greece.",
-          "person": "3",
-          "number": "Sing"
         },
         {
           "id": "l07_0055",
@@ -46471,7 +46401,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un elefante de verdad.",
           "sentenceEn": "I had never seen a real elephant.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46501,7 +46431,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca antes había visto un metal de ese color; seguramente sea una aleación.",
           "sentenceEn": "I had never seen a metal of that color before; it's probably an alloy.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46621,7 +46551,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto a dos personas tan enamoradas como Tom y Mary.",
           "sentenceEn": "I had never seen two people so much in love as Tom and Mary.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46775,16 +46705,6 @@
           "number": "Sing"
         },
         {
-          "id": "l07_0091",
-          "infinitive": "izar",
-          "template": "Las banderas _______ en los aleros de las casas.",
-          "answer": "habían sido izadas",
-          "sentenceEs": "Las banderas habían sido izadas en los aleros de las casas.",
-          "sentenceEn": "Flags had been hoisted on the eaves of houses.",
-          "person": "3",
-          "number": "Plur"
-        },
-        {
           "id": "l07_0092",
           "infinitive": "recibir",
           "template": "Ya _______ el paquete antes.",
@@ -46801,7 +46721,7 @@
           "answer": "había tomado",
           "sentenceEs": "Nunca antes había tomado comida china.",
           "sentenceEn": "I had never eaten Chinese food before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -46855,16 +46775,6 @@
           "number": "Plur"
         },
         {
-          "id": "l07_0099",
-          "infinitive": "escribir",
-          "template": "Este libro _______ por alguien famoso.",
-          "answer": "había sido escrito",
-          "sentenceEs": "Este libro había sido escrito por alguien famoso.",
-          "sentenceEn": "This book had been written by someone famous.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l07_0100",
           "infinitive": "ver",
           "template": "Porque no lo _______.",
@@ -46891,7 +46801,7 @@
           "answer": "Había vivido",
           "sentenceEs": "Había vivido en Osaka dieciocho años cuando me mudé a Tokio.",
           "sentenceEn": "I had lived in Osaka for eighteen years when I moved to Tokyo.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47011,7 +46921,7 @@
           "answer": "me había encontrado",
           "sentenceEs": "Me había encontrado con ella muchas veces antes de esa vez.",
           "sentenceEn": "I had met her many times before then.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47041,7 +46951,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado lo pequeños que pueden ser los bebés.",
           "sentenceEn": "I had forgotten how small babies can be.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47071,7 +46981,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto tanto dinero.",
           "sentenceEn": "I had never seen so much money.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47131,7 +47041,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca antes había visto yo un sarpullido de este color.",
           "sentenceEn": "I had never seen a rash of this color before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47161,7 +47071,7 @@
           "answer": "Había quedado",
           "sentenceEs": "Había quedado con un cliente.",
           "sentenceEn": "I had arranged to meet with a client.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47191,7 +47101,7 @@
           "answer": "me había fijado",
           "sentenceEs": "Nunca antes me había fijado.",
           "sentenceEn": "I had never noticed before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47501,7 +47411,7 @@
           "answer": "había esperado",
           "sentenceEs": "No había esperado mucho antes de que Mary llegara.",
           "sentenceEn": "I had not waited long before Mary came.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47561,7 +47471,7 @@
           "answer": "Había reparado",
           "sentenceEs": "Había reparado mi reloj, pero se rompió de nuevo.",
           "sentenceEn": "I had had my watch repaired, but it broke again.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47621,7 +47531,7 @@
           "answer": "había salido",
           "sentenceEs": "Apenas había salido cuando empezó a llover.",
           "sentenceEn": "I had hardly left when it began to rain.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47701,7 +47611,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado lo bello que eres.",
           "sentenceEn": "I had forgotten how beautiful you are.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -47733,16 +47643,6 @@
           "sentenceEn": "Before, you had asked that.",
           "person": "2",
           "number": "Plur"
-        },
-        {
-          "id": "l07_0187",
-          "infinitive": "someter",
-          "template": "Solo otro presidente _______ a un proceso de destitución.",
-          "answer": "había sido sometido",
-          "sentenceEs": "Solo otro presidente había sido sometido a un proceso de destitución.",
-          "sentenceEn": "Only one other president had ever been impeached.",
-          "person": "3",
-          "number": "Sing"
         },
         {
           "id": "l07_0188",
@@ -47861,7 +47761,7 @@
           "answer": "Había terminado",
           "sentenceEs": "Había terminado mis deberes cuando me llamaste.",
           "sentenceEn": "I had finished my homework when you called me.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48101,7 +48001,7 @@
           "answer": "Había trabajado",
           "sentenceEs": "Había trabajado todo el día, así que estaba muy cansado.",
           "sentenceEn": "I had worked all day, so I was very tired.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48121,7 +48021,7 @@
           "answer": "me había percatado",
           "sentenceEs": "No me había percatado de su ausencia.",
           "sentenceEn": "I had not noticed her absence.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48271,7 +48171,7 @@
           "answer": "había esperado",
           "sentenceEs": "Nunca había esperado encontrármela en un sitio como ese.",
           "sentenceEn": "I had never expected to meet her in a place like that.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48301,7 +48201,7 @@
           "answer": "Había estado",
           "sentenceEs": "Había estado yo solo toda la semana, y me moría por una conversación.",
           "sentenceEn": "I had been alone all week and was starving for conversation.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48391,7 +48291,7 @@
           "answer": "había salido",
           "sentenceEs": "Apenas había salido de la casa cuando se puso a llover fuerte.",
           "sentenceEn": "I had barely left home when it began to rain heavily.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48441,7 +48341,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto tantísimos coches atascados.",
           "sentenceEn": "I had never seen so many cars stuck in traffic.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48461,7 +48361,7 @@
           "answer": "se me había olvidado",
           "sentenceEs": "Se me había olvidado lo bonito que era este sitio.",
           "sentenceEn": "I had forgotten how beautiful this place was.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48491,7 +48391,7 @@
           "answer": "Había perdido",
           "sentenceEs": "Había perdido el último autobús, así que tuve que irme a casa andando bajo la lluvia.",
           "sentenceEn": "I had missed the last bus, so I had to walk home in the rain.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48511,7 +48411,7 @@
           "answer": "Había llegado",
           "sentenceEs": "Había llegado a Italia sin dificultad.",
           "sentenceEn": "I had arrived in Italy without difficulty.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48521,7 +48421,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un partido de rugby tan emocionante como el que vi ayer.",
           "sentenceEn": "I had never seen such an exciting rugby match as the one I saw yesterday.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48581,7 +48481,7 @@
           "answer": "había esperado",
           "sentenceEs": "No había esperado demasiado antes de que apareciese.",
           "sentenceEn": "I had not waited long before he appeared.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48601,7 +48501,7 @@
           "answer": "Había perdido",
           "sentenceEs": "Había perdido una cámara el día anterior.",
           "sentenceEn": "I had lost a camera the previous day.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48621,7 +48521,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado lo bonito que era este sitio.",
           "sentenceEn": "I had forgotten how beautiful this place was.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48641,7 +48541,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un cuadro tan hermoso.",
           "sentenceEn": "I had never seen such a beautiful picture.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48671,7 +48571,7 @@
           "answer": "había pensado",
           "sentenceEs": "Nunca había pensado antes en ello.",
           "sentenceEn": "I had never given it much thought.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48731,7 +48631,7 @@
           "answer": "había oído",
           "sentenceEs": "Jamás había oído hablar de ella.",
           "sentenceEn": "I had never heard of her.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48751,7 +48651,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca antes había visto yo un champiñón verdoso.",
           "sentenceEn": "I had never seen a greenish mushroom before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48831,7 +48731,7 @@
           "answer": "Había leído",
           "sentenceEs": "Había leído esta novela hacía tres o cuatro años pero, cuando la releí, vi que ya no recordaba apenas nada.",
           "sentenceEn": "I had read this book three or four years ago, but when I re-read it, I found I remembered almost nothing about it.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48851,7 +48751,7 @@
           "answer": "me había frustrado",
           "sentenceEs": "No me había frustrado tanto en mucho tiempo.",
           "sentenceEn": "I had not been so frustrated in a long time.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48951,7 +48851,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto una estrella tan brillante.",
           "sentenceEn": "I had never seen such a shiny star.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49001,7 +48901,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado que su lengua materna era el francés.",
           "sentenceEn": "I forgot that French was your native language.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49111,7 +49011,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto a Tom actuar así antes.",
           "sentenceEn": "I had never seen Tom act like that before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49141,7 +49041,7 @@
           "answer": "había comido",
           "sentenceEs": "Nunca antes había comido mango.",
           "sentenceEn": "I had never eaten mango before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49201,7 +49101,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto una ballena tan grande.",
           "sentenceEn": "I had never seen such a big whale.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49211,7 +49111,7 @@
           "answer": "me había convertido",
           "sentenceEs": "Me había convertido en un autómata.",
           "sentenceEn": "I had turned into a robot.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49221,7 +49121,7 @@
           "answer": "había preparado",
           "sentenceEs": "No había preparado ninguna presentación así que me la inventé.",
           "sentenceEn": "I hadn't prepared a presentation, so I made it up as I went.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49231,7 +49131,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca antes había visto una sandía tan grande.",
           "sentenceEn": "I had never seen such a big watermelon before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49261,7 +49161,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado que Tom habla francés.",
           "sentenceEn": "I had forgotten that Tom speaks French.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49311,7 +49211,7 @@
           "answer": "había estado",
           "sentenceEs": "Nunca antes había estado en un entierro tan lacrimógeno como este.",
           "sentenceEn": "I had never been at such a tear-jerking funeral before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49411,7 +49311,7 @@
           "answer": "había llegado",
           "sentenceEs": "Nunca había llegado tarde a la escuela antes.",
           "sentenceEn": "I had never been late for school before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49511,7 +49411,7 @@
           "answer": "me había acostado",
           "sentenceEs": "Ya me había acostado a dormir cuando sonó el teléfono.",
           "sentenceEn": "I had already gone to bed when the telephone rang.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49571,7 +49471,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto una muchacha tan bella antes.",
           "sentenceEn": "I had never seen such a beautiful girl before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49621,7 +49521,7 @@
           "answer": "había esperado",
           "sentenceEs": "Apenas había esperado un minuto cuando él llegó.",
           "sentenceEn": "I had hardly waited a minute when he came.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49651,7 +49551,7 @@
           "answer": "había visto",
           "sentenceEs": "Jamás había visto una vista más bella.",
           "sentenceEn": "I had never seen a more beautiful sight.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49661,7 +49561,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un elefante en la vida real.",
           "sentenceEn": "I had never seen an elephant in real life.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49701,7 +49601,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto algo así.",
           "sentenceEn": "I had never seen anything like this before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49711,7 +49611,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto a alguien como tu padre.",
           "sentenceEn": "I had never seen someone like your father.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49721,7 +49621,7 @@
           "answer": "había visto",
           "sentenceEs": "No había visto nunca tal lío.",
           "sentenceEn": "I had never seen such a mess.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49831,7 +49731,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto nada parecido.",
           "sentenceEn": "I had never seen anything like that.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50031,7 +49931,7 @@
           "answer": "Había oído",
           "sentenceEs": "Había oído que él era gordo, pero no había pensado que fuera tan gordo.",
           "sentenceEn": "I had heard that he was fat, but I had not thought he would be that fat.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50051,7 +49951,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado que hace varios años atrás la había conocido.",
           "sentenceEn": "I had forgotten that I had met her several years ago.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50061,7 +49961,7 @@
           "answer": "había visto",
           "sentenceEs": "Jamás había visto tantos coches parados.",
           "sentenceEn": "I had never seen so many parked cars.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50071,7 +49971,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado lo hermosa que eres.",
           "sentenceEn": "I had forgotten how beautiful you are.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50111,7 +50011,7 @@
           "answer": "había comido",
           "sentenceEs": "No había comido tanto en mi vida.",
           "sentenceEn": "I had never eaten so much in my life.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50171,7 +50071,7 @@
           "answer": "había escuchado",
           "sentenceEs": "Nunca había escuchado hasta ahora una historia tan aterradora.",
           "sentenceEn": "I had never heard such a frightening story before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50181,7 +50081,7 @@
           "answer": "Había olvidado",
           "sentenceEs": "Había olvidado todo acerca de la reunión de hoy. Estoy contento de que me lo hayas recordado.",
           "sentenceEn": "I had forgotten all about today's meeting. I'm glad you reminded me.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50281,7 +50181,7 @@
           "answer": "me había tomado",
           "sentenceEs": "Ya me había tomado un café.",
           "sentenceEn": "I had already had a coffee.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50311,7 +50211,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un templo tan grande como este.",
           "sentenceEn": "I had never seen a temple as large as this one.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50371,7 +50271,7 @@
           "answer": "había entrado",
           "sentenceEs": "Apenas había entrado en casa cuando estalló la tormenta.",
           "sentenceEn": "I had barely gotten home when the storm broke.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50451,7 +50351,7 @@
           "answer": "había terminado",
           "sentenceEs": "Casi había terminado mi trabajo cuando llegó.",
           "sentenceEn": "I had almost finished my work when he arrived.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50501,7 +50401,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto un arcoíris tan bonito.",
           "sentenceEn": "I had never seen such a beautiful rainbow.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50511,7 +50411,7 @@
           "answer": "había oído",
           "sentenceEs": "Ya había oído sobre lo del trabajo.",
           "sentenceEn": "I had already heard about the job.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50531,7 +50431,7 @@
           "answer": "Había visto",
           "sentenceEs": "Había visto esa cara en algún otro lugar antes.",
           "sentenceEn": "I had seen that face somewhere before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
