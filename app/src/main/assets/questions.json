@@ -50474,7 +50474,7 @@
       "questions": [
         {
           "id": "l08_0001",
-          "infinitive": "haber",
+          "infinitive": "dejar",
           "template": "«¿Dónde _______ mis pastillas para dormir?» «¿Has mirado en tu mesilla de noche?»",
           "answer": "habré dejado",
           "sentenceEs": "«¿Dónde habré dejado mis pastillas para dormir?» «¿Has mirado en tu mesilla de noche?»",
@@ -50484,7 +50484,7 @@
         },
         {
           "id": "l08_0002",
-          "infinitive": "haber",
+          "infinitive": "hacer",
           "template": "Para mañana, esta niña lo _______.",
           "answer": "habrá hecho",
           "sentenceEs": "Para mañana, esta niña lo habrá hecho.",
@@ -50494,7 +50494,7 @@
         },
         {
           "id": "l08_0003",
-          "infinitive": "haber",
+          "infinitive": "pasar",
           "template": "Mis felices días escolares ya pronto _______.",
           "answer": "habrán pasado",
           "sentenceEs": "Mis felices días escolares ya pronto habrán pasado.",
@@ -50504,7 +50504,7 @@
         },
         {
           "id": "l08_0004",
-          "infinitive": "haber",
+          "infinitive": "llegar",
           "template": "Mañana a estas horas ya _______.",
           "answer": "habremos llegado",
           "sentenceEs": "Mañana a estas horas ya habremos llegado.",
@@ -50514,7 +50514,7 @@
         },
         {
           "id": "l08_0005",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "¿_______ para las dos y media?",
           "answer": "Habrás terminado",
           "sentenceEs": "¿Habrás terminado para las dos y media?",
@@ -50524,7 +50524,7 @@
         },
         {
           "id": "l08_0006",
-          "infinitive": "haber",
+          "infinitive": "poner",
           "template": "¿Dónde _______ las llaves del coche?",
           "answer": "habré puesto",
           "sentenceEs": "¿Dónde habré puesto las llaves del coche?",
@@ -50554,7 +50554,7 @@
         },
         {
           "id": "l08_0009",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "Haz otros cinco y _______.",
           "answer": "habrás terminado",
           "sentenceEs": "Haz otros cinco y habrás terminado.",
@@ -50564,7 +50564,7 @@
         },
         {
           "id": "l08_0010",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "Ya _______ de leer esta novela para cuando vengas mañana.",
           "answer": "habré terminado",
           "sentenceEs": "Ya habré terminado de leer esta novela para cuando vengas mañana.",
@@ -50584,7 +50584,7 @@
         },
         {
           "id": "l08_0012",
-          "infinitive": "haber",
+          "infinitive": "acabar",
           "template": "Haz otros cinco y _______.",
           "answer": "habrás acabado",
           "sentenceEs": "Haz otros cinco y habrás acabado.",
@@ -50594,7 +50594,7 @@
         },
         {
           "id": "l08_0013",
-          "infinitive": "haber",
+          "infinitive": "cambiar",
           "template": "Dentro de tres meses _______ de trabajo y toda esta pesadilla será historia.",
           "answer": "habré cambiado",
           "sentenceEs": "Dentro de tres meses habré cambiado de trabajo y toda esta pesadilla será historia.",
@@ -50604,7 +50604,7 @@
         },
         {
           "id": "l08_0014",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "Mi hermana _______ su tarea antes de ir a Hokkaido.",
           "answer": "habrá terminado",
           "sentenceEs": "Mi hermana habrá terminado su tarea antes de ir a Hokkaido.",
@@ -50614,7 +50614,7 @@
         },
         {
           "id": "l08_0015",
-          "infinitive": "haber",
+          "infinitive": "estudiar",
           "template": "_______ inglés por cuatro años el próximo marzo.",
           "answer": "Habrás estudiado",
           "sentenceEs": "Habrás estudiado inglés por cuatro años el próximo marzo.",
@@ -50624,7 +50624,7 @@
         },
         {
           "id": "l08_0016",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "_______ el trabajo a las siete de la tarde.",
           "answer": "Habré terminado",
           "sentenceEs": "Habré terminado el trabajo a las siete de la tarde.",
@@ -50634,7 +50634,7 @@
         },
         {
           "id": "l08_0017",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "La reunión _______ cuando llegue.",
           "answer": "habrá terminado",
           "sentenceEs": "La reunión habrá terminado cuando llegue.",
@@ -50644,7 +50644,7 @@
         },
         {
           "id": "l08_0018",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "El martes, _______ de leer este libro.",
           "answer": "habré terminado",
           "sentenceEs": "El martes, habré terminado de leer este libro.",
@@ -50654,7 +50654,7 @@
         },
         {
           "id": "l08_0019",
-          "infinitive": "haber",
+          "infinitive": "cometer",
           "template": "Alguien _______ algún tipo de error.",
           "answer": "habrá cometido",
           "sentenceEs": "Alguien habrá cometido algún tipo de error.",
@@ -50664,7 +50664,7 @@
         },
         {
           "id": "l08_0020",
-          "infinitive": "haber",
+          "infinitive": "obtener",
           "template": "Yo _______ una licencia de conducir para el final del año.",
           "answer": "habré obtenido",
           "sentenceEs": "Yo habré obtenido una licencia de conducir para el final del año.",
@@ -50714,7 +50714,7 @@
         },
         {
           "id": "l08_0025",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "En un par de días _______ todo.",
           "answer": "habrá terminado",
           "sentenceEs": "En un par de días habrá terminado todo.",
@@ -50724,7 +50724,7 @@
         },
         {
           "id": "l08_0026",
-          "infinitive": "haber",
+          "infinitive": "concluir",
           "template": "Lo _______ antes de que termine la semana.",
           "answer": "habré concluido",
           "sentenceEs": "Lo habré concluido antes de que termine la semana.",
@@ -50734,7 +50734,7 @@
         },
         {
           "id": "l08_0027",
-          "infinitive": "haber",
+          "infinitive": "entender",
           "template": "Considerando que se lo explicaste muchas veces, ya lo _______.",
           "answer": "habrá entendido",
           "sentenceEs": "Considerando que se lo explicaste muchas veces, ya lo habrá entendido.",
@@ -50744,7 +50744,7 @@
         },
         {
           "id": "l08_0028",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "_______ esta tarea el viernes próximo.",
           "answer": "Habré terminado",
           "sentenceEs": "Habré terminado esta tarea el viernes próximo.",
@@ -50754,7 +50754,7 @@
         },
         {
           "id": "l08_0029",
-          "infinitive": "haber",
+          "infinitive": "oscurecer",
           "template": "Para cuando llegues allí, ya casi _______.",
           "answer": "habrá oscurecido",
           "sentenceEs": "Para cuando llegues allí, ya casi habrá oscurecido.",
@@ -50764,7 +50764,7 @@
         },
         {
           "id": "l08_0030",
-          "infinitive": "haber",
+          "infinitive": "regresar",
           "template": "Tom _______ para entonces.",
           "answer": "habrá regresado",
           "sentenceEs": "Tom habrá regresado para entonces.",
@@ -50774,7 +50774,7 @@
         },
         {
           "id": "l08_0031",
-          "infinitive": "haber",
+          "infinitive": "ocurrir",
           "template": "Eso _______ cuando yo no estaba.",
           "answer": "habrá ocurrido",
           "sentenceEs": "Eso habrá ocurrido cuando yo no estaba.",
@@ -50784,7 +50784,7 @@
         },
         {
           "id": "l08_0032",
-          "infinitive": "haber",
+          "infinitive": "anochecer",
           "template": "_______ cuando lleguemos a casa.",
           "answer": "Habrá anochecido",
           "sentenceEs": "Habrá anochecido cuando lleguemos a casa.",
@@ -50804,7 +50804,7 @@
         },
         {
           "id": "l08_0034",
-          "infinitive": "haber",
+          "infinitive": "llegar",
           "template": "Por ahora, él _______ a Osaka.",
           "answer": "habrá llegado",
           "sentenceEs": "Por ahora, él habrá llegado a Osaka.",
@@ -50814,7 +50814,7 @@
         },
         {
           "id": "l08_0035",
-          "infinitive": "haber",
+          "infinitive": "determinar",
           "template": "Él _______ en qué universidad quiere ingresar.",
           "answer": "habrá determinado",
           "sentenceEs": "Él habrá determinado en qué universidad quiere ingresar.",
@@ -50824,7 +50824,7 @@
         },
         {
           "id": "l08_0036",
-          "infinitive": "haber",
+          "infinitive": "difundir",
           "template": "¿Quién _______ esa noticia?",
           "answer": "habrá difundido",
           "sentenceEs": "¿Quién habrá difundido esa noticia?",
@@ -50834,7 +50834,7 @@
         },
         {
           "id": "l08_0037",
-          "infinitive": "haber",
+          "infinitive": "olvidar",
           "template": "Se _______ de la promesa.",
           "answer": "habrá olvidado",
           "sentenceEs": "Se habrá olvidado de la promesa.",
@@ -50844,7 +50844,7 @@
         },
         {
           "id": "l08_0038",
-          "infinitive": "haber",
+          "infinitive": "gastar",
           "template": "_______ todo su dinero de aquí a fin de mes.",
           "answer": "Habrá gastado",
           "sentenceEs": "Habrá gastado todo su dinero de aquí a fin de mes.",
@@ -50874,7 +50874,7 @@
         },
         {
           "id": "l08_0041",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "En un par de días todo _______.",
           "answer": "habrá terminado",
           "sentenceEs": "En un par de días todo habrá terminado.",
@@ -50884,7 +50884,7 @@
         },
         {
           "id": "l08_0042",
-          "infinitive": "haber",
+          "infinitive": "ver",
           "template": "Alguien _______ alguna cosa.",
           "answer": "habrá visto",
           "sentenceEs": "Alguien habrá visto alguna cosa.",
@@ -59688,7 +59688,7 @@
         },
         {
           "id": "l11_0003",
-          "infinitive": "haber",
+          "infinitive": "perdonar",
           "template": "¡¡No te nos acerques, hasta que te _______!! Algún día, te arrepentirás de lo que hiciste.",
           "answer": "hayamos perdonado",
           "sentenceEs": "¡¡No te nos acerques, hasta que te hayamos perdonado!! Algún día, te arrepentirás de lo que hiciste.",
@@ -59708,7 +59708,7 @@
         },
         {
           "id": "l11_0005",
-          "infinitive": "haber",
+          "infinitive": "venir",
           "template": "Qué pena que nadie _______ a la estación a recibirte.",
           "answer": "haya venido",
           "sentenceEs": "Qué pena que nadie haya venido a la estación a recibirte.",
@@ -59718,7 +59718,7 @@
         },
         {
           "id": "l11_0006",
-          "infinitive": "haber",
+          "infinitive": "nacer",
           "template": "No cuentes tus polluelos hasta que _______.",
           "answer": "hayan nacido",
           "sentenceEs": "No cuentes tus polluelos hasta que hayan nacido.",
@@ -59738,7 +59738,7 @@
         },
         {
           "id": "l11_0008",
-          "infinitive": "haber",
+          "infinitive": "firmar",
           "template": "Ojalá que Tom no _______ el contrato todavía.",
           "answer": "haya firmado",
           "sentenceEs": "Ojalá que Tom no haya firmado el contrato todavía.",
@@ -59748,7 +59748,7 @@
         },
         {
           "id": "l11_0009",
-          "infinitive": "haber",
+          "infinitive": "prescribir",
           "template": "¿Consumes opiáceos como morfina, Percocet, Vicodin y OxyContin, que no te _______?",
           "answer": "hayan prescrito",
           "sentenceEs": "¿Consumes opiáceos como morfina, Percocet, Vicodin y OxyContin, que no te hayan prescrito?",
@@ -59768,7 +59768,7 @@
         },
         {
           "id": "l11_0011",
-          "infinitive": "haber",
+          "infinitive": "destruir",
           "template": "Perdona que _______ tu barca.",
           "answer": "haya destruido",
           "sentenceEs": "Perdona que haya destruido tu barca.",
@@ -59778,7 +59778,7 @@
         },
         {
           "id": "l11_0012",
-          "infinitive": "haber",
+          "infinitive": "demostrar",
           "template": "El hecho de que estas afirmaciones _______ consistentemente no tener fundamentos no impide su repetición.",
           "answer": "hayan demostrado",
           "sentenceEs": "El hecho de que estas afirmaciones hayan demostrado consistentemente no tener fundamentos no impide su repetición.",
@@ -59798,7 +59798,7 @@
         },
         {
           "id": "l11_0014",
-          "infinitive": "haber",
+          "infinitive": "avanzar",
           "template": "Aunque la medicina _______ mucho estos últimos años, tener relaciones sexuales sin protección es un riesgo enorme.",
           "answer": "haya avanzado",
           "sentenceEs": "Aunque la medicina haya avanzado mucho estos últimos años, tener relaciones sexuales sin protección es un riesgo enorme.",
@@ -59808,7 +59808,7 @@
         },
         {
           "id": "l11_0015",
-          "infinitive": "haber",
+          "infinitive": "llegar",
           "template": "Ojalá todos _______ a salvo.",
           "answer": "hayan llegado",
           "sentenceEs": "Ojalá todos hayan llegado a salvo.",
@@ -59828,7 +59828,7 @@
         },
         {
           "id": "l11_0017",
-          "infinitive": "haberse",
+          "infinitive": "detenerse",
           "template": "No abras la puerta antes de que el tren _______.",
           "answer": "se haya detenido",
           "sentenceEs": "No abras la puerta antes de que el tren se haya detenido.",
@@ -59838,7 +59838,7 @@
         },
         {
           "id": "l11_0018",
-          "infinitive": "haber",
+          "infinitive": "pagar",
           "template": "Sólo los que _______ pueden entrar.",
           "answer": "hayan pagado",
           "sentenceEs": "Sólo los que hayan pagado pueden entrar.",
@@ -59858,7 +59858,7 @@
         },
         {
           "id": "l11_0020",
-          "infinitive": "haber",
+          "infinitive": "matar",
           "template": "Sólo como la carne de animales que yo _______ y faenado personalmente.",
           "answer": "haya matado",
           "sentenceEs": "Sólo como la carne de animales que yo haya matado y faenado personalmente.",
@@ -59878,7 +59878,7 @@
         },
         {
           "id": "l11_0022",
-          "infinitive": "haber",
+          "infinitive": "terminar",
           "template": "Cuando _______ mi almuerzo, me recostaré por una hora.",
           "answer": "haya terminado",
           "sentenceEs": "Cuando haya terminado mi almuerzo, me recostaré por una hora.",
@@ -59898,7 +59898,7 @@
         },
         {
           "id": "l11_0024",
-          "infinitive": "haber",
+          "infinitive": "decidir",
           "template": "Por favor, llámeme en cuanto _______ lo que quiere hacer.",
           "answer": "haya decidido",
           "sentenceEs": "Por favor, llámeme en cuanto haya decidido lo que quiere hacer.",
@@ -59918,7 +59918,7 @@
         },
         {
           "id": "l11_0026",
-          "infinitive": "haber",
+          "infinitive": "conocer",
           "template": "Tal vez la _______ en algún lugar.",
           "answer": "haya conocido",
           "sentenceEs": "Tal vez la haya conocido en algún lugar.",
@@ -59938,7 +59938,7 @@
         },
         {
           "id": "l11_0028",
-          "infinitive": "haber",
+          "infinitive": "llamar",
           "template": "Nadie que _______ a Cristóbal Colón \"Cris\" ha vivido para hacerlo una segunda vez.",
           "answer": "haya llamado",
           "sentenceEs": "Nadie que haya llamado a Cristóbal Colón \"Cris\" ha vivido para hacerlo una segunda vez.",
@@ -59958,7 +59958,7 @@
         },
         {
           "id": "l11_0030",
-          "infinitive": "haber",
+          "infinitive": "prescribir",
           "template": "¿Tomas actualmente algún medicamento que te _______ un psiquiatra?",
           "answer": "haya prescrito",
           "sentenceEs": "¿Tomas actualmente algún medicamento que te haya prescrito un psiquiatra?",
@@ -59978,7 +59978,7 @@
         },
         {
           "id": "l11_0032",
-          "infinitive": "haber",
+          "infinitive": "decir",
           "template": "Quienquiera que lo _______, lo dudo.",
           "answer": "haya dicho",
           "sentenceEs": "Quienquiera que lo haya dicho, lo dudo.",
@@ -59998,7 +59998,7 @@
         },
         {
           "id": "l11_0034",
-          "infinitive": "haberse",
+          "infinitive": "esforzarsese",
           "template": "Tal vez _______, pero no conseguí ningún resultado.",
           "answer": "me haya esforzado",
           "sentenceEs": "Tal vez me haya esforzado, pero no conseguí ningún resultado.",
@@ -60038,7 +60038,7 @@
         },
         {
           "id": "l11_0038",
-          "infinitive": "haber",
+          "infinitive": "venir",
           "template": "¡Qué lástima que usted no _______ anoche!",
           "answer": "haya venido",
           "sentenceEs": "¡Qué lástima que usted no haya venido anoche!",
@@ -60058,7 +60058,7 @@
         },
         {
           "id": "l11_0040",
-          "infinitive": "haber",
+          "infinitive": "escribir",
           "template": "Perdona que _______ tanto.",
           "answer": "haya escrito",
           "sentenceEs": "Perdona que haya escrito tanto.",
@@ -60078,7 +60078,7 @@
         },
         {
           "id": "l11_0042",
-          "infinitive": "haber",
+          "infinitive": "hacer",
           "template": "Cualquiera que _______ esta estupidez es un perfecto idiota.",
           "answer": "haya hecho",
           "sentenceEs": "Cualquiera que haya hecho esta estupidez es un perfecto idiota.",
@@ -60098,7 +60098,7 @@
         },
         {
           "id": "l11_0044",
-          "infinitive": "haber",
+          "infinitive": "decir",
           "template": "Solo porque Tom _______ que no tenía una llave no significa que sea verdad.",
           "answer": "haya dicho",
           "sentenceEs": "Solo porque Tom haya dicho que no tenía una llave no significa que sea verdad.",
@@ -60138,7 +60138,7 @@
         },
         {
           "id": "l11_0048",
-          "infinitive": "haber",
+          "infinitive": "perder",
           "template": "Quizá _______ el autobús que suele coger.",
           "answer": "haya perdido",
           "sentenceEs": "Quizá haya perdido el autobús que suele coger.",
@@ -60158,7 +60158,7 @@
         },
         {
           "id": "l11_0050",
-          "infinitive": "haber",
+          "infinitive": "gustar",
           "template": "Qué bueno que le _______.",
           "answer": "haya gustado",
           "sentenceEs": "Qué bueno que le haya gustado.",
@@ -60178,7 +60178,7 @@
         },
         {
           "id": "l11_0052",
-          "infinitive": "haberse",
+          "infinitive": "detenerse",
           "template": "No abráis la puerta antes de que el tren _______.",
           "answer": "se haya detenido",
           "sentenceEs": "No abráis la puerta antes de que el tren se haya detenido.",
@@ -60218,7 +60218,7 @@
         },
         {
           "id": "l11_0056",
-          "infinitive": "haber",
+          "infinitive": "venir",
           "template": "Extraño que no _______ el cartero todavía.",
           "answer": "haya venido",
           "sentenceEs": "Extraño que no haya venido el cartero todavía.",
@@ -60238,7 +60238,7 @@
         },
         {
           "id": "l11_0058",
-          "infinitive": "haber",
+          "infinitive": "morder",
           "template": "Has tenido suerte de que no te _______.",
           "answer": "haya mordido",
           "sentenceEs": "Has tenido suerte de que no te haya mordido.",
@@ -60278,7 +60278,7 @@
         },
         {
           "id": "l11_0062",
-          "infinitive": "haber",
+          "infinitive": "acabar",
           "template": "Por favor, espérese hasta que _______ de escribir esta carta.",
           "answer": "haya acabado",
           "sentenceEs": "Por favor, espérese hasta que haya acabado de escribir esta carta.",
@@ -60298,7 +60298,7 @@
         },
         {
           "id": "l11_0064",
-          "infinitive": "haber",
+          "infinitive": "estar",
           "template": "¿Conoces a alguien que _______ en el barco que se hundió?",
           "answer": "haya estado",
           "sentenceEs": "¿Conoces a alguien que haya estado en el barco que se hundió?",
@@ -60318,7 +60318,7 @@
         },
         {
           "id": "l11_0066",
-          "infinitive": "haber",
+          "infinitive": "sobrevivir",
           "template": "Que él _______ fue memorable.",
           "answer": "haya sobrevivido",
           "sentenceEs": "Que él haya sobrevivido fue memorable.",
@@ -60338,7 +60338,7 @@
         },
         {
           "id": "l11_0068",
-          "infinitive": "haber",
+          "infinitive": "jugar",
           "template": "Cualquiera que _______ al ajedrez un par de veces entiende cómo puede ser extremadamente fascinante.",
           "answer": "haya jugado",
           "sentenceEs": "Cualquiera que haya jugado al ajedrez un par de veces entiende cómo puede ser extremadamente fascinante.",
@@ -60358,7 +60358,7 @@
         },
         {
           "id": "l11_0070",
-          "infinitive": "haber",
+          "infinitive": "comprar",
           "template": "Ojalá que Tom _______ una linterna.",
           "answer": "haya comprado",
           "sentenceEs": "Ojalá que Tom haya comprado una linterna.",
