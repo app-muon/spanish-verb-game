@@ -36899,16 +36899,6 @@
           "number": "Sing"
         },
         {
-          "id": "l05_0567",
-          "infinitive": "decirse",
-          "template": "\"¿Qué debería hacer a continuación?\" -_______ a sí misma.",
-          "answer": "se dijo",
-          "sentenceEs": "\"¿Qué debería hacer a continuación?\" -se dijo a sí misma.",
-          "sentenceEn": "\"What should I do next?\" she said to herself.",
-          "person": "1",
-          "number": "Sing"
-        },
-        {
           "id": "l05_0568",
           "infinitive": "buscar",
           "template": "Nunca hubiera pensado que algún día _______ \"viagra\" en Wikipedia.",
@@ -37676,16 +37666,6 @@
           "sentenceEs": "Me gustaría saber cuánto dinero hay en mi cuenta.",
           "sentenceEn": "I would like to know how much money there is in my account.",
           "person": "3",
-          "number": "Sing"
-        },
-        {
-          "id": "l05_0645",
-          "infinitive": "pensarse",
-          "template": "Yo _______ dos veces.",
-          "answer": "me lo pensaría",
-          "sentenceEs": "Yo me lo pensaría dos veces.",
-          "sentenceEn": "I'd think twice about this.",
-          "person": "1",
           "number": "Sing"
         },
         {
@@ -40604,16 +40584,6 @@
           "sentenceEs": "He leído esta historia en un libro.",
           "sentenceEn": "I have read that story in a book.",
           "person": "1",
-          "number": "Sing"
-        },
-        {
-          "id": "l06_0207",
-          "infinitive": "pasarse",
-          "template": "¿_______ bien?",
-          "answer": "te lo has pasado",
-          "sentenceEs": "¿Te lo has pasado bien?",
-          "sentenceEn": "Did you have a good time?",
-          "person": "2",
           "number": "Sing"
         },
         {
@@ -50674,7 +50644,7 @@
         },
         {
           "id": "l08_0021",
-          "infinitive": "haber",
+          "infinitive": "leer",
           "template": "Mi abuelo _______ diez veces la Biblia si la lee otra vez.",
           "answer": "habrá leído",
           "sentenceEs": "Mi abuelo habrá leído diez veces la Biblia si la lee otra vez.",
@@ -50684,7 +50654,7 @@
         },
         {
           "id": "l08_0022",
-          "infinitive": "haber",
+          "infinitive": "leer",
           "template": "_______ \"Hamlet\" tres veces si lo leo otra vez.",
           "answer": "Habré leído",
           "sentenceEs": "Habré leído \"Hamlet\" tres veces si lo leo otra vez.",
@@ -50849,16 +50819,6 @@
           "answer": "Habrá gastado",
           "sentenceEs": "Habrá gastado todo su dinero de aquí a fin de mes.",
           "sentenceEn": "He will have spent all his money by the end of the month.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
-          "id": "l08_0039",
-          "infinitive": "olvidárse",
-          "template": "Alguien _______ ahí.",
-          "answer": "se lo habrá olvidado",
-          "sentenceEs": "Alguien se lo habrá olvidado ahí.",
-          "sentenceEn": "Someone must have left it there.",
           "person": "3",
           "number": "Sing"
         },
@@ -59668,7 +59628,7 @@
       "questions": [
         {
           "id": "l11_0001",
-          "infinitive": "haber",
+          "infinitive": "traer",
           "template": "Aunque me _______ flores, igual no lo perdonaré.",
           "answer": "haya traído",
           "sentenceEs": "Aunque me haya traído flores, igual no lo perdonaré.",
@@ -60258,7 +60218,7 @@
         },
         {
           "id": "l11_0060",
-          "infinitive": "haber",
+          "infinitive": "Oír",
           "template": "Probablemente _______ de él en algún lado.",
           "answer": "haya oído",
           "sentenceEs": "Probablemente haya oído de él en algún lado.",
