@@ -101,7 +101,14 @@ internal fun GamePromptCard(
         border = BorderStroke(1.dp, PromptBorder),
         shape = RoundedCornerShape(20.dp)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+        Column(
+            modifier = Modifier.padding(
+                start = 20.dp,
+                top = 18.dp,
+                end = 20.dp,
+                bottom = 8.dp
+            )
+        ) {
             Text(
                 text = tense,
                 style = MaterialTheme.typography.labelLarge,
