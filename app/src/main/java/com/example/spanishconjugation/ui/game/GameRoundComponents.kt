@@ -2,6 +2,7 @@ package com.example.spanishconjugation.ui.game
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Card
@@ -24,16 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.Placeholder
-import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.PromptBorder
 import com.example.spanishconjugation.ui.theme.PromptPanel
@@ -106,7 +102,7 @@ internal fun GamePromptCard(
                 start = 20.dp,
                 top = 18.dp,
                 end = 20.dp,
-                bottom = 8.dp
+                bottom = 6.dp
             )
         ) {
             Text(
@@ -139,60 +135,120 @@ internal fun GamePromptCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            val sentenceWithInlineAnswer = remember(template) {
-                buildInlineTemplateSentence(template)
+            val promptSegments = remember(template) {
+                buildPromptSegments(template)
             }
 
             TemplateSentence(
-                sentence = sentenceWithInlineAnswer,
+                segments = promptSegments,
                 answerContent = answerContent
             )
         }
     }
 }
 
-@Composable
-private fun TemplateSentence(
-    sentence: AnnotatedString,
-    answerContent: @Composable () -> Unit
-) {
-    Text(
-        modifier = Modifier.fillMaxWidth(),
-        text = sentence,
-        inlineContent = mapOf(
-            InlineTemplateAnswerIdKey to InlineTextContent(
-                placeholder = Placeholder(
-                    width = InlineAnswerPlaceholderWidth.em,
-                    height = InlineAnswerPlaceholderHeight.em,
-                    placeholderVerticalAlign = PlaceholderVerticalAlign.TextTop
-                )
-            ) {
-                answerContent()
-            }
-        ),
-        style = promptTextStyle().copy(
-            lineHeight = InlineSentenceLineHeight
-        ),
-        color = MaterialTheme.colorScheme.onSurface,
-        textAlign = TextAlign.Center
-    )
+private sealed interface PromptSegment {
+    data class Text(val value: String) : PromptSegment
+    data object Answer : PromptSegment
 }
 
-private const val InlineTemplateAnswerIdKey = "inlineAnswerSlot"
-
-internal fun buildInlineTemplateSentence(
-    template: String
-): AnnotatedString {
+private fun buildPromptSegments(template: String): List<PromptSegment> {
     val (templatePrefix, templateSuffix) = splitTemplateAroundBlank(template)
-    return androidx.compose.ui.text.buildAnnotatedString {
-        if (templatePrefix.isNotEmpty()) {
-            append(templatePrefix)
-            append(" ")
+    val segments = mutableListOf<PromptSegment>()
+    segments += tokenizeTemplatePart(
+        text = templatePrefix,
+        appendTrailingSpaceToLastToken = templatePrefix.isNotBlank()
+    ).map(PromptSegment::Text)
+    segments += PromptSegment.Answer
+    segments += tokenizeTemplatePart(
+        text = templateSuffix,
+        prependLeadingSpaceToFirstToken = templateSuffix.isNotBlank()
+    ).map(PromptSegment::Text)
+    return segments
+}
+
+private fun tokenizeTemplatePart(
+    text: String,
+    prependLeadingSpaceToFirstToken: Boolean = false,
+    appendTrailingSpaceToLastToken: Boolean = false
+): List<String> {
+    val words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (words.isEmpty()) return emptyList()
+    return words.mapIndexed { index, word ->
+        buildString {
+            if (index == 0 && prependLeadingSpaceToFirstToken) append(" ")
+            append(word)
+            val isLast = index == words.lastIndex
+            if (!isLast || appendTrailingSpaceToLastToken) append(" ")
         }
-        appendInlineContent(InlineTemplateAnswerIdKey, InlineTemplateBlankFallback)
-        if (templateSuffix.isNotEmpty()) {
-            append(" ")
-            append(templateSuffix)
+    }
+}
+
+@Composable
+private fun TemplateSentence(
+    segments: List<PromptSegment>,
+    answerContent: @Composable () -> Unit
+) {
+    Layout(
+        modifier = Modifier.fillMaxWidth(),
+        content = {
+            segments.forEach { segment ->
+                when (segment) {
+                    is PromptSegment.Text -> Text(
+                        text = segment.value,
+                        style = promptTextStyle().copy(lineHeight = InlineSentenceLineHeight),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    PromptSegment.Answer -> Box {
+                        answerContent()
+                    }
+                }
+            }
+        }
+    ) { measurables, constraints ->
+        if (measurables.isEmpty()) {
+            return@Layout layout(constraints.minWidth, 0) {}
+        }
+
+        val placeables = measurables.map { measurable ->
+            measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        }
+
+        data class Line(val items: MutableList<Pair<Int, androidx.compose.ui.layout.Placeable>>, var width: Int, var height: Int)
+
+        val maxWidth = constraints.maxWidth
+        val lines = mutableListOf<Line>()
+        var currentLine = Line(mutableListOf(), 0, 0)
+
+        placeables.forEachIndexed { index, placeable ->
+            val proposedWidth = currentLine.width + placeable.width
+            if (currentLine.items.isNotEmpty() && proposedWidth > maxWidth) {
+                lines += currentLine
+                currentLine = Line(mutableListOf(), 0, 0)
+            }
+            currentLine.items += index to placeable
+            currentLine.width += placeable.width
+            currentLine.height = maxOf(currentLine.height, placeable.height)
+        }
+        if (currentLine.items.isNotEmpty()) {
+            lines += currentLine
+        }
+
+        val totalHeight = lines.sumOf { it.height }
+        val layoutWidth = maxOf(constraints.minWidth, minOf(maxWidth, constraints.maxWidth))
+        val layoutHeight = maxOf(constraints.minHeight, minOf(totalHeight, constraints.maxHeight))
+
+        layout(layoutWidth, layoutHeight) {
+            var y = 0
+            lines.forEach { line ->
+                var x = ((layoutWidth - line.width) / 2).coerceAtLeast(0)
+                line.items.forEach { (_, placeable) ->
+                    val yOffset = (line.height - placeable.height) / 2
+                    placeable.placeRelative(x, y + yOffset)
+                    x += placeable.width
+                }
+                y += line.height
+            }
         }
     }
 }
