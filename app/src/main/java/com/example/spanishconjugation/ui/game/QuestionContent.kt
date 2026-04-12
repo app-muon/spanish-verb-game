@@ -32,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -66,15 +65,18 @@ fun QuestionContent(
 
     // Maintain TextFieldValue locally to preserve cursor position
     var textFieldValue by remember {
-        mutableStateOf(TextFieldValue(text = state.userInput, selection = TextRange(state.userInput.length)))
+        mutableStateOf(
+            TextFieldValue(
+                text = state.userInput, selection = TextRange(state.userInput.length)
+            )
+        )
     }
 
     // Sync from ViewModel when the text changes externally (e.g., cleared on wrong attempt)
     LaunchedEffect(state.userInput) {
         if (textFieldValue.text != state.userInput) {
             textFieldValue = TextFieldValue(
-                text = state.userInput,
-                selection = TextRange(state.userInput.length)
+                text = state.userInput, selection = TextRange(state.userInput.length)
             )
         }
     }
@@ -83,8 +85,7 @@ fun QuestionContent(
         if (state.feedback == FeedbackState.WRONG_FIRST) {
             shakeOffset.snapTo(0f)
             shakeOffset.animateTo(
-                targetValue = 0f,
-                animationSpec = keyframes {
+                targetValue = 0f, animationSpec = keyframes {
                     durationMillis = 550
                     24f at 40
                     -24f at 90
@@ -95,8 +96,7 @@ fun QuestionContent(
                     8f at 390
                     -8f at 470
                     0f at 550
-                }
-            )
+                })
         }
     }
 
@@ -111,20 +111,18 @@ fun QuestionContent(
         targetValue = when (state.feedback) {
             FeedbackState.CORRECT_FIRST -> CorrectGreen.copy(alpha = 0.15f)
             FeedbackState.CORRECT_SECOND -> PartialYellow.copy(alpha = 0.15f)
-            FeedbackState.WRONG_FIRST,
-            FeedbackState.WRONG_SECOND -> WrongRed.copy(alpha = 0.15f)
+            FeedbackState.WRONG_FIRST, FeedbackState.WRONG_SECOND -> WrongRed.copy(alpha = 0.15f)
+
             else -> MaterialTheme.colorScheme.surface
-        },
-        label = "feedbackBg"
+        }, label = "feedbackBg"
     )
 
     val inputBorderColor by animateColorAsState(
         targetValue = when (state.feedback) {
-            FeedbackState.WRONG_FIRST,
-            FeedbackState.WRONG_SECOND -> WrongRed
+            FeedbackState.WRONG_FIRST, FeedbackState.WRONG_SECOND -> WrongRed
+
             else -> InputBorder
-        },
-        label = "inputBorderColor"
+        }, label = "inputBorderColor"
     )
 
     val isInputEnabled = state.feedback == FeedbackState.NONE
@@ -146,21 +144,17 @@ fun QuestionContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (showExitDialog) {
-            ExitConfirmationDialog(
-                onConfirm = {
-                    showExitDialog = false
-                    onExit()
-                },
-                onDismiss = { showExitDialog = false }
-            )
+            ExitConfirmationDialog(onConfirm = {
+                showExitDialog = false
+                onExit()
+            }, onDismiss = { showExitDialog = false })
         }
 
         GameRoundHeader(
             questionIndex = state.questionIndex,
             totalQuestions = state.totalQuestions,
             score = state.score,
-            onHomeClick = { showExitDialog = true }
-        )
+            onHomeClick = { showExitDialog = true })
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -173,8 +167,7 @@ fun QuestionContent(
             Box(
                 modifier = Modifier.offset {
                     androidx.compose.ui.unit.IntOffset(shakeOffset.value.toInt(), 0)
-                }
-            ) {
+                }) {
                 EditableInlineAnswerBox(
                     value = textFieldValue,
                     onValueChange = { newValue ->
@@ -187,49 +180,48 @@ fun QuestionContent(
                     focusRequester = focusRequester,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(
-                        onDone = { submitCurrentAnswer() }
-                    ),
+                        onDone = { submitCurrentAnswer() }),
                     modifier = Modifier.semantics {
                         contentDescription = "Type your conjugated verb answer"
-                    }
-                )
+                    })
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         val accentChars = listOf("\u00e1", "\u00e9", "\u00ed", "\u00f3", "\u00fa", "\u00f1")
-        val accentLabels = listOf("a with accent", "e with accent", "i with accent", "o with accent", "u with accent", "n with tilde")
+        val accentLabels = listOf(
+            "a with accent",
+            "e with accent",
+            "i with accent",
+            "o with accent",
+            "u with accent",
+            "n with tilde"
+        )
 
         Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 accentChars.forEachIndexed { index, char ->
-                    OutlinedButton(
-                        onClick = {
-                            val cursorPos = textFieldValue.selection.start
-                            val before = textFieldValue.text.substring(0, cursorPos)
-                            val after = textFieldValue.text.substring(cursorPos)
-                            val newText = before + char + after
-                            val newCursor = cursorPos + char.length
-                            textFieldValue = TextFieldValue(
-                                text = newText,
-                                selection = TextRange(newCursor)
-                            )
-                            onInputChange(newText)
-                        },
-                        enabled = isInputEnabled,
-                        modifier = Modifier
-                            .weight(1f)
-                            .semantics {
-                                contentDescription = "Insert ${accentLabels[index]}"
-                            }
-                    ) {
+                    OutlinedButton(onClick = {
+                        val cursorPos = textFieldValue.selection.start
+                        val before = textFieldValue.text.substring(0, cursorPos)
+                        val after = textFieldValue.text.substring(cursorPos)
+                        val newText = before + char + after
+                        val newCursor = cursorPos + char.length
+                        textFieldValue = TextFieldValue(
+                            text = newText, selection = TextRange(newCursor)
+                        )
+                        onInputChange(newText)
+                    }, enabled = isInputEnabled, modifier = Modifier
+                        .weight(1f)
+                        .semantics {
+                            contentDescription = "Insert ${accentLabels[index]}"
+                        }) {
                         Text(char, style = MaterialTheme.typography.titleMedium)
                     }
                 }
