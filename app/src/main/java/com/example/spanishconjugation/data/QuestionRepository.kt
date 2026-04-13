@@ -69,7 +69,6 @@ open class QuestionRepository {
     }
 
     open fun getLevel(levelNum: Int): Level {
-        ensureLoaded()
         if (levelNum == RANDOM_STANDARD_LEVEL) {
             return Level(
                 level = RANDOM_STANDARD_LEVEL,
@@ -88,7 +87,15 @@ open class QuestionRepository {
                 questions = emptyList()
             )
         }
+        ensureLoaded()
         return cachedData!!.levels.first { it.level == levelNum }
+    }
+
+    open fun getLevelOrNull(levelNum: Int): Level? {
+        if (levelNum == RANDOM_STANDARD_LEVEL || levelNum == RANDOM_LEVEL) {
+            return getLevel(levelNum)
+        }
+        return runCatching { getLevel(levelNum) }.getOrNull()
     }
 
     open fun getQuestionsForAttempt(levelNum: Int, unlockedLevels: List<Int> = emptyList()): List<Question> {

@@ -89,6 +89,7 @@ internal fun GamePromptCard(
     subjectPrompt: String,
     template: String,
     modifier: Modifier = Modifier,
+    trailingContent: (@Composable () -> Unit)? = null,
     answerContent: @Composable () -> Unit
 ) {
     Card(
@@ -141,7 +142,8 @@ internal fun GamePromptCard(
 
             TemplateSentence(
                 segments = promptSegments,
-                answerContent = answerContent
+                answerContent = answerContent,
+                trailingContent = trailingContent
             )
         }
     }
@@ -187,7 +189,8 @@ private fun tokenizeTemplatePart(
 @Composable
 private fun TemplateSentence(
     segments: List<PromptSegment>,
-    answerContent: @Composable () -> Unit
+    answerContent: @Composable () -> Unit,
+    trailingContent: (@Composable () -> Unit)? = null
 ) {
     Layout(
         modifier = Modifier.fillMaxWidth(),
@@ -202,6 +205,11 @@ private fun TemplateSentence(
                     PromptSegment.Answer -> Box {
                         answerContent()
                     }
+                }
+            }
+            if (trailingContent != null) {
+                Box {
+                    trailingContent()
                 }
             }
         }

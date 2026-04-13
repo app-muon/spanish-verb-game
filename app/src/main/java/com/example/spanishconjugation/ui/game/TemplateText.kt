@@ -1,7 +1,5 @@
 package com.example.spanishconjugation.ui.game
 
-internal const val InlineTemplateBlankFallback = "_______"
-
 private val TemplateBlankRegex = "_+".toRegex()
 
 internal fun splitTemplateAroundBlank(template: String): Pair<String, String> {

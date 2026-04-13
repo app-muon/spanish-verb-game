@@ -213,8 +213,12 @@ class DailyQuestRepository(
             DailyQuestType.COMPLETE_SPECIFIC_LEVEL -> {
                 val levelId = quest.targetLevelId
                 if (levelId != null) {
-                    val level = questionRepository.getLevel(levelId)
-                    "Complete Level $levelId: ${level.name} today"
+                    val level = questionRepository.getLevelOrNull(levelId)
+                    if (level != null) {
+                        "Complete Level $levelId: ${level.name} today"
+                    } else {
+                        "Complete a level today"
+                    }
                 } else {
                     "Complete a level today"
                 }
