@@ -52151,16 +52151,6 @@
           "number": "Plur"
         },
         {
-          "id": "l09_0130",
-          "infinitive": "heredar",
-          "template": "Ningún turco de turbante, ningún veneciano o malayo a sueldo le _______ con más aspecto de malicia.",
-          "answer": "habría herido",
-          "sentenceEs": "Ningún turco de turbante, ningún veneciano o malayo a sueldo le habría herido con más aspecto de malicia.",
-          "sentenceEn": "No turbaned Turk, no hired Venetian or Malay could have struck him with more seeming malice.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l09_0131",
           "infinitive": "traer",
           "template": "Si lo hubierais recordado, _______ el regalo a tiempo.",
@@ -54275,7 +54265,7 @@
           "answer": "sepa",
           "sentenceEs": "Cuando no sepa qué hacer, pregúntele al anfitrión.",
           "sentenceEn": "When you don't know what to do, ask the host.",
-          "person": "2",
+          "person": "3",
           "number": "Sing"
         },
         {
