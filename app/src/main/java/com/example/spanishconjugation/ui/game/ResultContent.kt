@@ -207,6 +207,7 @@ fun ResultContent(
 
         GamePromptCard(
             tense = state.tense,
+            questionId = state.questionId,
             infinitive = state.infinitive,
             subjectPrompt = state.subjectPrompt,
             template = state.template,
@@ -286,7 +287,7 @@ fun ResultContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Button(
             onClick = onNext,

@@ -160,6 +160,7 @@ fun QuestionContent(
 
         GamePromptCard(
             tense = state.tense,
+            questionId = state.questionId,
             infinitive = state.infinitive,
             subjectPrompt = state.subjectPrompt,
             template = state.template

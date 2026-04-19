@@ -64,6 +64,7 @@ sealed class GameUiState {
 
     data class Questioning(
         val questionIndex: Int,
+        val questionId: String,
         val totalQuestions: Int,
         val tense: String,
         val template: String,
@@ -77,6 +78,7 @@ sealed class GameUiState {
 
     data class ShowingResult(
         val questionIndex: Int,
+        val questionId: String,
         val totalQuestions: Int,
         val tense: String,
         val template: String,
@@ -242,6 +244,7 @@ class GameViewModel(
                         val q = questions[session.questionIndex]
                         _uiState.value = GameUiState.Questioning(
                             questionIndex = session.questionIndex + 1,
+                            questionId = q.id,
                             totalQuestions = questions.size,
                             tense = tenseFor(q),
                             template = q.template,
@@ -261,6 +264,7 @@ class GameViewModel(
                         val q = questions[session.questionIndex]
                         _uiState.value = GameUiState.ShowingResult(
                             questionIndex = session.questionIndex + 1,
+                            questionId = q.id,
                             totalQuestions = questions.size,
                             tense = tenseFor(q),
                             template = q.template,
@@ -406,6 +410,7 @@ class GameViewModel(
         persistSession(session.copy(phase = GamePhase.RESULT))
         _uiState.value = GameUiState.ShowingResult(
             questionIndex = session.questionIndex + 1,
+            questionId = q.id,
             totalQuestions = questions.size,
             tense = tenseFor(q),
             template = q.template,
@@ -449,6 +454,7 @@ class GameViewModel(
         val q = questions[session.questionIndex]
         _uiState.value = GameUiState.Questioning(
             questionIndex = session.questionIndex + 1,
+            questionId = q.id,
             totalQuestions = questions.size,
             tense = tenseFor(q),
             template = q.template,

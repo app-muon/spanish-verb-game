@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.spanishconjugation.ui.theme.ActionTeal
 import com.example.spanishconjugation.ui.theme.PromptBorder
 import com.example.spanishconjugation.ui.theme.PromptPanel
@@ -85,6 +86,7 @@ internal fun GameRoundHeader(
 @Composable
 internal fun GamePromptCard(
     tense: String,
+    questionId: String,
     infinitive: String,
     subjectPrompt: String,
     template: String,
@@ -101,19 +103,31 @@ internal fun GamePromptCard(
         Column(
             modifier = Modifier.padding(
                 start = 20.dp,
-                top = 18.dp,
+                top = 10.dp,
                 end = 20.dp,
                 bottom = 6.dp
             )
         ) {
-            Text(
-                text = tense,
-                style = MaterialTheme.typography.labelLarge,
-                color = PromptBorder,
-                modifier = Modifier.fillMaxWidth()
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                Text(
+                    text = tense,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = PromptBorder,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = questionId,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                    color = PromptBorder.copy(alpha = 0.7f),
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(2.dp))
 
             Text(
                 text = infinitive,
