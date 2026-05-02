@@ -34565,7 +34565,7 @@
           "answer": "me iría",
           "sentenceEs": "Si yo fuera tú, me iría a mi casa y descansaría bastante.",
           "sentenceEn": "If I were you, I would go home and rest well.",
-          "person": "2",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -37825,7 +37825,7 @@
           "answer": "Sería",
           "sentenceEs": "\"No me he estado sintiendo muy bien últimamente.\" \"Sería mejor que fueras a un médico.\"",
           "sentenceEn": "\"I haven't been feeling too good lately.\" \"It would be better if you went to a doctor.\"",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -43857,16 +43857,6 @@
           "number": "Sing"
         },
         {
-          "id": "l06_0538",
-          "infinitive": "irse",
-          "template": "¿_______ la olla?",
-          "answer": "se te ha ido",
-          "sentenceEs": "¿Se te ha ido la olla?",
-          "sentenceEn": "Have you gone nuts?",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l06_0539",
           "infinitive": "ver",
           "template": "Nunca _______ una nevera roja.",
@@ -46701,8 +46691,8 @@
           "answer": "había visto",
           "sentenceEs": "No le había visto nunca antes.",
           "sentenceEn": "I had never seen him before.",
-          "person": "3",
-          "number": "Plur"
+          "person": "1",
+          "number": "Sing"
         },
         {
           "id": "l07_0095",
@@ -50101,7 +50091,7 @@
           "answer": "había nacido",
           "sentenceEs": "No, no me acuerdo. No había nacido aún.",
           "sentenceEn": "No, I don't remember. I wasn't born yet.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51692,12 +51682,12 @@
         },
         {
           "id": "l09_0084",
-          "infinitive": "preocupar",
-          "template": "No me _______ por eso.",
-          "answer": "habría preocupado",
+          "infinitive": "preocuparse",
+          "template": "No _______ por eso.",
+          "answer": "me habría preocupado",
           "sentenceEs": "No me habría preocupado por eso.",
           "sentenceEn": "I wouldn't have worried about that.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52907,7 +52897,7 @@
           "answer": "habría hecho",
           "sentenceEs": "En tu posición, probablemente habría hecho lo mismo.",
           "sentenceEn": "In your position, I'd probably have done the same thing.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -54359,16 +54349,6 @@
           "number": "Sing"
         },
         {
-          "id": "l10_0117",
-          "infinitive": "morirse",
-          "template": "¡No _______, por favor!",
-          "answer": "te mueras",
-          "sentenceEs": "¡No te mueras, por favor!",
-          "sentenceEn": "Please don't die!",
-          "person": "2",
-          "number": "Sing"
-        },
-        {
           "id": "l10_0118",
           "infinitive": "venir",
           "template": "¡Deje que los niños _______!",
@@ -55407,16 +55387,6 @@
           "sentenceEn": "Don't think that by insulting me you'll solve the fishermen's problems!",
           "person": "2",
           "number": "Sing"
-        },
-        {
-          "id": "l10_0222",
-          "infinitive": "hablar",
-          "template": "No _______ todos al mismo tiempo.",
-          "answer": "hablen",
-          "sentenceEs": "No hablen todos al mismo tiempo.",
-          "sentenceEn": "Don't all speak at the same time.",
-          "person": "3",
-          "number": "Plur"
         },
         {
           "id": "l10_0223",
@@ -58449,16 +58419,6 @@
           "number": "Sing"
         },
         {
-          "id": "l10_0526",
-          "infinitive": "cubrir",
-          "template": "_______ los macarrones con agua.",
-          "answer": "Cubra",
-          "sentenceEs": "Cubra los macarrones con agua.",
-          "sentenceEn": "Cover the macaroni fully with water.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l10_0527",
           "infinitive": "poder",
           "template": "Bien, quizá _______ ayudarte. ¿De qué se trata?",
@@ -59039,16 +58999,6 @@
           "number": "Sing"
         },
         {
-          "id": "l10_0585",
-          "infinitive": "ir",
-          "template": "_______ a buscar un médico inmediatamente, por favor.",
-          "answer": "Vaya",
-          "sentenceEs": "Vaya a buscar un médico inmediatamente, por favor.",
-          "sentenceEn": "Send for a doctor immediately, please.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l10_0586",
           "infinitive": "borrar",
           "template": "Por favor, _______ este archivo.",
@@ -59405,7 +59355,7 @@
           "answer": "esté",
           "sentenceEs": "Sólo porque esté solo no quiere decir que sea solitario.",
           "sentenceEn": "Just because I'm alone doesn't mean I'm lonely.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -59545,7 +59495,7 @@
           "answer": "pueda",
           "sentenceEs": "Tan pronto como pueda costearme comprar una casa, lo haré.",
           "sentenceEn": "As soon as I can afford to buy a house, I will.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -59628,7 +59578,7 @@
         },
         {
           "id": "l11_0002",
-          "infinitive": "haberse",
+          "infinitive": "irse",
           "template": "No estés molesto cuando _______.",
           "answer": "se hayan ido",
           "sentenceEs": "No estés molesto cuando se hayan ido.",
@@ -59833,7 +59783,7 @@
           "answer": "haya terminado",
           "sentenceEs": "Cuando haya terminado mi almuerzo, me recostaré por una hora.",
           "sentenceEn": "When I have finished my lunch, I will lie down for an hour.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -59968,12 +59918,12 @@
         },
         {
           "id": "l11_0036",
-          "infinitive": "haberse",
+          "infinitive": "irse",
           "template": "Y cuando _______, no le digas que estoy muerto.",
           "answer": "me haya ido",
           "sentenceEs": "Y cuando me haya ido, no le digas que estoy muerto.",
           "sentenceEn": "And when I'm gone, don't tell him I'm dead.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -60013,7 +59963,7 @@
           "answer": "haya escrito",
           "sentenceEs": "Perdona que haya escrito tanto.",
           "sentenceEn": "Sorry for writing so much.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -60068,7 +60018,7 @@
         },
         {
           "id": "l11_0046",
-          "infinitive": "haberse",
+          "infinitive": "irse",
           "template": "Qué lástima que Andrea _______  tan pronto.",
           "answer": "se haya ido",
           "sentenceEs": "Qué lástima que Andrea se haya ido tan pronto.",
@@ -60148,7 +60098,7 @@
         },
         {
           "id": "l11_0054",
-          "infinitive": "haberse",
+          "infinitive": "irse",
           "template": "Una vez que _______, nunca lo recuperarás.",
           "answer": "se haya ido",
           "sentenceEs": "Una vez que se haya ido, nunca lo recuperarás.",
@@ -63312,6 +63262,45 @@
           "sentenceEs": "Sal y mira el cielo azul.",
           "sentenceEn": "Go out and look at the blue sky.",
           "person": "2",
+          "number": "Sing"
+        },
+                {
+          "id": "l12_0291",
+          "infinitive": "morirse",
+          "template": "¡No _______, por favor!",
+          "answer": "te mueras",
+          "sentenceEs": "¡No te mueras, por favor!",
+          "sentenceEn": "Please don't die!",
+          "person": "2",
+          "number": "Sing"
+        },
+{
+          "id": "l12_0292",
+          "infinitive": "hablar",
+          "template": "No _______ todos al mismo tiempo.",
+          "answer": "hablen",
+          "sentenceEs": "No hablen todos al mismo tiempo.",
+          "sentenceEn": "Don't all speak at the same time.",
+          "person": "3",
+          "number": "Plur"
+        },
+           {
+          "id": "l12_0293",
+          "infinitive": "ir",
+          "template": "_______ a buscar un médico inmediatamente, por favor.",
+          "answer": "Vaya",
+          "sentenceEs": "Vaya a buscar un médico inmediatamente, por favor.",
+          "sentenceEn": "Send for a doctor immediately, please.",
+          "person": "3",
+          "number": "Sing"
+        },        {
+          "id": "l12_0294",
+          "infinitive": "cubrir",
+          "template": "_______ los macarrones con agua.",
+          "answer": "Cubra",
+          "sentenceEs": "Cubra los macarrones con agua.",
+          "sentenceEn": "Cover the macaroni fully with water.",
+          "person": "3",
           "number": "Sing"
         }
       ]
