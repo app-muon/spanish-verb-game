@@ -67,17 +67,17 @@ Each question presents:
 - "Next" button to advance (or auto-advance after 4s)
 
 ### End-of-Level Screen
-- Score displayed: e.g., "28 / 30"
+- Score displayed: e.g., "18 / 20"
 - Any incorrect responses are listed with the correct answer.
-- **Pass (≥ 28/30):** Celebration animation, "Level Complete!" message, next level unlocked notification, "Continue" button
-- **Fail (< 28/30):** Encouraging message, score shown, "Try Again" button
+- **Pass (≥ 18/20):** Celebration animation, "Level Complete!" message, next level unlocked notification, "Continue" button
+- **Fail (< 18/20):** Encouraging message, score shown, "Try Again" button
 - Option to return to Home
 
 ---
 
 ## Scoring & Progression
 
-- Pass threshold: **28 out of 30 correct** (either attempt counts as correct)
+- Pass threshold: **18 out of 20 correct** (either attempt counts as correct)
 - Passing a level permanently unlocks the next level
 - The user's best score for each level is saved locally
 - No time pressure — the game is accuracy-focused
@@ -116,7 +116,7 @@ data class LevelProgress(
     val level: Int,
     val unlocked: Boolean,
     val completed: Boolean,
-    val bestScore: Int               // out of 30
+    val bestScore: Int               // out of 20
 )
 ```
 
@@ -124,7 +124,7 @@ data class LevelProgress(
 
 ## Question Bank
 
-30 questions are drawn randomly from the bank for each level attempt. The bank contains between 100–500 questions per level.
+20 questions are drawn randomly from the bank for each level attempt. The bank contains between 100–500 questions per level.
 
 ### Coverage Requirements Per Level
 

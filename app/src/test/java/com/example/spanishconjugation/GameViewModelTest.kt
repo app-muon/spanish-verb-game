@@ -403,7 +403,7 @@ class GameViewModelTest {
 
     @Test
     fun replayPassedLevel_doesNotReportNextLevelUnlockedWhenItWasAlreadyUnlocked() = runTest {
-        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = true, bestScore = 30)
+        fakeDao.levels[1] = LevelProgress(1, unlocked = true, completed = true, bestScore = 20)
         fakeDao.levels[2] = LevelProgress(2, unlocked = true, completed = false, bestScore = 0)
 
         val vm = createViewModel()

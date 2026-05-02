@@ -5,10 +5,10 @@ Android app for practicing Spanish verb conjugation through progressively unlock
 ## What It Does
 
 - Presents 13 standard playable levels covering Spanish tenses and moods from present indicative through subjunctive and imperative forms.
-- Adds a `Random` mode at the top of the home screen that pulls 30 questions from currently unlocked levels.
-- Draws 30 questions per attempt.
+- Adds a `Random` mode at the top of the home screen that pulls 20 questions from currently unlocked levels.
+- Draws 20 questions per attempt.
 - Gives the player two attempts per question.
-- Tracks score during a run and requires `28/30` to pass a standard level.
+- Tracks score during a run and requires ``18/20` to pass a standard level.
 - Unlocks the next standard level when the current one is passed.
 - Saves unlock state, completion state, and best score locally with Room.
 - Shows the tense, infinitive, person prompt, and sentence with a missing verb on the question screen.
@@ -57,8 +57,8 @@ app/
 1. The home screen shows all standard levels and their lock/completion state.
 2. A `Random` card appears first and builds a mixed test from unlocked levels.
 3. Selecting an unlocked level opens a short intro with the tense name and grammar note.
-4. Each run uses 30 shuffled questions.
-5. In standard levels, all 30 questions come from that level. In `Random`, they are drawn from unlocked levels.
+4. Each run uses 20 shuffled questions.
+5. In standard levels, all 20 questions come from that level. In `Random`, they are drawn from unlocked levels.
 6. Each question shows the tense, infinitive, person prompt, and sentence with a missing verb.
 7. Correct answers on either attempt count toward the score.
 8. After each question, the app shows the completed Spanish sentence, the English translation, and optional TTS playback.
