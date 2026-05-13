@@ -19960,7 +19960,7 @@
           "sentenceEs": "Los pájaros estaban cantando en el cielo.",
           "sentenceEn": "The birds were singing in the sky.",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l03_0473",
@@ -47346,12 +47346,12 @@
         },
         {
           "id": "l07_0161",
-          "infinitive": "meter",
-          "template": "Apenas me _______ en el baño, cuando sonó el teléfono.",
+          "infinitive": "meterse",
+          "template": "Apenas _______ en el baño, cuando sonó el teléfono.",
           "answer": "había metido",
           "sentenceEs": "Apenas me había metido en el baño, cuando sonó el teléfono.",
           "sentenceEn": "I had hardly gotten into the bath when the phone rang.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51207,7 +51207,7 @@
           "answer": "habría venido",
           "sentenceEs": "Si me hubieras llamado, habría venido para ayudarte.",
           "sentenceEn": "If you had called me, I would have come to help you.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51227,7 +51227,7 @@
           "answer": "habría contratado",
           "sentenceEs": "Si hubiese sido honesto, lo habría contratado.",
           "sentenceEn": "If he had been honest, I would have employed him.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51467,7 +51467,7 @@
           "answer": "habría comprado",
           "sentenceEs": "Si hubiera tenido suficiente dinero, habría comprado el bolso.",
           "sentenceEn": "If I had had enough money, I would have bought the bag.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51644,10 +51644,10 @@
           "id": "l09_0080",
           "infinitive": "fracasar",
           "template": "Si no hubiese sido por tu ayuda, _______.",
-          "answer": "fracasado",
+          "answer": "habría fracasado",
           "sentenceEs": "Si no hubiese sido por tu ayuda, habría fracasado.",
           "sentenceEn": "If it hadn't been for your help, I would've failed.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52127,7 +52127,7 @@
           "answer": "habría escrito",
           "sentenceEs": "Si hubiera tenido más tiempo, habría escrito una carta más larga.",
           "sentenceEn": "If I'd had more time, I would've written a longer letter.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52217,7 +52217,7 @@
           "answer": "habría escrito",
           "sentenceEs": "Si hubiera sabido la dirección de ella, le habría escrito una carta.",
           "sentenceEn": "If I had known her address, I would have written her a letter.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52357,7 +52357,7 @@
           "answer": "habría dicho",
           "sentenceEs": "Si lo hubiera sabido te lo habría dicho.",
           "sentenceEn": "Had I known about it, I would have told you.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52657,7 +52657,7 @@
           "answer": "habría dado",
           "sentenceEs": "Si Tom me hubiese pedido algo de dinero se lo habría dado.",
           "sentenceEn": "If Tom had asked me for some money, I'd have given it to him.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -53127,7 +53127,7 @@
           "answer": "habría perdonado",
           "sentenceEs": "Si me hubiera dicho la verdad, lo habría perdonado.",
           "sentenceEn": "If he had told me the truth, I would have forgiven him.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -53177,7 +53177,7 @@
           "answer": "habría comprado",
           "sentenceEs": "Si hubiera tenido un poco más de dinero, lo habría comprado.",
           "sentenceEn": "If I had had a little more money, I would have bought it.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         }
       ]
@@ -55295,7 +55295,7 @@
           "answer": "me jubile",
           "sentenceEs": "Cuando me jubile, dedicaré todo mi tiempo a Tatoeba.",
           "sentenceEn": "Once I retire, I will dedicate my whole time to Tatoeba.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -63749,7 +63749,7 @@
           "sentenceEs": "Si fuera tú, trataría de tener éxito.",
           "sentenceEn": "If I were you, I would try to be successful.",
           "person": "3",
-          "number": "Plur"
+          "number": "Sing"
         },
         {
           "id": "l13_0045",
@@ -63845,8 +63845,8 @@
           "id": "l13_0054",
           "infinitive": "ser",
           "template": "Si _______ más joven, iría al extranjero para estudiar.",
-          "answer": "fuese",
-          "sentenceEs": "Si fuese más joven, iría al extranjero para estudiar.",
+          "answer": "fuera",
+          "sentenceEs": "Si fuera más joven, iría al extranjero para estudiar.",
           "sentenceEn": "If I were younger, I would go abroad to study.",
           "person": "3",
           "number": "Sing"
@@ -64349,7 +64349,7 @@
           "sentenceEs": "El dentista quisiera que no comieras ninguna golosina.",
           "sentenceEn": "The dentist would like you not to eat any sweets.",
           "person": "3",
-          "number": "Plur"
+          "number": "Sing"
         },
         {
           "id": "l13_0105",
@@ -66735,8 +66735,8 @@
           "id": "l13_0343",
           "infinitive": "alcanzar",
           "template": "Si me _______ el dinero, compraría esto.",
-          "answer": "alcanzase",
-          "sentenceEs": "Si me alcanzase el dinero, compraría esto.",
+          "answer": "alcanzara",
+          "sentenceEs": "Si me alcanzar el dinero, compraría esto.",
           "sentenceEn": "If I had enough money, I'd buy this.",
           "person": "3",
           "number": "Sing"
