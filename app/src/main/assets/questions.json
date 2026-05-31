@@ -9225,16 +9225,6 @@
           "number": "Plur"
         },
         {
-          "id": "l02_0201",
-          "infinitive": "apañarse",
-          "template": "_______ para llegar a tiempo.",
-          "answer": "me las apañé",
-          "sentenceEs": "Me las apañé para llegar a tiempo.",
-          "sentenceEn": "I managed to get there on time.",
-          "person": "1",
-          "number": "Sing"
-        },
-        {
           "id": "l02_0202",
           "infinitive": "haber",
           "template": "_______ diez accidentes en diez días.",
@@ -20049,7 +20039,7 @@
           "answer": "era",
           "sentenceEs": "Cuando era un adolescente tenía mucho pelo en la cabeza y nada en el pecho. Ahora es justo lo contrario.",
           "sentenceEn": "When I was a teenager I had lots of hair on my head and none on my chest. Now it's just the opposite.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -32215,7 +32205,7 @@
           "answer": "podría",
           "sentenceEs": "¿Podría decirme qué camino debo seguir?",
           "sentenceEn": "Could you tell me which way I should go?",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -33755,7 +33745,7 @@
           "answer": "podría",
           "sentenceEs": "Gracias, ¿podría tomar un poco más?",
           "sentenceEn": "Thank you, could I have a little more?",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -40148,9 +40138,9 @@
         },
         {
           "id": "l06_0163",
-          "infinitive": "leer",
-          "template": "Me _______ los dos libros.",
-          "answer": "he leído",
+          "infinitive": "leerse",
+          "template": "_______ los dos libros.",
+          "answer": "Me he leído",
           "sentenceEs": "Me he leído los dos libros.",
           "sentenceEn": "I've read both of these books.",
           "person": "1",
@@ -47185,16 +47175,6 @@
           "number": "Sing"
         },
         {
-          "id": "l07_0145",
-          "infinitive": "acabarse",
-          "template": "¿Pensabas que _______ las lágrimas?",
-          "answer": "se nos habían acabado",
-          "sentenceEs": "¿Pensabas que se nos habían acabado las lágrimas?",
-          "sentenceEn": "Did you think we'd run out of tears?",
-          "person": "3",
-          "number": "Plur"
-        },
-        {
           "id": "l07_0146",
           "infinitive": "olvidar",
           "template": "Ya _______ las llaves antes.",
@@ -48491,7 +48471,7 @@
           "answer": "había dado",
           "sentenceEs": "No me había dado cuenta hasta que lo dijiste.",
           "sentenceEn": "I hadn't noticed until you said.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49191,7 +49171,7 @@
           "answer": "había visto",
           "sentenceEs": "Como ya lo había visto antes, lo reconocí inmediatamente.",
           "sentenceEn": "Having seen him before, I recognized him immediately.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49681,7 +49661,7 @@
           "answer": "había dado",
           "sentenceEs": "Perdón, no me había dado cuenta.",
           "sentenceEn": "I'm sorry. I hadn't realized.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49811,7 +49791,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca había visto una cosa así.",
           "sentenceEn": "Never had I seen such a thing.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49961,7 +49941,7 @@
           "answer": "había visto",
           "sentenceEs": "Nunca lo había visto antes.",
           "sentenceEn": "I had never seen him before.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50406,9 +50386,9 @@
         },
         {
           "id": "l07_0468",
-          "infinitive": "olvidar",
-          "template": "Se me _______ totalmente.",
-          "answer": "había olvidado",
+          "infinitive": "olvidarse",
+          "template": "Se _______ totalmente.",
+          "answer": "me había olvidado",
           "sentenceEs": "Se me había olvidado totalmente.",
           "sentenceEn": "I had completely forgotten.",
           "person": "3",
@@ -50421,7 +50401,7 @@
           "answer": "me había convertido",
           "sentenceEs": "Bebí de la botella y antes de darme cuenta me había convertido en un conejo.",
           "sentenceEn": "I drank from the bottle and before I realized it, I had turned into a rabbit.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         }
       ]
@@ -50922,7 +50902,7 @@
         },
         {
           "id": "l09_0008",
-          "infinitive": "haber",
+          "infinitive": "hacer",
           "template": "Probablemente, yo _______ lo mismo.",
           "answer": "habría hecho",
           "sentenceEs": "Probablemente, yo habría hecho lo mismo.",
@@ -51707,7 +51687,7 @@
           "answer": "habría dado",
           "sentenceEs": "Si me hubiera insultado, le habría dado un empujón.",
           "sentenceEn": "If he had insulted me, I would have given him a shove.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51727,7 +51707,7 @@
           "answer": "habría concedido",
           "sentenceEs": "Si me hubiera dado cuenta de lo que tramabas, no lo habría concedido.",
           "sentenceEn": "Had I realized what you intended, I wouldn't have agreed.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52317,7 +52297,7 @@
           "answer": "habría traído",
           "sentenceEs": "¿Quién habría traído la tarta?",
           "sentenceEn": "I wonder who brought the cake.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -52932,9 +52912,9 @@
         },
         {
           "id": "l09_0210",
-          "infinitive": "olvidar",
-          "template": "Me _______ si no me hubiera acordado.",
-          "answer": "habría olvidado",
+          "infinitive": "olvidarse",
+          "template": "_______ si no me hubiera acordado.",
+          "answer": "Me habría olvidado",
           "sentenceEs": "Me habría olvidado si no me hubiera acordado.",
           "sentenceEn": "If I hadn't remembered, I would have forgotten.",
           "person": "1",
@@ -52957,7 +52937,7 @@
           "answer": "habría ido",
           "sentenceEs": "Si lo hubiese sabido, habría ido allí.",
           "sentenceEn": "If I had known it, I would have gone there.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -55015,7 +54995,7 @@
           "answer": "acompañe",
           "sentenceEs": "¿Quieres que te acompañe al médico?",
           "sentenceEn": "Do you want me to go with you to the doctor?",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -56176,16 +56156,6 @@
           "sentenceEs": "Ojalá el pan se conserve hasta mañana.",
           "sentenceEn": "I hope the bread keeps until tomorrow.",
           "person": "1",
-          "number": "Sing"
-        },
-        {
-          "id": "l10_0302",
-          "infinitive": "preocupar",
-          "template": "No te _______. Yo me haré cargo.",
-          "answer": "preocupes",
-          "sentenceEs": "No te preocupes. Yo me haré cargo.",
-          "sentenceEn": "Don't worry. I'll take care of it.",
-          "person": "2",
           "number": "Sing"
         },
         {
@@ -57955,7 +57925,7 @@
           "answer": "juegue",
           "sentenceEs": "Cualquier juego que juegue contigo, tú nunca ganas.",
           "sentenceEn": "Whatever game I play with you, you never win.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -63302,6 +63272,16 @@
           "sentenceEn": "Cover the macaroni fully with water.",
           "person": "3",
           "number": "Sing"
+        },
+        {
+          "id": "l12_0294",
+          "infinitive": "preocuparse",
+          "template": "No _______. Yo me haré cargo.",
+          "answer": "te preocupes",
+          "sentenceEs": "No te preocupes. Yo me haré cargo.",
+          "sentenceEn": "Don't worry. I'll take care of it.",
+          "person": "2",
+          "number": "Sing"
         }
       ]
     },
@@ -63378,7 +63358,7 @@
           "answer": "Quisiera",
           "sentenceEs": "¿Quisiera usted un poco más de vacuno?",
           "sentenceEn": "Would you like some more beef?",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -64185,11 +64165,11 @@
           "id": "l13_0088",
           "infinitive": "tener",
           "template": "Si _______ suficiente dinero, compraría esto.",
-          "answer": "tuviese",
-          "sentenceEs": "Si tuviese suficiente dinero, compraría esto.",
+          "answer": "tuviera",
+          "sentenceEs": "Si tuviera suficiente dinero, compraría esto.",
           "sentenceEn": "If I had enough money, I'd buy this.",
-          "person": "3",
-          "number": "Plur"
+          "person": "1",
+          "number": "Sing"
         },
         {
           "id": "l13_0089",
@@ -65628,7 +65608,7 @@
           "answer": "supiera",
           "sentenceEs": "Si lo supiera, te diría.",
           "sentenceEn": "If I knew it, I would tell you.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
