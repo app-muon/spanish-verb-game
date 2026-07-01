@@ -22469,7 +22469,7 @@
           "answer": "era",
           "sentenceEs": "Cuando era joven podía recordar cualquier cosa, hubiera pasado o no.",
           "sentenceEn": "When I was younger I could remember anything, whether it happened or not.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -33755,7 +33755,7 @@
           "answer": "desearía",
           "sentenceEs": "Como desearía poder volver a vivir mi vida.",
           "sentenceEn": "How I wish I could live my life again.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -35255,7 +35255,7 @@
           "answer": "debería",
           "sentenceEs": "¿Crees que debería ir solo?",
           "sentenceEn": "Do you think I should go alone?",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -36555,7 +36555,7 @@
           "answer": "debería",
           "sentenceEs": "¿Crees que debería ir sola?",
           "sentenceEn": "Do you think I should go alone?",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -48221,7 +48221,7 @@
           "answer": "había dicho",
           "sentenceEs": "Ya te lo había dicho yo, que Marco miente más que habla.",
           "sentenceEn": "I had already told you that Marco lies more than he speaks.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -49795,16 +49795,6 @@
           "number": "Sing"
         },
         {
-          "id": "l07_0409",
-          "infinitive": "pasarse",
-          "template": "_______ de completo.",
-          "answer": "se me había pasado",
-          "sentenceEs": "Se me había pasado de completo.",
-          "sentenceEn": "It had completely gone past me.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l07_0410",
           "infinitive": "salir",
           "template": "El tren ya _______ cuando llegué a la estación.",
@@ -50794,7 +50784,7 @@
         },
         {
           "id": "l08_0040",
-          "infinitive": "dejárse",
+          "infinitive": "dejar",
           "template": "Alguien se lo _______ ahí.",
           "answer": "habrá dejado",
           "sentenceEs": "Alguien se lo habrá dejado ahí.",
@@ -51167,7 +51157,7 @@
           "answer": "habría hecho",
           "sentenceEs": "Si yo fuera tú, no habría hecho eso.",
           "sentenceEn": "If I were you, I wouldn't have done that.",
-          "person": "2",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51227,7 +51217,7 @@
           "answer": "habría llegado",
           "sentenceEs": "Si no hubiera sido por la tormenta, habría llegado antes yo.",
           "sentenceEn": "If it hadn't been for the storm, I would've arrived sooner.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51387,7 +51377,7 @@
           "answer": "habría calado",
           "sentenceEs": "Si no hubiera sido por tu impermeable, me habría calado hasta los huesos.",
           "sentenceEn": "If it hadn't been for your raincoat, I would've been soaked to the bone.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51767,7 +51757,7 @@
           "answer": "habría venido",
           "sentenceEs": "Si hubiese sabido que estabas aquí, habría venido inmediatamente.",
           "sentenceEn": "If I had known that you were here, I would have come at once.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51867,7 +51857,7 @@
           "answer": "habría comprado",
           "sentenceEs": "Si hubiera llevado encima suficiente dinero, lo habría comprado.",
           "sentenceEn": "If I'd had enough money on me, I would've bought it.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52317,7 +52307,7 @@
           "answer": "habría logrado",
           "sentenceEs": "Sin tu ayuda no lo habría logrado.",
           "sentenceEn": "If it were not for your help, I could not have succeeded.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52577,7 +52567,7 @@
           "answer": "habría comprado",
           "sentenceEs": "Si hubiera tenido más dinero, habría comprado el bolígrafo.",
           "sentenceEn": "If I had had more money, I would have bought the pen.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -52897,7 +52887,7 @@
           "answer": "habría escrito",
           "sentenceEs": "Si hubiese tenido más tiempo, te habría escrito.",
           "sentenceEn": "If I had had more time, I would have written to you.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -53576,16 +53566,6 @@
           "sentenceEs": "Quien lo encuentre puede quedárselo.",
           "sentenceEn": "Whoever finds it may keep it.",
           "person": "3",
-          "number": "Sing"
-        },
-        {
-          "id": "l10_0042",
-          "infinitive": "preocupar",
-          "template": "No te _______, tengo todo fríamente calculado.",
-          "answer": "preocupes",
-          "sentenceEs": "No te preocupes, tengo todo fríamente calculado.",
-          "sentenceEn": "Don't worry, I have every angle covered.",
-          "person": "2",
           "number": "Sing"
         },
         {
@@ -56689,16 +56669,6 @@
           "number": "Sing"
         },
         {
-          "id": "l10_0356",
-          "infinitive": "preocupar",
-          "template": "No te _______, me tienes a mí.",
-          "answer": "preocupes",
-          "sentenceEs": "No te preocupes, me tienes a mí.",
-          "sentenceEn": "Don't worry, you have me.",
-          "person": "2",
-          "number": "Sing"
-        },
-        {
           "id": "l10_0357",
           "infinitive": "resumir",
           "template": "Quiero que _______ el texto brevemente.",
@@ -57759,16 +57729,6 @@
           "number": "Sing"
         },
         {
-          "id": "l10_0463",
-          "infinitive": "permitir",
-          "template": "_______ que le presente a Mayuko.",
-          "answer": "Permita",
-          "sentenceEs": "Permita que le presente a Mayuko.",
-          "sentenceEn": "Allow me to introduce Mayuko to you.",
-          "person": "3",
-          "number": "Sing"
-        },
-        {
           "id": "l10_0464",
           "infinitive": "desear",
           "template": "Dígame cuando _______ hacer su orden.",
@@ -58105,7 +58065,7 @@
           "answer": "se entere",
           "sentenceEs": "Ojalá nadie se entere de lo que he tramado todo este tiempo.",
           "sentenceEn": "I hope no one finds out what I've been planning all this time.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -59643,7 +59603,7 @@
           "answer": "haya destruido",
           "sentenceEs": "Perdona que haya destruido tu barca.",
           "sentenceEn": "I'm sorry I destroyed your boat.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -63282,6 +63242,36 @@
           "sentenceEn": "Don't worry. I'll take care of it.",
           "person": "2",
           "number": "Sing"
+        },
+        {
+          "id": "l12_0295",
+          "infinitive": "preocuparse",
+          "template": "No _______, tengo todo fríamente calculado.",
+          "answer": "te preocupes",
+          "sentenceEs": "No te preocupes, tengo todo fríamente calculado.",
+          "sentenceEn": "Don't worry, I have every angle covered.",
+          "person": "2",
+          "number": "Sing"
+        },
+                {
+          "id": "l12_0296",
+          "infinitive": "permitir",
+          "template": "_______ que le presente a Mayuko.",
+          "answer": "Permita",
+          "sentenceEs": "Permita que le presente a Mayuko.",
+          "sentenceEn": "Allow me to introduce Mayuko to you.",
+          "person": "3",
+          "number": "Sing"
+        },
+        {
+          "id": "l12_0297",
+          "infinitive": "preocupar",
+          "template": "No _______, me tienes a mí.",
+          "answer": "te preocupes",
+          "sentenceEs": "No te preocupes, me tienes a mí.",
+          "sentenceEn": "Don't worry, you have me.",
+          "person": "2",
+          "number": "Sing"
         }
       ]
     },
@@ -64398,7 +64388,7 @@
           "answer": "estuviera",
           "sentenceEs": "Si la caja estuviera agujereada, trate de remendarla con cinta, o lo que sea.",
           "sentenceEn": "If the box were to have holes in it, try to mend it with tape or something.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -66725,8 +66715,8 @@
           "id": "l13_0344",
           "infinitive": "tener",
           "template": "Si _______ tiempo para hacerlo, lo haría.",
-          "answer": "tuviese",
-          "sentenceEs": "Si tuviese tiempo para hacerlo, lo haría.",
+          "answer": "tuviera",
+          "sentenceEs": "Si tuviera tiempo para hacerlo, lo haría.",
           "sentenceEn": "If I had time to do that, I would.",
           "person": "3",
           "number": "Sing"
@@ -66808,7 +66798,7 @@
           "answer": "pasara",
           "sentenceEs": "Ojalá pasara más a menudo.",
           "sentenceEn": "I wish it would happen more often.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -69215,8 +69205,8 @@
           "id": "l13_0593",
           "infinitive": "ser",
           "template": "¡Como si no _______ ya suficiente!",
-          "answer": "fuese",
-          "sentenceEs": "¡Como si no fuese ya suficiente!",
+          "answer": "fuera",
+          "sentenceEs": "¡Como si no fuera ya suficiente!",
           "sentenceEn": "As if it weren't enough already!",
           "person": "3",
           "number": "Sing"
