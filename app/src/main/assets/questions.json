@@ -37605,7 +37605,7 @@
           "answer": "permitiría",
           "sentenceEs": "Me permitiría usar su teléfono, ¿por favor?",
           "sentenceEn": "Could I please use your phone?",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
@@ -48101,7 +48101,7 @@
           "answer": "me había sentido",
           "sentenceEs": "En mi vida me había sentido mejor.",
           "sentenceEn": "I had never felt better in my life.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -50381,7 +50381,7 @@
           "answer": "me había olvidado",
           "sentenceEs": "Se me había olvidado totalmente.",
           "sentenceEn": "I had completely forgotten.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -51297,7 +51297,7 @@
           "answer": "habría ayudado",
           "sentenceEs": "Si hubiera estado contigo, te habría ayudado.",
           "sentenceEn": "If I had been with you, I could have helped you.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -65429,7 +65429,7 @@
           "sentenceEs": "Si los dolores de parto fueran tan intensos como dicen, ¡todo el mundo tendría solamente un hijo!",
           "sentenceEn": "If labor pains were as intense as people say, everyone would only have one child!",
           "person": "3",
-          "number": "Sing"
+          "number": "Plur"
         },
         {
           "id": "l13_0216",
@@ -65798,7 +65798,7 @@
           "answer": "estuviera",
           "sentenceEs": "Si estuviera en tu posición, no sabría qué hacer.",
           "sentenceEn": "Were I in your position, I shouldn't know what to do.",
-          "person": "3",
+          "person": "1",
           "number": "Sing"
         },
         {
@@ -66938,7 +66938,7 @@
           "answer": "se portara",
           "sentenceEs": "Ojalá se portara bien.",
           "sentenceEn": "I wish Jim would behave himself.",
-          "person": "1",
+          "person": "3",
           "number": "Sing"
         },
         {
